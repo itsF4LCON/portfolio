@@ -28,7 +28,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--forest-dark);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -412,17 +413,41 @@ pre.paper-pre {
   .offline-nav-grid {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem 1.25rem;
-    padding: 2.25rem 1.25rem 2.5rem;
+    padding: 2rem 1.25rem 2.25rem;
+  }
+  .offline-nav-grid > div:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
   .mist-backdrop {
-    padding: 0.65rem;
+    padding: 0.5rem;
   }
   .mono-btn,
   .mono-btn-solid {
-    font-size: 0.62rem;
-    padding: 0.4rem 0.64rem;
+    font-size: 0.64rem;
+    padding: 0.45rem 0.68rem;
+    min-height: 34px;
+    white-space: nowrap;
+  }
+  .dither-thumb {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
   }
   .offline-stage {
-    min-height: 600px;
+    min-height: 620px;
+  }
+  .mac-shell {
+    width: 184px;
+    height: 196px;
+    padding: 13px 13px 10px;
+  }
+  .mac-screen {
+    height: 110px;
+  }
+  pre.paper-pre {
+    font-size: 11px;
+    padding: 0.85rem 0.9rem;
   }
 }

@@ -49,22 +49,24 @@
         </section>
 
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-9 border border-[#141413] bg-[#0c0d10] p-4 relative">
+          <div class="lg:col-span-9 border border-[#141413] bg-[#0c0d10] p-3 sm:p-4 relative">
             <svg id="hiveMap" viewBox="0 0 960 500" class="w-full h-auto block" role="img" aria-label="World map of attack sources in the last 24 hours"></svg>
-            <div id="hiveMapNote" class="absolute bottom-3 left-4 text-[10px] font-mono text-[#9b9890] uppercase tracking-wider">Sources · last 24h</div>
-            <a href="https://db-ip.com" target="_blank" rel="noopener" class="absolute bottom-3 right-4 text-[10px] font-mono text-[#9b9890] hover:text-white transition-colors">IP geolocation by DB-IP</a>
+            <div class="mt-2 sm:mt-0 flex items-center justify-between gap-2 sm:block">
+              <div id="hiveMapNote" class="sm:absolute sm:bottom-3 sm:left-4 text-[10px] font-mono text-[#9b9890] uppercase tracking-wider">Sources · last 24h</div>
+              <a href="https://db-ip.com" target="_blank" rel="noopener" class="sm:absolute sm:bottom-3 sm:right-4 text-[10px] font-mono text-[#9b9890] hover:text-white transition-colors">IP geolocation by DB-IP</a>
+            </div>
           </div>
 
-          <div class="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4">
-            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-5 flex flex-col justify-center">
+          <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-4 sm:p-5 flex flex-col justify-center">
               <div class="note-label mb-1">Attempts · 24h</div>
               <div id="hiveTotal" class="text-2xl sm:text-3xl font-mono font-medium text-[#141413]">–</div>
             </div>
-            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-5 flex flex-col justify-center">
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-4 sm:p-5 flex flex-col justify-center">
               <div class="note-label mb-1">Sources · 24h</div>
               <div id="hiveSources" class="text-2xl sm:text-3xl font-mono font-medium text-[#141413]">–</div>
             </div>
-            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-5 flex flex-col justify-center">
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-4 sm:p-5 flex flex-col justify-center">
               <div class="note-label mb-1">Top country · 7d</div>
               <div id="hiveCountry" class="text-2xl sm:text-3xl font-mono font-medium text-[#141413]">–</div>
             </div>

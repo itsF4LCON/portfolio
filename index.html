@@ -26,29 +26,29 @@
 
       <canvas id="inkCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none" aria-hidden="true"></canvas>
 
-      <header class="relative z-20 flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8">
-        <div class="flex items-center gap-2.5">
+      <header class="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-8">
+        <div class="flex items-center justify-between sm:justify-start gap-2.5">
           <a href="./index.html" class="mono-btn is-active">F4LCON</a>
-          <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">BE · self-taught · tinkering</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">BE · self-taught · tinkering</span>
         </div>
 
-        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
-          <a href="./projects.html" class="mono-btn">Projects &gt;</a>
-          <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
-          <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
-          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        <nav class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn justify-center">Projects &gt;</a>
+          <a href="./oss.html" class="mono-btn justify-center">Open Source &gt;</a>
+          <a href="./hive.html" class="mono-btn justify-center">Live Map &gt;</a>
+          <a href="./resume.html" class="mono-btn justify-center">Resume &gt;</a>
         </nav>
       </header>
 
-      <div class="h-44 md:hidden" aria-hidden="true"></div>
+      <div id="mobileInkSlot" class="h-44 sm:h-48 md:hidden" aria-hidden="true"></div>
 
-      <section class="relative z-20 flex-grow grid grid-cols-1 md:grid-cols-12 gap-8 px-6 sm:px-12 py-6">
+      <section class="relative z-20 flex-grow grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 px-4 sm:px-8 md:px-12 py-4 sm:py-6">
 
-        <article class="md:col-span-4 md:self-start max-w-[260px] space-y-3">
+        <article class="md:col-span-4 md:self-start flex items-start gap-4 md:block md:max-w-[260px] md:space-y-3">
           <div class="dither-thumb">
             <img src="https://github.com/itsF4LCON.png?size=160" alt="F4LCON">
           </div>
-          <div class="space-y-1.5">
+          <div class="space-y-1.5 min-w-0">
             <div class="note-label">NOTE-001 — The person</div>
             <p class="note-copy">
               i'm ran (f4lcon). young, self-taught dev from belgium.
@@ -57,13 +57,13 @@
           </div>
         </article>
 
-        <div class="md:col-span-4 flex flex-col justify-end items-start md:items-center gap-10">
-          <article class="max-w-[260px] space-y-3 md:mt-48">
+        <div class="md:col-span-4 flex flex-col justify-end items-stretch md:items-center gap-7 md:gap-10">
+          <article class="flex items-start gap-4 md:block md:max-w-[260px] md:space-y-3 md:mt-48">
             <button type="button" id="pokeToggle" class="dither-thumb pixel-art cursor-pointer group" title="Click to switch between Scrafty & Zekrom">
               <img id="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/560.png" alt="Scrafty Gen V sprite">
             </button>
-            <div class="space-y-1.5">
-              <div class="note-label flex items-center gap-2">
+            <div class="space-y-1.5 min-w-0">
+              <div class="note-label flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span id="pokeLabel">NOTE-002 — #560 Scrafty</span>
                 <span class="text-[9px] text-[#9b9890]">(click)</span>
               </div>
@@ -75,12 +75,12 @@
           </article>
         </div>
 
-        <div class="md:col-span-4 flex flex-col justify-between md:items-end gap-10">
-          <article class="max-w-[255px] space-y-3 md:mt-8">
+        <div class="md:col-span-4 flex flex-col justify-between items-stretch md:items-end gap-7 md:gap-10">
+          <article class="flex items-start gap-4 md:block md:max-w-[255px] md:space-y-3 md:mt-8">
             <a href="./projects.html" class="dither-thumb block">
               <img src="https://img.itch.zone/aW1nLzMwMzE2MDQ5LnBuZw==/original/DG9TAZ.png" alt="Left Behind: The Case cover art">
             </a>
-            <div class="space-y-1.5">
+            <div class="space-y-1.5 min-w-0">
               <div class="note-label">NOTE-003 — Tinkering</div>
               <p class="note-copy">
                 an edge phishing scanner, a decoy ssh honeypot, burn-after-reading secrets, a webrtc remote desktop, bonsai trees in the terminal, and a 2nd-place detective game jam.
@@ -89,7 +89,7 @@
             </div>
           </article>
 
-          <article class="max-w-[255px] space-y-3">
+          <article class="flex items-start gap-4 md:block md:max-w-[255px] md:space-y-3">
             <a href="./oss.html" class="dither-thumb block bg-[#141413]">
               <svg viewBox="0 0 84 84" class="w-full h-full" aria-hidden="true">
                 <rect width="84" height="84" fill="#f4f1ea"/>
@@ -104,7 +104,7 @@
                 </g>
               </svg>
             </a>
-            <div class="space-y-1.5">
+            <div class="space-y-1.5 min-w-0">
               <div class="note-label">NOTE-004 — Sound &amp; OSS</div>
               <p class="note-copy">
                 dean blunt, deftones, fakemink, matt proxy &amp; kanye on rotation while shipping rust prs to photocraft (27+ merged), nushell, ruxen &amp; rfd.
@@ -223,10 +223,13 @@
         ctx.clearRect(0, 0, w, h);
 
         const isMobile = w < 768;
-        const scale = isMobile ? Math.min((w - 48) / 420, 0.88) : Math.min(w * 0.56 / 420, 1.48);
-        const originX = isMobile ? Math.max(22, (w - 410 * scale) * 0.5) : w * 0.11;
-        const originY = isMobile ? 205 : h * 0.63;
-        const angle = isMobile ? -0.18 : -0.32;
+        const slot = document.getElementById('mobileInkSlot');
+        const parentRect = canvas.parentElement.getBoundingClientRect();
+        const mobileY = slot ? (slot.getBoundingClientRect().top - parentRect.top + slot.offsetHeight * 0.62) : 210;
+        const scale = isMobile ? Math.min((w - 44) / 410, 0.84) : Math.min(w * 0.56 / 420, 1.48);
+        const originX = isMobile ? Math.max(18, (w - 395 * scale) * 0.48) : w * 0.11;
+        const originY = isMobile ? mobileY : h * 0.63;
+        const angle = isMobile ? -0.15 : -0.32;
         const cosA = Math.cos(angle), sinA = Math.sin(angle);
 
         const toCanvas = (pt) => {
