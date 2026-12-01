@@ -1,1343 +1,319 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XIV Labs</title>
-    <meta name="description" content="F4LCON — student developer from Belgium building security tools and games: an edge anti-phishing scanner, one-time encrypted secret links, a multiplayer card game, and a self-hosted browser remote desktop.">
-    <meta name="theme-color" content="#edeae2">
-    <link rel="canonical" href="https://xivlabs.tech/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%23edeae2' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="XIV Labs">
-    <meta property="og:title" content="F4LCON / XIV Labs">
-    <meta property="og:description" content="Security tools and experiments by F4LCON: edge anti-phishing, one-time encrypted secret links, a multiplayer card game, self-hosted remote desktop.">
-    <meta property="og:url" content="https://xivlabs.tech/">
-    <meta property="og:image" content="https://github.com/itsF4LCON.png?size=400">
-    <meta name="twitter:card" content="summary">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        black: '#000000',
-                        surface: '#f5f1e8',
-                        card: '#fffaf0',
-                        border: '#c8c0b3',
-                        borderHover: '#000000',
-                        heading: '#000000',
-                        body: '#24211d',
-                        muted: '#5d574e',
-                    },
-                    fontFamily: {
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                        sans: ['"Inter"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #edeae2;
-            color: #000000;
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        ::-webkit-scrollbar {
-            width: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #000000;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #000000;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #000000;
-        }
-
-        .interactive-element {
-            transition: all 0.2s ease;
-        }
-        .interactive-element:hover {
-            border-color: #000000;
-        }
-
-        .hive-ping {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: hive-ping 1.6s ease-out 3;
-        }
-        @keyframes hive-ping {
-            from { transform: scale(1); opacity: 0.9; }
-            to { transform: scale(4); opacity: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .hive-ping { animation: none; opacity: 0; }
-        }
-        .dark-surface {
-            background-color: #000000;
-            color: #ffffff;
-        }
-        .dark-surface .text-heading,
-        .dark-surface.text-heading {
-            color: #ffffff;
-        }
-        .dark-surface .text-body,
-        .dark-surface.text-body {
-            color: #d6d3d1;
-        }
-        .dark-surface .text-muted,
-        .dark-surface.text-muted {
-            color: #a8a29e;
-        }
-        .dark-surface .bg-muted,
-        .dark-surface.bg-muted {
-            background-color: #a8a29e;
-        }
-        .dark-surface .hover\:text-heading:hover,
-        .dark-surface .group:hover .group-hover\:text-heading {
-            color: #ffffff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F4LCON — Ran Geerts</title>
+  <meta name="description" content="F4LCON (Ran Geerts) — self-taught student developer from Belgium tinkering with Rust, security tools, open source, and games.">
+  <meta name="theme-color" content="#111513">
+  <link rel="canonical" href="https://xivlabs.tech/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="F4LCON — Ran Geerts">
+  <meta property="og:description" content="Self-taught student developer from Belgium tinkering with Rust, security tools, open source, and games.">
+  <meta property="og:url" content="https://xivlabs.tech/">
+  <meta property="og:image" content="https://github.com/itsF4LCON.png?size=400">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
 </head>
-<body class="min-h-screen flex flex-col selection:bg-black selection:text-white">
+<body>
 
-    <header class="border-b border-border bg-black dark-surface sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-4">
-                <a href="#" class="flex items-center group">
-                    <div class="flex flex-col">
-                        <span class="font-mono text-xs font-medium tracking-wider text-heading flex items-center gap-2">
-                            F4LCON <span class="text-muted">/</span> xivlabs.tech
-                        </span>
-                    </div>
-                </a>
-            </div>
+  <div class="mist-backdrop flex flex-col justify-center">
+    <main class="paper-sheet w-full min-h-[86svh] flex flex-col justify-between relative overflow-hidden">
 
-            <nav class="hidden md:flex items-center space-x-8 text-xs font-mono">
-                <a href="#about" class="text-muted hover:text-heading transition-colors">About</a>
-                <a href="#projects" class="text-muted hover:text-heading transition-colors">Projects</a>
-                <a href="#tech-stack" class="text-muted hover:text-heading transition-colors">Tech Stack</a>
-                <a href="#open-source" class="text-muted hover:text-heading transition-colors">Open Source</a>
-                <a href="#attacks" class="text-muted hover:text-heading transition-colors">Attacks</a>
-                <a href="/reports" class="text-muted hover:text-heading transition-colors">Reports</a>
-                <a href="/resume" class="text-muted hover:text-heading transition-colors">Resume</a>
-                <a href="#activity" class="text-muted hover:text-heading transition-colors">Activity</a>
-                <a href="https://github.com/itsF4LCON" target="_blank" class="text-muted hover:text-heading transition-colors">GitHub</a>
-            </nav>
+      <canvas id="inkCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none" aria-hidden="true"></canvas>
 
-            <div class="flex items-center">
-                <div class="flex items-center gap-4">
-                  <div class="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-muted">
-                    <span class="w-1.5 h-1.5 bg-muted rounded-full"></span>
-                    <span>BE</span>
-                  </div>
-                  <button type="button" id="menu-toggle" class="md:hidden -mr-2 p-2 text-white" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
-          <svg class="menu-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="menu-close w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-                </div>
-            </div>
+      <header class="relative z-20 flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8">
+        <div class="flex items-center gap-2.5">
+          <a href="./index.html" class="mono-btn is-active">F4LCON</a>
+          <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">BE · self-taught · tinkering</span>
         </div>
-        <nav id="mobile-nav" class="md:hidden hidden" aria-label="Main">
-      <a href="#about" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">About</a>
-      <a href="#projects" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Projects</a>
-      <a href="#tech-stack" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Tech Stack</a>
-      <a href="#open-source" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Open Source</a>
-      <a href="#attacks" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Attacks</a>
-      <a href="/reports" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Reports</a>
-      <a href="/resume" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Resume</a>
-      <a href="#activity" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Activity</a>
-      <a href="https://github.com/itsF4LCON" target="_blank" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">GitHub</a>
-    </nav>
-  </header>
 
-    <main class="max-w-5xl mx-auto px-6 pt-24 pb-20 space-y-24 w-full flex-grow">
-        
-        <section id="about" class="space-y-8">
-            <div class="inline-flex items-center border border-border px-3 py-1 text-[10px] font-mono text-muted uppercase tracking-wider">
-                Cybersecurity & Developer
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn">Projects &gt;</a>
+          <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
+          <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
+          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
+
+      <div class="h-44 md:hidden" aria-hidden="true"></div>
+
+      <section class="relative z-20 flex-grow grid grid-cols-1 md:grid-cols-12 gap-8 px-6 sm:px-12 py-6">
+
+        <article class="md:col-span-4 md:self-start max-w-[260px] space-y-3">
+          <div class="dither-thumb">
+            <img src="https://github.com/itsF4LCON.png?size=160" alt="F4LCON">
+          </div>
+          <div class="space-y-1.5">
+            <div class="note-label">NOTE-001 — The person</div>
+            <p class="note-copy">
+              i'm ran (f4lcon). young, self-taught dev from belgium.
+              no agency, no brand — just one guy building security tools, rust code, and whatever catches my curiosity.
+            </p>
+          </div>
+        </article>
+
+        <div class="md:col-span-4 flex flex-col justify-end items-start md:items-center gap-10">
+          <article class="max-w-[260px] space-y-3 md:mt-48">
+            <button type="button" id="pokeToggle" class="dither-thumb pixel-art cursor-pointer group" title="Click to switch between Scrafty & Zekrom">
+              <img id="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/560.png" alt="Scrafty Gen V sprite">
+            </button>
+            <div class="space-y-1.5">
+              <div class="note-label flex items-center gap-2">
+                <span id="pokeLabel">NOTE-002 — #560 Scrafty</span>
+                <span class="text-[9px] text-[#9b9890]">(click)</span>
+              </div>
+              <p class="note-copy">
+                raised on gen v unova (scrafty &amp; zekrom), jojo's, cowboy bebop, jjk &amp; aot.
+                ideals over noise. if you're going to build something, give it soul.
+              </p>
             </div>
+          </article>
+        </div>
 
-            <div class="space-y-4 max-w-2xl">
-                <div class="flex items-center gap-4">
-                    <img src="https://github.com/itsF4LCON.png?size=128" alt="F4LCON GitHub profile picture" class="h-14 w-14 rounded-full border-2 border-black object-cover">
-                    <h1 class="text-4xl sm:text-5xl font-medium text-heading tracking-tight">
-                        F4LCON
-                    </h1>
-                </div>
-                <p class="text-lg leading-relaxed text-body font-light">
-                    Student and self-taught developer from Belgium.
-                </p>
+        <div class="md:col-span-4 flex flex-col justify-between md:items-end gap-10">
+          <article class="max-w-[255px] space-y-3 md:mt-8">
+            <a href="./projects.html" class="dither-thumb block">
+              <img src="https://img.itch.zone/aW1nLzMwMzE2MDQ5LnBuZw==/original/DG9TAZ.png" alt="Left Behind: The Case cover art">
+            </a>
+            <div class="space-y-1.5">
+              <div class="note-label">NOTE-003 — Tinkering</div>
+              <p class="note-copy">
+                an edge phishing scanner, a decoy ssh honeypot, burn-after-reading secrets, a webrtc remote desktop, bonsai trees in the terminal, and a 2nd-place detective game jam.
+              </p>
+              <a href="./projects.html" class="inline-block font-mono text-[11px] uppercase tracking-wider text-[#141413] underline underline-offset-4 hover:opacity-60">open project ledger →</a>
             </div>
+          </article>
 
-            <div class="flex flex-wrap gap-4 pt-4">
-                <a href="https://github.com/itsF4LCON" target="_blank" class="inline-flex items-center space-x-2 bg-heading text-white hover:bg-body px-5 py-2.5 text-xs font-mono font-medium transition-colors">
-                    <span>GitHub Profile</span>
-                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                </a>
-                <a href="https://pypi.org/user/itsF4LCON/" target="_blank" class="inline-flex items-center space-x-2 border border-border hover:border-borderHover text-heading px-5 py-2.5 text-xs font-mono transition-colors">
-                    <span>Pypi</span>
-                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                </a>
-                <a href="https://me.developers.google.com/u/GeertsRan" target="_blank" class="inline-flex items-center space-x-2 border border-border hover:border-borderHover text-heading px-5 py-2.5 text-xs font-mono transition-colors">
-                    <span>GDev</span>
-                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/rangeerts/" target="_blank" class="inline-flex items-center space-x-2 border border-border hover:border-borderHover text-heading px-5 py-2.5 text-xs font-mono transition-colors">
-                    <span>LinkedIn</span>
-                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                </a>
+          <article class="max-w-[255px] space-y-3">
+            <a href="./oss.html" class="dither-thumb block bg-[#141413]">
+              <svg viewBox="0 0 84 84" class="w-full h-full" aria-hidden="true">
+                <rect width="84" height="84" fill="#f4f1ea"/>
+                <g fill="#1d2b24">
+                  <rect x="10" y="0" width="3" height="58" rx="1.5"/>
+                  <rect x="19" y="0" width="5" height="72" rx="2" fill="#2c4a3e"/>
+                  <rect x="29" y="0" width="2" height="42" rx="1"/>
+                  <rect x="37" y="0" width="6" height="66" rx="2.5" fill="#141413"/>
+                  <rect x="49" y="0" width="3" height="78" rx="1.5" fill="#3b5b7a"/>
+                  <rect x="58" y="0" width="4" height="51" rx="2"/>
+                  <rect x="68" y="0" width="2.5" height="63" rx="1"/>
+                </g>
+              </svg>
+            </a>
+            <div class="space-y-1.5">
+              <div class="note-label">NOTE-004 — Sound &amp; OSS</div>
+              <p class="note-copy">
+                dean blunt, deftones, fakemink, matt proxy &amp; kanye on rotation while shipping rust prs to photocraft (27+ merged), nushell, ruxen &amp; rfd.
+              </p>
+              <a href="./oss.html" class="inline-block font-mono text-[11px] uppercase tracking-wider text-[#141413] underline underline-offset-4 hover:opacity-60">view contributions →</a>
             </div>
+          </article>
+        </div>
 
-        </section>
+      </section>
 
-        <section id="projects" class="space-y-8">
-            <div class="flex items-center justify-between border-b border-border pb-4">
-                <h2 class="text-lg font-medium text-heading">Pinned Repositories</h2>
-                <span class="text-xs font-mono text-muted">07</span>
-            </div>
+      <footer class="relative z-20 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] bg-[#fbfaf7]/90 font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span class="text-[#141413] font-medium">RAN GEERTS / F4LCON / 2026</span>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="relative block p-6 border border-border bg-black dark-surface interactive-element group md:col-span-2">
-                    <a href="https://github.com/itsF4LCON/hive" target="_blank" class="absolute inset-0" aria-label="hive on GitHub"></a>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-heading transition-colors"></i>
-                    </div>
-                    <h3 class="text-base font-medium text-heading mb-2">hive</h3>
-                    <p class="text-sm text-body font-light mb-6">
-                        Low-interaction SSH and HTTP honeypot that records every login attempt and probe without ever letting anyone in, feeding a live attack map through a Cloudflare Worker.
-                    </p>
-                    <div class="flex items-center justify-between">
-                        <div class="text-[10px] font-mono text-muted">Threat Intelligence</div>
-                        <div class="flex gap-4">
-                            <a href="#attacks" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">See live map</a>
-                            <a href="/reports" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">Weekly reports</a>
-                            <a href="https://github.com/itsF4LCON/hive-blocklist" target="_blank" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">Blocklist</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative block p-6 border border-border bg-black dark-surface interactive-element group">
-                    <a href="https://github.com/itsF4LCON/aps" target="_blank" class="absolute inset-0" aria-label="aps on GitHub"></a>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-heading transition-colors"></i>
-                    </div>
-                    <h3 class="text-base font-medium text-heading mb-2">aps</h3>
-                    <p class="text-sm text-body font-light mb-6">
-                        Edge anti-phishing scanner for links in email. About 100 ms for a URL it has seen, about half a second for a new one.
-                    </p>
-                    <div class="flex items-center justify-between">
-                        <div class="text-[10px] font-mono text-muted">Threat Intelligence</div>
-                        <a href="/aps-api" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">Get API Key</a>
-                    </div>
-                </div>
-
-                <div class="relative block p-6 border border-border bg-black dark-surface interactive-element group">
-                    <a href="https://github.com/itsF4LCON/hive-blocklist" target="_blank" class="absolute inset-0" aria-label="hive-blocklist on GitHub"></a>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Python</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-heading transition-colors"></i>
-                    </div>
-                    <h3 class="text-base font-medium text-heading mb-2">hive-blocklist</h3>
-                    <p class="text-sm text-body font-light mb-6">
-                        Free, self-updating blocklist of the IPs attacking the hive honeypot, rebuilt weekly by GitHub Actions in iptables, nginx and plain-text formats.
-                    </p>
-                    <div class="flex items-center justify-between">
-                        <div class="text-[10px] font-mono text-muted">Threat Intelligence</div>
-                        <a href="/reports" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">Weekly reports</a>
-                    </div>
-                </div>
-
-                <div class="relative block p-6 border border-border bg-black dark-surface interactive-element group">
-                    <a href="https://github.com/itsF4LCON/postburn" target="_blank" class="absolute inset-0" aria-label="postburn on GitHub"></a>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-heading transition-colors"></i>
-                    </div>
-                    <h3 class="text-base font-medium text-heading mb-2">postburn</h3>
-                    <p class="text-sm text-body font-light mb-6">
-                        One-time secret links, encrypted in the browser. The server never sees the key, and the secret burns after one read.
-                    </p>
-                    <div class="flex items-center justify-between">
-                        <div class="text-[10px] font-mono text-muted">Privacy</div>
-                        <a href="https://burn.xivlabs.tech" target="_blank" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">Send a Secret</a>
-                    </div>
-                </div>
-
-                <a href="https://github.com/itsF4LCON/desk" target="_blank" class="block p-6 border border-border bg-black dark-surface interactive-element group">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-heading transition-colors"></i>
-                    </div>
-                    <h3 class="text-base font-medium text-heading mb-2">desk</h3>
-                    <p class="text-sm text-body font-light mb-6">
-                        Self-hosted remote desktop for Linux in any browser: 1080p60 hardware-encoded H.264 over WebRTC, behind Cloudflare Tunnel + Access, a password and TOTP.
-                    </p>
-                    <div class="text-[10px] font-mono text-muted">Remote Access</div>
-                </a>
-
-                <div class="relative block p-6 border border-border bg-black dark-surface interactive-element group md:col-span-2">
-                    <a href="https://github.com/itsF4LCON/grove" target="_blank" class="absolute inset-0" aria-label="grove on GitHub"></a>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-heading transition-colors"></i>
-                    </div>
-                    <h3 class="text-base font-medium text-heading mb-2">grove</h3>
-                    <p class="text-sm text-body font-light mb-6">
-                        Terminal app that grows your GitHub repos into a forest of procedurally generated bonsai trees. Size, leaves and season come from each repo's real commits, stars and CI, via the GitHub GraphQL API.
-                    </p>
-                    <div class="flex items-center justify-between">
-                        <div class="text-[10px] font-mono text-muted">Developer Tools</div>
-                        <a href="https://github.com/itsF4LCON/grove#install" target="_blank" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">Install</a>
-                    </div>
-                </div>
-
-                <div class="relative block p-6 border border-border bg-black dark-surface interactive-element group md:col-span-2">
-                    <a href="https://github.com/itsF4LCON/dealbreaker" target="_blank" class="absolute inset-0" aria-label="dealbreaker on GitHub"></a>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-heading transition-colors"></i>
-                    </div>
-                    <h3 class="text-base font-medium text-heading mb-2">dealbreaker</h3>
-                    <p class="text-sm text-body font-light mb-6">
-                        Multiplayer card game for 2 to 8 friends in the browser. Special cards start live mini-games, duels and bets, kept in sync by Cloudflare Durable Objects.
-                    </p>
-                    <div class="flex items-center justify-between">
-                        <div class="text-[10px] font-mono text-muted">Game</div>
-                        <a href="https://dealbreaker.xivlabs.tech" target="_blank" class="relative text-[10px] font-mono text-muted hover:text-heading transition-colors underline underline-offset-2">Play now</a>
-                    </div>
-                </div>
-
-            </div>
-
-            <div id="left-behind" class="border border-border bg-surface scroll-mt-24">
-                <div class="grid grid-cols-1 md:grid-cols-5">
-                    <a href="https://itsf4lcon.itch.io/left-behind-the-case" target="_blank" class="md:col-span-2 block border-b md:border-b-0 md:border-r border-border bg-black">
-                        <img src="https://img.itch.zone/aW1nLzMwMzE2MDQ5LnBuZw==/original/DG9TAZ.png" alt="Left Behind: The Case cover art: evidence cards scattered on a desk with a red CONTRADICTION stamp" loading="lazy" class="w-full h-full object-cover aspect-[315/250]">
-                    </a>
-                    <div class="md:col-span-3 p-6 space-y-4">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 bg-heading text-white px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider">
-                                <i data-lucide="trophy" class="w-3 h-3"></i>2nd Place
-                            </span>
-                            <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Jam Jar 2026</span>
-                            <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Godot 4</span>
-                        </div>
-                        <h3 class="text-xl font-medium text-heading">Left Behind: The Case</h3>
-                        <p class="text-sm text-body font-light leading-relaxed">
-                            Placed 2nd in the Jam Jar game jam (Auckland Games Week), and 1st in two categories. Jam theme: <span class="font-mono text-xs">"Leave it behind"</span>.
-                        </p>
-                        <p class="text-sm text-body font-light leading-relaxed">
-                            Detective game inspired by Phoenix Wright: Ace Attorney, made in 2 days for the Jam Jar game jam. Catch the suspect's lies with the evidence he left behind.
-                        </p>
-                        <p class="text-xs text-muted font-light">All sound except one effect made from scratch.</p>
-                    </div>
-                </div>
-
-                <div class="border-t border-border overflow-x-auto">
-                    <table class="w-full text-xs font-mono">
-                        <thead>
-                            <tr class="text-[10px] text-muted uppercase tracking-wider text-left">
-                                <th class="px-6 py-3 font-normal">Criteria</th>
-                                <th class="px-4 py-3 font-normal text-right">Rank</th>
-                                <th class="px-6 py-3 font-normal text-right">Score</th>
-                            </tr>
-                        </thead>
-                        <tbody class="text-body">
-                            <tr class="border-t border-border"><td class="px-6 py-2.5">Innovative use of Theme</td><td class="px-4 py-2.5 text-right text-heading font-medium">#1</td><td class="px-6 py-2.5 text-right">4.083</td></tr>
-                            <tr class="border-t border-border"><td class="px-6 py-2.5">I wish this was a full game</td><td class="px-4 py-2.5 text-right text-heading font-medium">#1</td><td class="px-6 py-2.5 text-right">4.417</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="border-t border-border px-6 py-4 flex flex-wrap items-center justify-end gap-4">
-                    <div class="flex flex-wrap gap-2">
-                        <a href="https://itsf4lcon.itch.io/left-behind-the-case" target="_blank" class="inline-flex items-center space-x-2 bg-heading text-white hover:bg-body px-4 py-2 text-xs font-mono font-medium transition-colors">
-                            <span>Play in browser</span>
-                            <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                        </a>
-                        <a href="https://itch.io/jam/jam-jar-2026/rate/5063777" target="_blank" class="inline-flex items-center space-x-2 border border-border hover:border-borderHover text-heading px-4 py-2 text-xs font-mono transition-colors">
-                            <span>Jam results</span>
-                            <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=Be3sKek5ECE" target="_blank" class="inline-flex items-center space-x-2 border border-border hover:border-borderHover text-heading px-4 py-2 text-xs font-mono transition-colors">
-                            <span>Watch results</span>
-                            <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div id="aps-demo" class="p-6 border border-border bg-surface space-y-4">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-medium text-heading">Try aps live</h3>
-                    <span class="text-[10px] font-mono text-muted uppercase tracking-wider">api.xivlabs.tech/scan</span>
-                </div>
-                <p class="text-sm text-body font-light">Paste a link and aps will check its domain against the threat cache, or classify it at the edge with Workers AI.</p>
-                <form id="apsDemoForm" class="flex flex-col sm:flex-row gap-2">
-                    <input id="apsDemoInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" required maxlength="2048"
-                           placeholder="https://paypa1-login.com/verify"
-                           class="flex-1 min-w-0 border border-border bg-card px-3 py-2.5 text-xs font-mono text-heading placeholder:text-muted focus:outline-none focus:border-borderHover">
-                    <button id="apsDemoBtn" type="submit" class="bg-heading text-white hover:bg-body px-5 py-2.5 text-xs font-mono font-medium transition-colors disabled:opacity-50">Scan</button>
-                </form>
-                <div id="apsDemoResult" class="hidden border px-4 py-3 font-mono text-xs" aria-live="polite"></div>
-            </div>
-
-            <div id="tech-stack" class="border-t border-border pt-8">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-sm font-medium text-heading">Tech Stack</h3>
-                    <span class="text-xs font-mono text-muted">21</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="space-y-3">
-                        <h4 class="text-[10px] font-mono text-muted uppercase tracking-wider">Languages</h4>
-                        <div class="grid grid-cols-1 gap-2">
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Python</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Rust</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Swift</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">C#</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">GDScript</span>
-                        </div>
-                    </div>
-                    <div class="space-y-3">
-                        <h4 class="text-[10px] font-mono text-muted uppercase tracking-wider">Web & Frontend</h4>
-                        <div class="grid grid-cols-1 gap-2">
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">JavaScript</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">HTML</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">CSS</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Tailwind CSS</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">WebRTC</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Browser Extensions</span>
-                        </div>
-                    </div>
-                    <div class="space-y-3">
-                        <h4 class="text-[10px] font-mono text-muted uppercase tracking-wider">Computer Vision</h4>
-                        <div class="grid grid-cols-1 gap-2">
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">OpenCV</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">MediaPipe</span>
-                        </div>
-                    </div>
-                    <div class="space-y-3">
-                        <h4 class="text-[10px] font-mono text-muted uppercase tracking-wider">Security & Infrastructure</h4>
-                        <div class="grid grid-cols-1 gap-2">
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Cloudflare Workers</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Cloudflare Tunnel</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Cloudflare Access</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Workers AI</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">D1 / KV</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">SQLite</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">OSINT</span>
-                            <span class="flex h-10 items-center justify-center border border-border bg-black dark-surface px-3 text-center text-xs font-mono text-heading">Reconnaissance</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="open-source" class="space-y-8 scroll-mt-24">
-            <div class="flex items-center justify-between border-b border-border pb-4">
-                <h2 class="text-lg font-medium text-heading">Open Source Contributions</h2>
-                <span class="text-xs font-mono text-muted">07</span>
-            </div>
-
-            <div class="border border-border bg-surface p-6 space-y-5">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 bg-heading text-white px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider">
-                        <i data-lucide="package-check" class="w-3 h-3"></i>Shipped in v0.7.0 – v0.9.0
-                    </span>
-                    <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                    <span data-stars="storytold/photocraft" class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">54k ★</span>
-                </div>
-                <h3 class="text-xl font-medium text-heading"><a href="https://github.com/storytold/photocraft" target="_blank" class="hover:underline underline-offset-4">PhotoCraft</a></h3>
-                <p class="text-sm text-body font-light leading-relaxed">
-                    An open-source, clean-room reimplementation of Adobe Photoshop in pure Rust. My first two PRs shipped in the
-                    <a href="https://github.com/storytold/photocraft/releases/tag/v0.7.0" target="_blank" class="underline underline-offset-2 hover:text-heading">v0.7.0 release</a>,
-                    which lists me under New Contributors, two more in
-                    <a href="https://github.com/storytold/photocraft/releases/tag/v0.8.2" target="_blank" class="underline underline-offset-2 hover:text-heading">v0.8.2</a> and 21 in
-                    <a href="https://github.com/storytold/photocraft/releases/tag/v0.9.0" target="_blank" class="underline underline-offset-2 hover:text-heading">v0.9.0</a>;
-                    the app credits me in About › Contributors.
-                </p>
-                <div class="grid grid-cols-3 border border-border divide-x divide-border">
-                    <div class="px-4 py-3">
-                        <div id="pcMerged" class="text-xl font-medium text-heading font-mono">27</div>
-                        <div class="text-[10px] font-mono text-muted uppercase tracking-wider mt-1">Merged</div>
-                    </div>
-                    <div class="px-4 py-3">
-                        <div id="pcReview" class="text-xl font-medium text-heading font-mono">12</div>
-                        <div class="text-[10px] font-mono text-muted uppercase tracking-wider mt-1">In review</div>
-                    </div>
-                    <div class="px-4 py-3">
-                        <div id="pcTotal" class="text-xl font-medium text-heading font-mono">39</div>
-                        <div class="text-[10px] font-mono text-muted uppercase tracking-wider mt-1">Pull requests</div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
-                    <a href="https://github.com/storytold/photocraft/pull/4563" target="_blank" class="group bg-surface px-4 py-3 flex flex-col gap-1 hover:bg-white/60 transition-colors">
-                        <span class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider"><i data-lucide="star" class="w-3 h-3"></i>#4563 · Merged</span>
-                        <span class="text-xs text-body font-light group-hover:text-heading transition-colors">A New Brush Preset dialog for every way of making a preset</span>
-                    </a>
-                    <a href="https://github.com/storytold/photocraft/pull/4705" target="_blank" class="group bg-surface px-4 py-3 flex flex-col gap-1 hover:bg-white/60 transition-colors">
-                        <span class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider"><i data-lucide="star" class="w-3 h-3"></i>#4705 · Merged</span>
-                        <span class="text-xs text-body font-light group-hover:text-heading transition-colors">Load Files into Stack: Photoshop's dialog with a Source Files list</span>
-                    </a>
-                    <a href="https://github.com/storytold/photocraft/pull/3545" target="_blank" class="group bg-surface px-4 py-3 flex flex-col gap-1 hover:bg-white/60 transition-colors">
-                        <span class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider"><i data-lucide="star" class="w-3 h-3"></i>#3545 · Merged</span>
-                        <span class="text-xs text-body font-light group-hover:text-heading transition-colors">History panel snapshots: camera button, snapshot rows and scripting</span>
-                    </a>
-                    <a href="https://github.com/storytold/photocraft/pull/4371" target="_blank" class="group bg-surface px-4 py-3 flex flex-col gap-1 hover:bg-white/60 transition-colors">
-                        <span class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider"><i data-lucide="star" class="w-3 h-3"></i>#4371 · Merged</span>
-                        <span class="text-xs text-body font-light group-hover:text-heading transition-colors">Smart Filters: select a filter and drag it onto another smart object</span>
-                    </a>
-                </div>
-                <details id="pcMergedList" class="group">
-                    <summary class="flex items-center gap-2 cursor-pointer select-none list-none py-2 border-b border-border text-[11px] font-mono text-heading uppercase tracking-wider [&::-webkit-details-marker]:hidden"><i data-lucide="git-merge" class="w-3.5 h-3.5"></i>All merged pull requests<span id="pcMergedCount" class="text-muted">27</span><i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-auto transition-transform group-open:rotate-180"></i></summary>
-                    <div class="space-y-1">
-                        <div id="pcRecentGroup" class="space-y-1" hidden>
-                            <h4 class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider pt-3"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Recently merged<span class="flex-grow border-t border-border ml-1"></span></h4>
-                            <div id="pcRecent" class="grid grid-cols-1 md:grid-cols-2 gap-x-6"></div>
-                        </div>
-                        <h4 class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider pt-3"><i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>Tools &amp; type<span class="flex-grow border-t border-border ml-1"></span></h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-                            <a href="https://github.com/storytold/photocraft/pull/3465" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#3465</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Brush and Pencil: hold ~ to erase, and Clear mode</span>
-                                <span data-pr="storytold/photocraft#3465" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4479" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4479</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Puppet Warp: ⌘Z / ⌘⇧Z undo and redo pin edits</span>
-                                <span data-pr="storytold/photocraft#4479" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4510" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4510</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Shapes: regression test for the options-bar Fill swatch</span>
-                                <span data-pr="storytold/photocraft#4510" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4612" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4612</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Pen: a close-path pointer over the first anchor</span>
-                                <span data-pr="storytold/photocraft#4612" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4687" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4687</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Move tool: rotate arrow outside the transform controls</span>
-                                <span data-pr="storytold/photocraft#4687" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4730" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4730</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Pen: a new path joins the selected path</span>
-                                <span data-pr="storytold/photocraft#4730" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4870" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4870</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Distort: a quad dragged past the horizon draws only its front side</span>
-                                <span data-pr="storytold/photocraft#4870" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                        </div>
-                        <h4 class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider pt-3"><i data-lucide="panels-top-left" class="w-3.5 h-3.5"></i>Panels &amp; dialogs<span class="flex-grow border-t border-border ml-1"></span></h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-                            <a href="https://github.com/storytold/photocraft/pull/3545" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#3545</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">History panel: snapshots (camera button, snapshot rows)</span>
-                                <span data-pr="storytold/photocraft#3545" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4371" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4371</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Smart Filters: drag or ⌥-drag a filter onto another smart object</span>
-                                <span data-pr="storytold/photocraft#4371" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4399" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4399</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Color panel: the spectrum field in every theme</span>
-                                <span data-pr="storytold/photocraft#4399" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4563" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4563</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Brushes: New Brush Preset dialog</span>
-                                <span data-pr="storytold/photocraft#4563" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4607" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4607</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Layers panel menus: highlight the item a press-drag is over</span>
-                                <span data-pr="storytold/photocraft#4607" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4637" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4637</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Properties: Align and Distribute with the Background selected</span>
-                                <span data-pr="storytold/photocraft#4637" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4705" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4705</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Load Files into Stack: Photoshop's dialog</span>
-                                <span data-pr="storytold/photocraft#4705" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4801" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4801</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">New Document: a custom background colour</span>
-                                <span data-pr="storytold/photocraft#4801" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4854" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4854</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Navigator: one compact zoom row</span>
-                                <span data-pr="storytold/photocraft#4854" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4880" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4880</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Alerts: Enter is OK</span>
-                                <span data-pr="storytold/photocraft#4880" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4898" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4898</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Layer locks: the pixel lock clears the transparency lock</span>
-                                <span data-pr="storytold/photocraft#4898" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/6351" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6351</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Filters: the live preview at full resolution at 100 %</span>
-                                <span data-pr="storytold/photocraft#6351" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                        </div>
-                        <h4 class="flex items-center gap-2 text-[10px] font-mono text-muted uppercase tracking-wider pt-3"><i data-lucide="file-output" class="w-3.5 h-3.5"></i>Files &amp; export<span class="flex-grow border-t border-border ml-1"></span></h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-                            <a href="https://github.com/storytold/photocraft/pull/2448" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#2448</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">OpenEXR/HDR export: linearize grayscale documents too</span>
-                                <span data-pr="storytold/photocraft#2448" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/2731" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#2731</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Home screen: remove individual Recent entries</span>
-                                <span data-pr="storytold/photocraft#2731" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4390" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4390</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Actions: record Save a Copy and play it back as a copy</span>
-                                <span data-pr="storytold/photocraft#4390" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4405" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4405</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Save As: ICO, GIF and BMP in the file type list</span>
-                                <span data-pr="storytold/photocraft#4405" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4411" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4411</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Recent files: a saved document is listed</span>
-                                <span data-pr="storytold/photocraft#4411" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4425" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4425</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">SVG: a clipped group opens as shapes with a vector mask</span>
-                                <span data-pr="storytold/photocraft#4425" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/4578" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#4578</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Save for Web: no matte by default</span>
-                                <span data-pr="storytold/photocraft#4578" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                            <a href="https://github.com/storytold/photocraft/pull/6386" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                                <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6386</span>
-                                <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Targa: RLE packets end with their scanline</span>
-                                <span data-pr="storytold/photocraft#6386" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                            </a>
-                        </div>
-                    </div>
-                </details>
-                <details id="pcReviewList" class="group">
-                    <summary class="flex items-center gap-2 cursor-pointer select-none list-none py-2 border-b border-border text-[11px] font-mono text-heading uppercase tracking-wider [&::-webkit-details-marker]:hidden"><i data-lucide="git-pull-request" class="w-3.5 h-3.5"></i>In review<span id="pcReviewCount" class="text-muted">12</span><i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-auto transition-transform group-open:rotate-180"></i></summary>
-                    <div id="pcReviewRows" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 pt-2">
-                        <a href="https://github.com/storytold/photocraft/pull/6387" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6387</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Video Frames to Layers: every page of a multi-page TIFF</span>
-                            <span data-pr="storytold/photocraft#6387" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6366" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6366</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Type: the text caret shows on a white background</span>
-                            <span data-pr="storytold/photocraft#6366" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6346" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6346</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">File › Open: a file type filter per format</span>
-                            <span data-pr="storytold/photocraft#6346" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6344" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6344</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Replace Color: a Result swatch that sets the sliders</span>
-                            <span data-pr="storytold/photocraft#6344" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6338" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6338</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Smart Filters: an edited filter previews again</span>
-                            <span data-pr="storytold/photocraft#6338" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6335" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6335</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Replace Color: the eyedropper is ready when it opens</span>
-                            <span data-pr="storytold/photocraft#6335" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6039" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6039</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Window › Arrange: tiles keep their documents and get rulers</span>
-                            <span data-pr="storytold/photocraft#6039" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6038" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6038</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Type: Korean paragraphs wrap between words</span>
-                            <span data-pr="storytold/photocraft#6038" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6035" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6035</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Image Size: Indexed Color resamples with Nearest Neighbor</span>
-                            <span data-pr="storytold/photocraft#6035" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6030" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6030</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Help › Search: typed letters go to the field</span>
-                            <span data-pr="storytold/photocraft#6030" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/6026" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#6026</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">Marquee: Fixed Size selects exactly the entered size</span>
-                            <span data-pr="storytold/photocraft#6026" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                        <a href="https://github.com/storytold/photocraft/pull/3567" target="_blank" class="group flex items-center gap-3 py-1.5 border-b border-border">
-                            <span class="font-mono text-[11px] text-muted w-11 shrink-0">#3567</span>
-                            <span class="flex-grow min-w-0 truncate text-xs text-body font-light group-hover:text-heading transition-colors">History panel: New Snapshot dialog and the first snapshot</span>
-                            <span data-pr="storytold/photocraft#3567" class="shrink-0 text-[9px] font-mono uppercase tracking-wider text-muted">In review</span>
-                        </a>
-                    </div>
-                </details>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-6 border border-border bg-black dark-surface flex flex-col gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <span data-stars="nushell/nushell" class="text-[10px] font-mono text-muted">41k ★</span>
-                    </div>
-                    <h3 class="text-base font-medium text-heading"><a href="https://github.com/nushell/nushell" target="_blank" class="hover:underline underline-offset-4">nushell</a></h3>
-                    <p class="text-sm text-body font-light flex-grow">A new type of shell.</p>
-                    <div class="flex items-start justify-between gap-3 border-t border-border pt-3">
-                        <a href="https://github.com/nushell/nushell/pull/19205" target="_blank" class="text-xs text-body font-light hover:text-heading transition-colors"><span class="font-mono text-muted mr-1">#19205</span>open/save: a clear error suggesting def when a converter is an alias</a>
-                        <span data-pr="nushell/nushell#19205" class="shrink-0 border border-border px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                    </div>
-                </div>
-                <div class="p-6 border border-border bg-black dark-surface flex flex-col gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <span class="text-[10px] font-mono text-muted">nginx-compatible</span>
-                    </div>
-                    <h3 class="text-base font-medium text-heading"><a href="https://github.com/gvozdetsky/ruxen" target="_blank" class="hover:underline underline-offset-4">ruxen</a></h3>
-                    <p class="text-sm text-body font-light flex-grow">Experimental nginx-compatible HTTP server and reverse proxy written in Rust.</p>
-                    <div class="flex items-start justify-between gap-3 border-t border-border pt-3">
-                        <a href="https://github.com/gvozdetsky/ruxen/pull/271" target="_blank" class="text-xs text-body font-light hover:text-heading transition-colors"><span class="font-mono text-muted mr-1">#271</span>One status reason table, matching nginx's ngx_http_status_lines[]</a>
-                        <span data-pr="gvozdetsky/ruxen#271" class="shrink-0 border border-border px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-heading">Merged</span>
-                    </div>
-                </div>
-                <div class="p-6 border border-border bg-black dark-surface flex flex-col gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5">Rust</span>
-                        <span class="text-[10px] font-mono text-muted">file dialogs</span>
-                    </div>
-                    <h3 class="text-base font-medium text-heading"><a href="https://github.com/PolyMeilex/rfd" target="_blank" class="hover:underline underline-offset-4">rfd</a></h3>
-                    <p class="text-sm text-body font-light flex-grow">Rusty file dialogs for Windows, macOS, Linux and the web; the dialog crate PhotoCraft uses.</p>
-                    <div class="flex items-start justify-between gap-3 border-t border-border pt-3">
-                        <a href="https://github.com/PolyMeilex/rfd/pull/341" target="_blank" class="text-xs text-body font-light hover:text-heading transition-colors"><span class="font-mono text-muted mr-1">#341</span>xdg: apply the save dialog's selected filter to the file extension</a>
-                        <span data-pr="PolyMeilex/rfd#341" class="shrink-0 border border-border px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-muted">In review</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="attacks" class="space-y-8">
-            <div class="flex items-center justify-between border-b border-border pb-4">
-                <h2 class="text-lg font-medium text-heading">Live Attack Map</h2>
-                <a href="https://github.com/itsF4LCON/hive" target="_blank" class="text-xs font-mono text-muted hover:text-heading transition-colors">hive · honeypot</a>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p class="text-sm text-body font-light max-w-2xl">
-                    A decoy SSH and web server that bots find on their own. Every login attempt and probe it receives shows up here, live. Nothing is ever let in.
-                </p>
-                <a href="https://github.com/itsF4LCON/hive" target="_blank" class="inline-flex items-center justify-center space-x-2 bg-heading text-white hover:bg-body px-5 py-2.5 text-xs font-mono font-medium transition-colors shrink-0">
-                    <span>View source on GitHub</span>
-                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div class="lg:col-span-2 border border-border bg-black dark-surface p-4 relative">
-                    <svg id="hiveMap" viewBox="0 0 960 500" class="w-full h-auto block" role="img" aria-label="World map of attack sources in the last 24 hours"></svg>
-                    <div id="hiveMapNote" class="absolute bottom-3 left-4 text-[10px] font-mono text-muted uppercase tracking-wider">Sources · last 24h</div>
-                    <a href="https://db-ip.com" target="_blank" rel="noopener" class="absolute bottom-3 right-4 text-[10px] font-mono text-muted hover:text-heading transition-colors">IP geolocation by DB-IP</a>
-                </div>
-
-                <div class="grid grid-cols-3 lg:grid-cols-1 gap-4">
-                    <div class="border border-border bg-surface p-4">
-                        <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">Attempts · 24h</div>
-                        <div id="hiveTotal" class="text-2xl font-medium text-heading font-mono">–</div>
-                    </div>
-                    <div class="border border-border bg-surface p-4">
-                        <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">Sources · 24h</div>
-                        <div id="hiveSources" class="text-2xl font-medium text-heading font-mono">–</div>
-                    </div>
-                    <div class="border border-border bg-surface p-4">
-                        <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">Top country · 7d</div>
-                        <div id="hiveCountry" class="text-2xl font-medium text-heading font-mono">–</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-                <div class="border border-border bg-surface p-4 md:col-span-1">
-                    <h3 class="text-[10px] text-muted uppercase tracking-wider mb-3">Top passwords · 7d</h3>
-                    <ol id="hivePasswords" class="space-y-1.5"><li class="text-muted">–</li></ol>
-                </div>
-                <div class="border border-border bg-surface p-4 md:col-span-1">
-                    <h3 class="text-[10px] text-muted uppercase tracking-wider mb-3">Top probed paths · 7d</h3>
-                    <ol id="hivePaths" class="space-y-1.5"><li class="text-muted">–</li></ol>
-                </div>
-                <div class="border border-border bg-surface p-4 md:col-span-1">
-                    <h3 class="text-[10px] text-muted uppercase tracking-wider mb-3">Top usernames · 7d</h3>
-                    <ol id="hiveUsers" class="space-y-1.5"><li class="text-muted">–</li></ol>
-                </div>
-            </div>
-
-            <div class="p-6 border border-border bg-surface font-mono text-xs overflow-hidden min-h-[160px]">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[10px] text-muted uppercase tracking-wider">Live feed</span>
-                    <span id="hiveStatus" class="text-[10px] text-muted uppercase tracking-wider">Connecting...</span>
-                </div>
-                <div id="hiveFeed" class="space-y-2">
-                    <div class="text-muted animate-pulse">Waiting for the first attackers...</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="activity" class="space-y-8">
-            <div class="flex items-center justify-between border-b border-border pb-4">
-                <h2 class="text-lg font-medium text-heading">Live GitHub Activity</h2>
-                <span class="text-xs font-mono text-muted">Activity Stream</span>
-            </div>
-
-            <div class="p-6 border border-border bg-surface font-mono text-xs overflow-hidden relative min-h-[200px]">
-                <div id="githubActivityFeed" class="space-y-4">
-                    <div class="text-muted animate-pulse">Fetching live activity...</div>
-                </div>
-            </div>
-        </section>
+        <div class="flex items-center gap-3">
+          <span>INK</span>
+          <button type="button" id="replayInkBtn" class="border border-[#d4d1c9] px-2 py-0.5 text-[#141413] hover:bg-[#141413] hover:text-[#fbfaf7] transition-colors cursor-pointer">Replay</button>
+          <span class="hidden sm:inline">SKY</span>
+          <button type="button" id="skyCycleBtn" class="border border-[#d4d1c9] px-2 py-0.5 text-[#141413] hover:bg-[#141413] hover:text-[#fbfaf7] transition-colors cursor-pointer">Auto</button>
+        </div>
+      </footer>
 
     </main>
+  </div>
 
-    <footer class="border-t border-border bg-surface py-8">
-        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-muted gap-4">
-            <div>
-                <span>XIV LABS &copy; 2026 / itsF4LCON</span>
-            </div>
-            <div class="flex space-x-6">
-                <a href="https://github.com/itsF4LCON" target="_blank" class="hover:text-heading transition-colors">GitHub</a>
-                <a href="https://pypi.org/user/itsF4LCON/" target="_blank" class="hover:text-heading transition-colors">Pypi</a>
-                <a href="https://www.linkedin.com/in/rangeerts/" target="_blank" class="hover:text-heading transition-colors">LinkedIn</a>
-            </div>
-        </div>
-    </footer>
+  <script>
 
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        try { lucide.createIcons(); } catch (e) { console.error('Lucide failed to load:', e); }
-        fetchGitHubActivity();
-        setupApsDemo();
-        setupHive();
-        setupPrStatuses();
-        setupStarCounts();
-    });
+    (() => {
+      const canvas = document.getElementById('inkCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let animId = null;
 
-    const PR_STATUS_CACHE_KEY = 'pr-status-v1';
+      const STROKES = [
+        [
+          [36, 36, 0.70], [29, 68, 0.85], [22, 100, 0.92]
+        ],
 
-    // Keep the Open Source badges current as PRs are merged: one GitHub search for my public PRs,
-    // cached for an hour. Without it the page shows the statuses written in the HTML.
-    async function setupPrStatuses() {
-        const badges = document.querySelectorAll('[data-pr]');
-        if (!badges.length) return;
-        let states = null;
-        try {
-            const c = JSON.parse(localStorage.getItem(PR_STATUS_CACHE_KEY));
-            if (c && Date.now() - c.at < 3600000) states = c.states;
-        } catch (e) {}
-        if (!states) {
-            try {
-                const res = await fetch('https://api.github.com/search/issues?q=author:itsF4LCON+type:pr+is:public&per_page=100');
-                if (!res.ok) return;
-                const data = await res.json();
-                states = {};
-                for (const pr of data.items || []) {
-                    const m = pr.html_url.match(/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)/);
-                    if (!m) continue;
-                    states[`${m[1]}#${m[2]}`] = pr.pull_request && pr.pull_request.merged_at ? 'merged' : pr.state === 'open' ? 'review' : 'closed';
-                }
-                try { localStorage.setItem(PR_STATUS_CACHE_KEY, JSON.stringify({ at: Date.now(), states })); } catch (e) {}
-            } catch (e) {
-                return;
-            }
+        [
+          [26, 44, 0.58], [52, 33, 0.80], [65, 48, 0.86], [48, 68, 0.78], [30, 72, 0.66],
+          [54, 98, 0.90], [70, 90, 0.44],
+
+          [94, 69, 0.68], [78, 65, 0.78], [67, 84, 0.88], [78, 101, 0.92], [95, 73, 0.62], [93, 99, 0.86], [112, 90, 0.46],
+
+          [123, 67, 0.76], [118, 99, 0.88], [125, 76, 0.55], [142, 66, 0.78], [144, 99, 0.90], [164, 91, 0.42]
+        ],
+
+        [
+
+          [214, 71, 0.62], [196, 63, 0.82], [180, 82, 0.92], [190, 100, 0.90], [212, 74, 0.66],
+          [194, 134, 0.95], [176, 148, 1.05], [186, 128, 0.72], [220, 92, 0.44],
+
+          [242, 77, 0.65], [244, 65, 0.78], [229, 67, 0.84], [223, 86, 0.90], [236, 100, 0.88], [256, 89, 0.46],
+
+          [276, 77, 0.65], [278, 65, 0.78], [263, 67, 0.84], [257, 86, 0.90], [270, 100, 0.88], [289, 89, 0.46],
+
+          [299, 67, 0.74], [307, 72, 0.65], [317, 67, 0.60], [312, 99, 0.86], [332, 87, 0.45],
+
+          [356, 30, 0.72], [342, 97, 0.92], [364, 90, 0.46],
+
+          [380, 67, 0.76], [390, 87, 0.92], [376, 101, 0.90], [364, 94, 0.68], [404, 86, 0.85]
+        ],
+
+        [
+          [330, 56, 0.35], [354, 52, 0.62], [376, 47, 0.25]
+        ]
+      ];
+
+      function catmullRom3(pts, samplesPerSeg = 18) {
+        const out = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[Math.min(pts.length - 1, i + 2)];
+          for (let s = 0; s < samplesPerSeg; s++) {
+            const t = s / samplesPerSeg, t2 = t * t, t3 = t2 * t;
+            const interp = (idx) => 0.5 * (
+              (2 * p1[idx]) +
+              (-p0[idx] + p2[idx]) * t +
+              (2 * p0[idx] - 5 * p1[idx] + 4 * p2[idx] - p3[idx]) * t2 +
+              (-p0[idx] + 3 * p1[idx] - 3 * p2[idx] + p3[idx]) * t3
+            );
+            out.push([interp(0), interp(1), Math.max(0.12, interp(2))]);
+          }
         }
-        const labels = { merged: 'Merged', review: 'In review', closed: 'Closed' };
-        badges.forEach(b => {
-            const state = states[b.dataset.pr];
-            if (!state) return;
-            b.textContent = labels[state];
-            b.classList.toggle('text-heading', state === 'merged');
-            b.classList.toggle('text-muted', state !== 'merged');
-        });
-        // A PhotoCraft PR merged since the HTML was written moves from In review to Recently merged.
-        const recent = document.getElementById('pcRecent');
-        document.querySelectorAll('#pcReviewRows [data-pr]').forEach(b => {
-            if (recent && b.textContent === 'Merged') recent.appendChild(b.closest('a'));
-        });
-        const recentGroup = document.getElementById('pcRecentGroup');
-        if (recentGroup) recentGroup.hidden = !recent.children.length;
-        // The PhotoCraft tiles and dropdowns count the badges as they now read.
-        const pc = [...document.querySelectorAll('[data-pr^="storytold/photocraft#"]')];
-        const count = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
-        const merged = pc.filter(b => b.textContent === 'Merged').length;
-        count('pcMerged', merged);
-        count('pcMergedCount', merged);
-        count('pcReview', pc.filter(b => b.textContent === 'In review').length);
-        count('pcReviewCount', document.querySelectorAll('#pcReviewRows a').length);
-        count('pcTotal', pc.length);
-    }
+        out.push(pts[pts.length - 1]);
+        return out;
+      }
 
-    const STAR_CACHE_KEY = 'repo-stars-v1';
+      const curves = STROKES.map(s => catmullRom3(s, 18));
 
-    // Keep the repos' star badges current: one GitHub request per repo, cached for an hour.
-    // Without it the page shows the counts written in the HTML.
-    async function setupStarCounts() {
-        const badges = [...document.querySelectorAll('[data-stars]')];
-        if (!badges.length) return;
-        let stars = {};
-        try {
-            const c = JSON.parse(localStorage.getItem(STAR_CACHE_KEY));
-            if (c && Date.now() - c.at < 3600000) stars = c.stars || {};
-        } catch (e) {}
-        const repos = [...new Set(badges.map(b => b.dataset.stars))];
-        const missing = repos.filter(r => typeof stars[r] !== 'number');
-        if (missing.length) {
-            await Promise.all(missing.map(async r => {
-                try {
-                    const res = await fetch(`https://api.github.com/repos/${r}`);
-                    if (!res.ok) return;
-                    const data = await res.json();
-                    if (typeof data.stargazers_count === 'number') stars[r] = data.stargazers_count;
-                } catch (e) {}
-            }));
-            try { localStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ at: Date.now(), stars })); } catch (e) {}
-        }
-        // 54456 → "54k", 4210 → "4.2k", 830 → "830", as the badges are written.
-        const short = n => n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`;
-        badges.forEach(b => {
-            const n = stars[b.dataset.stars];
-            if (typeof n === 'number') b.textContent = `${short(n)} ★`;
-        });
-    }
+      function stampInkDab(x, y, radius, alpha) {
+        const g = ctx.createRadialGradient(x, y, radius * 0.15, x, y, radius);
+        g.addColorStop(0, `rgba(22, 22, 21, ${alpha.toFixed(3)})`);
+        g.addColorStop(0.55, `rgba(28, 28, 26, ${(alpha * 0.65).toFixed(3)})`);
+        g.addColorStop(1, 'rgba(28, 28, 26, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-    function setupApsDemo() {
-        const form = document.getElementById('apsDemoForm');
-        if (!form) return;
-        const input = document.getElementById('apsDemoInput');
-        const btn = document.getElementById('apsDemoBtn');
-        const out = document.getElementById('apsDemoResult');
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w: rect.width, h: rect.height };
+      }
 
-        const show = (tone, label, detail) => {
-            const tones = {
-                safe: 'border-emerald-700 text-emerald-800 bg-emerald-50',
-                blocked: 'border-red-700 text-red-800 bg-red-50',
-                info: 'border-border text-muted bg-card'
-            };
-            out.className = `border px-4 py-3 font-mono text-xs ${tones[tone]}`;
-            out.textContent = '';
-            const strong = document.createElement('div');
-            strong.className = 'font-medium mb-1';
-            strong.textContent = label;
-            const p = document.createElement('div');
-            p.className = 'opacity-80 break-words';
-            p.textContent = detail;
-            out.append(strong, p);
+      function playCalligraphy() {
+        if (animId) cancelAnimationFrame(animId);
+        const { w, h } = resize();
+        ctx.clearRect(0, 0, w, h);
+
+        const isMobile = w < 768;
+        const scale = isMobile ? Math.min((w - 48) / 420, 0.88) : Math.min(w * 0.56 / 420, 1.48);
+        const originX = isMobile ? Math.max(22, (w - 410 * scale) * 0.5) : w * 0.11;
+        const originY = isMobile ? 205 : h * 0.63;
+        const angle = isMobile ? -0.18 : -0.32;
+        const cosA = Math.cos(angle), sinA = Math.sin(angle);
+
+        const toCanvas = (pt) => {
+          const sx = pt[0] * scale;
+          const sy = (pt[1] - 88) * scale;
+          return [
+            originX + sx * cosA - sy * sinA,
+            originY + sx * sinA + sy * cosA,
+            pt[2]
+          ];
         };
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            let url = input.value.trim();
-            if (!url) return;
-            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-
-            btn.disabled = true;
-            btn.textContent = 'Scanning...';
-            const started = performance.now();
-            try {
-                const res = await fetch('https://api.xivlabs.tech/scan', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url })
-                });
-                const ms = Math.round(performance.now() - started);
-                if (res.ok) {
-                    const data = await res.json();
-                    show(data.blocked ? 'blocked' : 'safe',
-                        `${data.blocked ? 'BLOCKED' : 'SAFE'} · ${ms}ms round trip`,
-                        data.reason || '');
-                } else if (res.status === 429) {
-                    show('info', 'RATE LIMITED', 'The demo allows 5 scans per minute. Try again shortly, or get a free API key for more.');
-                } else {
-                    show('info', `ERROR ${res.status}`, (await res.text()) || 'The scanner rejected this request.');
-                }
-            } catch (err) {
-                console.error('aps demo error:', err);
-                show('info', 'ERR_CONNECTION', 'Could not reach the aps API.');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Scan';
+        const dabs = [];
+        for (const c of curves) {
+          const strokeDabs = [];
+          for (let i = 1; i < c.length; i++) {
+            const a = toCanvas(c[i - 1]);
+            const b = toCanvas(c[i]);
+            const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            const steps = Math.max(1, Math.ceil(dist / 1.4));
+            for (let k = 0; k < steps; k++) {
+              const f = k / steps;
+              const x = a[0] + (b[0] - a[0]) * f;
+              const y = a[1] + (b[1] - a[1]) * f;
+              const p = a[2] + (b[2] - a[2]) * f;
+              strokeDabs.push([x, y, p]);
             }
-        });
-    }
-
-    const ACTIVITY_CACHE_KEY = 'gh-activity-v1';
-    const ACTIVITY_TTL_MS = 10 * 60 * 1000;
-
-    class RateLimited extends Error {}
-
-    function readActivityCache() {
-        try {
-            const c = JSON.parse(localStorage.getItem(ACTIVITY_CACHE_KEY));
-            return c && Array.isArray(c.items) ? c : null;
-        } catch (e) {
-            return null;
-        }
-    }
-
-    function writeActivityCache(items) {
-        try {
-            localStorage.setItem(ACTIVITY_CACHE_KEY, JSON.stringify({ at: Date.now(), items }));
-        } catch (e) {}
-    }
-
-    function renderActivity(container, items) {
-        container.innerHTML = '';
-        items.forEach(item => appendFeedItem(container, item.repoName, item.message, timeSince(new Date(item.date))));
-    }
-
-    async function fetchGitHubActivity() {
-        const feedContainer = document.getElementById('githubActivityFeed');
-        if (!feedContainer) return;
-
-        const cached = readActivityCache();
-        if (cached && Date.now() - cached.at < ACTIVITY_TTL_MS) {
-            renderActivity(feedContainer, cached.items);
-            return;
+          }
+          dabs.push(strokeDabs);
         }
 
-        try {
-            const items = await loadGitHubActivity('itsF4LCON');
-            if (items.length > 0) {
-                writeActivityCache(items);
-                renderActivity(feedContainer, items);
-            } else if (cached) {
-                renderActivity(feedContainer, cached.items);
-            } else {
-                feedContainer.innerHTML = '<div class="text-muted">No public activity found on GitHub.</div>';
+        let sIdx = 0;
+        let dIdx = 0;
+        let pauseFrames = 0;
+
+        function tick() {
+          if (sIdx >= dabs.length) { animId = null; return; }
+          if (pauseFrames > 0) { pauseFrames--; animId = requestAnimationFrame(tick); return; }
+
+          const list = dabs[sIdx];
+
+          const batch = 11;
+          for (let n = 0; n < batch; n++) {
+            if (dIdx >= list.length) {
+              sIdx++;
+              dIdx = 0;
+              pauseFrames = 7;
+              break;
             }
-        } catch (error) {
-            if (cached) {
-                renderActivity(feedContainer, cached.items);
-            } else if (error instanceof RateLimited) {
-                renderError(feedContainer, 'ERR_RATE_LIMIT', 'GitHub API rate limit reached. Please try again later.');
-            } else {
-                console.error('GitHub Fetch Error:', error);
-                renderError(feedContainer, 'ERR_CONNECTION', 'Unable to fetch activity stream from GitHub API.');
-            }
-        }
-    }
+            const [x, y, p] = list[dIdx];
 
-    async function loadGitHubActivity(username) {
-        const eventsRes = await fetch(`https://api.github.com/users/${username}/events/public`);
-        if (eventsRes.status === 403 || eventsRes.status === 429) throw new RateLimited();
-
-        if (eventsRes.ok) {
-            const events = await eventsRes.json();
-            const pushEvents = Array.isArray(events)
-                ? events
-                    .filter(e => e.type === 'PushEvent')
-                    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-                    .slice(0, 6)
-                : [];
-            if (pushEvents.length > 0) return loadPushEvents(pushEvents);
+            const jx = Math.sin(dIdx * 1.7 + sIdx) * 0.45;
+            const jy = Math.cos(dIdx * 2.3 + sIdx) * 0.45;
+            const r = Math.max(1.8, (1.6 + p * 8.4) * Math.min(1.2, scale));
+            const alpha = 0.12 + p * 0.20;
+            stampInkDab(x + jx, y + jy, r, alpha);
+            dIdx++;
+          }
+          animId = requestAnimationFrame(tick);
         }
 
-        const reposRes = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=5`);
-        if (reposRes.status === 403 || reposRes.status === 429) throw new RateLimited();
-        if (!reposRes.ok) return [];
-        const repos = await reposRes.json();
-        return Array.isArray(repos) ? loadRecentCommitsFromRepos(repos) : [];
-    }
+        animId = requestAnimationFrame(tick);
+      }
 
-    async function loadPushEvents(events) {
-        return Promise.all(events.map(async (event) => {
-            const repoName = event.repo ? event.repo.name : 'Unknown Repository';
-            const payload = event.payload || {};
-            const branch = (payload.ref || '').replace('refs/heads/', '');
-            let commitMsg = null;
+      document.getElementById('replayInkBtn')?.addEventListener('click', playCalligraphy);
+      window.addEventListener('resize', playCalligraphy);
+      setTimeout(playCalligraphy, 240);
+    })();
 
-            if (payload.commits && payload.commits.length > 0) {
-                commitMsg = payload.commits[payload.commits.length - 1].message;
-            } else if (payload.head) {
-                try {
-                    const res = await fetch(`https://api.github.com/repos/${repoName}/commits/${payload.head}`);
-                    if (res.ok) {
-                        const commit = await res.json();
-                        commitMsg = commit.commit && commit.commit.message;
-                    }
-                } catch (e) {}
-            }
-
-            return {
-                repoName,
-                message: commitMsg ? commitMsg.split('\n')[0] : `Pushed to ${branch || 'repository'}`,
-                date: event.created_at
-            };
-        }));
-    }
-
-    async function loadRecentCommitsFromRepos(repos) {
-        const results = await Promise.all(repos.map(async (repo) => {
-            try {
-                const res = await fetch(`https://api.github.com/repos/${repo.full_name}/commits?per_page=1`);
-                if (!res.ok) return null;
-                const commits = await res.json();
-                if (Array.isArray(commits) && commits.length > 0) {
-                    return {
-                        repoName: repo.full_name,
-                        message: commits[0].commit.message.split('\n')[0],
-                        date: commits[0].commit.committer.date
-                    };
-                }
-            } catch (e) {}
-            return null;
-        }));
-        return results.filter(Boolean).sort((a, b) => new Date(b.date) - new Date(a.date));
-    }
-
-    function appendFeedItem(container, repoName, description, timeAgo) {
-        const item = document.createElement('div');
-        item.className = 'border-l-2 border-border pl-4 py-1 hover:border-borderHover transition-colors';
-        item.innerHTML = `
-            <div class="flex justify-between items-start mb-1 gap-4">
-                <a href="https://github.com/${repoName}" target="_blank" class="text-heading font-medium truncate hover:underline">${escapeHTML(repoName)}</a>
-                <span class="text-muted shrink-0 text-[10px] uppercase tracking-wider">${timeAgo}</span>
-            </div>
-            <div class="text-body truncate opacity-80">${escapeHTML(description)}</div>
-        `;
-        container.appendChild(item);
-    }
-
-    function renderError(container, code, message) {
-        container.innerHTML = `
-            <div class="text-muted border border-border px-4 py-3 bg-card inline-block">
-                ${code}: ${message}
-            </div>`;
-    }
-
-    // Attacker-controlled data: render every string with escapeHTML() or textContent.
-    const HIVE_API = (['localhost', '127.0.0.1'].includes(location.hostname)
-        && new URLSearchParams(location.search).get('hive')) || 'https://hive.xivlabs.tech';
-    const hiveSeen = new Set();
-    let hiveProjection = null;
-
-    async function setupHive() {
-        if (!document.getElementById('hiveMap')) return;
-        await drawHiveMap();
-        refreshHiveStats();
-        refreshHiveFeed();
-        setInterval(refreshHiveFeed, 30000);
-        setInterval(refreshHiveStats, 60000);
-    }
-
-    async function drawHiveMap() {
-        const svg = document.getElementById('hiveMap');
-        try {
-            for (let i = 0; i < 50 && !(window.d3 && d3.geoPath && window.topojson); i++) {
-                await new Promise(r => setTimeout(r, 100));
-            }
-            const world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
-            hiveProjection = d3.geoNaturalEarth1().fitSize([960, 500], { type: 'Sphere' });
-            const path = d3.geoPath(hiveProjection);
-            const land = topojson.feature(world, world.objects.countries);
-            const borders = topojson.mesh(world, world.objects.countries, (a, b) => a !== b);
-            svg.innerHTML = `
-                <path d="${path({ type: 'Sphere' })}" fill="#0c0a09" stroke="#292524"/>
-                <path d="${path(land)}" fill="#292524"/>
-                <path d="${path(borders)}" fill="none" stroke="#0c0a09" stroke-width="0.5"/>
-                <g id="hivePoints"></g>
-                <g id="hivePings"></g>`;
-        } catch (e) {
-            console.error('hive map failed:', e);
-            document.getElementById('hiveMapNote').textContent = 'Map unavailable';
-        }
-    }
-
-    function hiveXY(lon, lat) {
-        if (!hiveProjection || lon == null || lat == null) return null;
-        const p = hiveProjection([lon, lat]);
-        return p && isFinite(p[0]) && isFinite(p[1]) ? p : null;
-    }
-
-    function hiveList(id, rows, fmt) {
-        const el = document.getElementById(id);
-        if (!rows || rows.length === 0) {
-            el.innerHTML = '<li class="text-muted">Nothing yet</li>';
-            return;
-        }
-        el.innerHTML = rows.map(r => `
-            <li class="flex justify-between gap-4">
-                <span class="text-heading truncate">${escapeHTML(fmt ? fmt(r.k) : r.k)}</span>
-                <span class="text-muted shrink-0">${Number(r.n).toLocaleString()}</span>
-            </li>`).join('');
-    }
-
-    async function refreshHiveStats() {
-        try {
-            const res = await fetch(`${HIVE_API}/stats`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const s = await res.json();
-            document.getElementById('hiveTotal').textContent = Number(s.total_24h).toLocaleString();
-            document.getElementById('hiveSources').textContent = Number(s.unique_sources_24h).toLocaleString();
-            document.getElementById('hiveCountry').textContent = (s.top_countries[0] && s.top_countries[0].k) || '–';
-            hiveList('hivePasswords', s.top_passwords);
-            hiveList('hivePaths', s.top_paths);
-            hiveList('hiveUsers', s.top_usernames);
-
-            const g = document.getElementById('hivePoints');
-            if (g) {
-                const max = Math.max(1, ...s.points_24h.map(p => p.n));
-                g.innerHTML = s.points_24h.map(p => {
-                    const xy = hiveXY(p.lon, p.lat);
-                    if (!xy) return '';
-                    const radius = 2 + 6 * Math.sqrt(p.n / max);
-                    return `<circle cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="${radius.toFixed(1)}" fill="#ef4444" fill-opacity="0.55"><title>${Number(p.n)} hits</title></circle>`;
-                }).join('');
-            }
-        } catch (e) {
-            console.error('hive stats failed:', e);
-        }
-    }
-
-    async function refreshHiveFeed() {
-        const feed = document.getElementById('hiveFeed');
-        const status = document.getElementById('hiveStatus');
-        try {
-            const res = await fetch(`${HIVE_API}/recent?limit=12`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const events = await res.json();
-            status.textContent = 'Live · updates every minute';
-
-            if (events.length === 0) {
-                feed.innerHTML = '<div class="text-muted">Waiting for the first attackers...</div>';
-                return;
-            }
-
-            const pings = document.getElementById('hivePings');
-            const firstLoad = hiveSeen.size === 0;
-            feed.innerHTML = events.map(e => {
-                const key = `${e.ts}|${e.ip_masked}|${e.username}|${e.password}|${e.path}`;
-                const isNew = !hiveSeen.has(key);
-                hiveSeen.add(key);
-                if (isNew && !firstLoad && pings) {
-                    const xy = hiveXY(e.lon, e.lat);
-                    if (xy) {
-                        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                        c.setAttribute('cx', xy[0]); c.setAttribute('cy', xy[1]); c.setAttribute('r', 4);
-                        c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#ef4444'); c.setAttribute('stroke-width', 1.5);
-                        c.classList.add('hive-ping');
-                        pings.appendChild(c);
-                        setTimeout(() => c.remove(), 5000);
-                    }
-                }
-                const what = e.service === 'ssh'
-                    ? `<span class="text-muted">SSH</span> ${escapeHTML(e.username)} <span class="text-muted">/</span> ${escapeHTML(e.password)}`
-                    : `<span class="text-muted">HTTP</span> ${escapeHTML(e.method)} ${escapeHTML(e.path)}`;
-                const when = timeSince(new Date(Math.min(e.ts * 1000, Date.now())));
-                return `
-                    <div class="flex justify-between items-start gap-4 border-l-2 ${isNew && !firstLoad ? 'border-red-500' : 'border-border'} pl-3 py-0.5">
-                        <div class="text-heading truncate">${what}</div>
-                        <div class="text-muted shrink-0 text-[10px] uppercase tracking-wider">${escapeHTML(e.country || '??')} · ${when}</div>
-                    </div>`;
-            }).join('');
-            if (hiveSeen.size > 2000) hiveSeen.clear();
-        } catch (e) {
-            console.error('hive feed failed:', e);
-            status.textContent = 'Offline';
-        }
-    }
-
-    function escapeHTML(str) {
-        return (str || '').replace(/[&<>'"]/g, 
-            tag => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                "'": '&#39;',
-                '"': '&quot;'
-            }[tag] || tag)
-        );
-    }
-
-    function timeSince(date) {
-        const seconds = Math.floor((new Date() - date) / 1000);
-        let interval = seconds / 31536000;
-        if (interval > 1) return Math.floor(interval) + "y ago";
-        interval = seconds / 2592000;
-        if (interval > 1) return Math.floor(interval) + "mo ago";
-        interval = seconds / 86400;
-        if (interval > 1) return Math.floor(interval) + "d ago";
-        interval = seconds / 3600;
-        if (interval > 1) return Math.floor(interval) + "h ago";
-        interval = seconds / 60;
-        if (interval > 1) return Math.floor(interval) + "m ago";
-        return Math.floor(seconds) + "s ago";
-    }
-</script>
-  <script>
     (() => {
-      const toggle = document.getElementById('menu-toggle');
-      const menu = document.getElementById('mobile-nav');
-      if (!toggle || !menu) return;
-      const setOpen = (open) => {
-        menu.classList.toggle('hidden', !open);
-        toggle.setAttribute('aria-expanded', open);
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        toggle.querySelector('.menu-open').classList.toggle('hidden', open);
-        toggle.querySelector('.menu-close').classList.toggle('hidden', !open);
-      };
-      toggle.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
-      menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-      matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+      const btn = document.getElementById('pokeToggle');
+      const img = document.getElementById('pokeImg');
+      const label = document.getElementById('pokeLabel');
+      if (!btn || !img || !label) return;
+      const mons = [
+        { name: 'NOTE-002 — #560 Scrafty', src: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/560.png', alt: 'Scrafty Gen V sprite' },
+        { name: 'NOTE-002 — #644 Zekrom', src: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/644.png', alt: 'Zekrom Gen V sprite' }
+      ];
+      let idx = 0;
+      btn.addEventListener('click', () => {
+        idx = (idx + 1) % mons.length;
+        img.src = mons[idx].src;
+        img.alt = mons[idx].alt;
+        label.textContent = mons[idx].name;
+      });
     })();
   </script>
+  <script src="./footer.js"></script>
 </body>
 </html>

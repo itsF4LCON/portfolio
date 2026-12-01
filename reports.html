@@ -3,156 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>hive Weekly Reports — XIV Labs</title>
+  <title>hive Weekly Reports — F4LCON</title>
   <meta name="description" content="Weekly reports and a free blocklist from the hive honeypot.">
+  <meta name="theme-color" content="#111513">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            surface: '#f5f1e8',
-            card: '#fffaf0',
-            border: '#c8c0b3',
-            borderHover: '#000000',
-            heading: '#000000',
-            body: '#24211d',
-            muted: '#5d574e',
-          },
-          fontFamily: {
-            mono: ['"JetBrains Mono"', 'monospace'],
-            sans: ['"Inter"', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
   <style>
-    body {
-      background-color: #edeae2;
-      color: #000000;
-      font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #000; }
-    ::-webkit-scrollbar-thumb { background: #000; }
-
-    .interactive-element { transition: all 0.2s ease; }
-    .interactive-element:hover { border-color: #000000; }
-
-    .dark-surface { background-color: #000000; color: #ffffff; }
-    .dark-surface .text-heading { color: #ffffff; }
-    .dark-surface .text-body { color: #d6d3d1; }
-    .dark-surface .text-muted { color: #a8a29e; }
-    .dark-surface .bg-muted { background-color: #a8a29e; }
-    .dark-surface .hover\:text-heading:hover,
-    .dark-surface.group:hover .group-hover\:text-heading { color: #ffffff; }
-
-    pre {
-      background: #000;
-      color: #e5e7eb;
-      padding: 1rem 1.25rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      overflow-x: auto;
-    }
-    .up   { color: #b91c1c; }
+.up   { color: #b91c1c; }
     .down { color: #15803d; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-black selection:text-white">
+<body>
+  <div class="mist-backdrop">
+    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
 
-  <header class="border-b border-border bg-black dark-surface sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center group">
-        <span class="font-mono text-xs font-medium tracking-wider text-white flex items-center gap-2">
-          F4LCON <span class="text-muted">/</span> xivlabs.tech
-        </span>
-      </a>
+      <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+        <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn">Projects &gt;</a>
+          <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
+          <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
+          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
 
-      <nav class="hidden md:flex items-center space-x-8 text-xs font-mono">
-        <a href="/#about"      class="text-muted hover:text-white transition-colors">About</a>
-        <a href="/#projects"   class="text-muted hover:text-white transition-colors">Projects</a>
-        <a href="/#tech-stack"   class="text-muted hover:text-white transition-colors">Tech Stack</a>
-        <a href="/#open-source"   class="text-muted hover:text-white transition-colors">Open Source</a>
-        <a href="/#attacks"    class="text-muted hover:text-white transition-colors">Attacks</a>
-        <a href="/reports"     class="text-white transition-colors">Reports</a>
-        <a href="/resume" class="text-muted hover:text-white transition-colors">Resume</a>
-        <a href="/#activity"   class="text-muted hover:text-white transition-colors">Activity</a>
-        <a href="https://github.com/itsF4LCON" target="_blank" class="text-muted hover:text-white transition-colors">GitHub</a>
-      </nav>
+      <div class="p-6 sm:p-10 space-y-12 flex-grow">
 
-      <div class="flex items-center gap-4">
-        <div class="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-muted">
-          <span class="w-1.5 h-1.5 bg-muted rounded-full"></span>
-          <span>BE</span>
-        </div>
-        <button type="button" id="menu-toggle" class="md:hidden -mr-2 p-2 text-white" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
-          <svg class="menu-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="menu-close w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="note-label">THREAT INTEL // WEEKLY DIGEST</div>
+            <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
+              hive Weekly Reports.
+            </h1>
+            <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
+              hive pretends to be an SSH server and a forgotten nginx box. Every Monday it publishes what hit it that week, along with a free blocklist of the addresses behind it.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="https://github.com/itsF4LCON/hive-blocklist" target="_blank" rel="noopener" class="mono-btn-solid">Get Blocklist ↗</a>
+            <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
+          </div>
+        </section>
+
+        <section id="content" class="space-y-8" aria-live="polite">
+          <p class="text-xs font-mono text-[#7a7872] animate-pulse">Loading reports…</p>
+        </section>
+
       </div>
-    </div>
-    <nav id="mobile-nav" class="md:hidden hidden" aria-label="Main">
-      <a href="/#about" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">About</a>
-      <a href="/#projects" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Projects</a>
-      <a href="/#tech-stack" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Tech Stack</a>
-      <a href="/#open-source" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Open Source</a>
-      <a href="/#attacks" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Attacks</a>
-      <a href="/reports" aria-current="page" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-white transition-colors">Reports</a>
-      <a href="/resume" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Resume</a>
-      <a href="/#activity" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Activity</a>
-      <a href="https://github.com/itsF4LCON" target="_blank" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">GitHub</a>
-    </nav>
-  </header>
 
-  <main class="max-w-5xl mx-auto px-6 pt-24 pb-20 space-y-16 w-full flex-grow">
+      <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span>Lists expire 7 days after an address stops attacking.</span>
+        <a href="https://github.com/itsF4LCON/hive-blocklist/issues" target="_blank" rel="noopener" class="hover:text-[#141413] underline underline-offset-2">Listed by mistake?</a>
+      </footer>
 
-    <section class="space-y-6">
-      <div class="inline-flex items-center border border-border px-3 py-1 text-[10px] font-mono text-muted uppercase tracking-wider">
-        Threat Intel
-      </div>
-      <div class="space-y-3 max-w-2xl">
-        <h1 class="text-4xl sm:text-5xl font-medium text-heading tracking-tight">hive weekly reports</h1>
-        <p class="text-lg leading-relaxed text-body font-light">
-          hive is a honeypot that pretends to be an SSH server and a forgotten nginx box. Every Monday it publishes
-          what hit it that week, along with a free blocklist of the addresses behind it.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <a href="https://github.com/itsF4LCON/hive-blocklist" target="_blank"
-           class="inline-flex items-center space-x-2 bg-heading text-white hover:bg-body px-5 py-2.5 text-xs font-mono font-medium transition-colors">
-          <span>Get the Blocklist</span>
-          <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-        </a>
-        <a href="https://github.com/itsF4LCON/hive" target="_blank"
-           class="inline-flex items-center space-x-2 border border-border hover:border-borderHover text-heading px-5 py-2.5 text-xs font-mono transition-colors">
-          <span>How hive Works</span>
-          <i data-lucide="arrow-right" class="w-3 h-3"></i>
-        </a>
-      </div>
-    </section>
-
-    <section id="content" class="space-y-8" aria-live="polite">
-      <p class="text-xs font-mono text-muted">Loading reports…</p>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-border">
-    <div class="max-w-5xl mx-auto px-6 py-8 text-[10px] font-mono text-muted flex flex-wrap justify-between gap-4">
-      <span>Data from the hive honeypot. Lists expire 7 days after an address stops attacking.</span>
-      <a href="https://github.com/itsF4LCON/hive-blocklist/issues" target="_blank" class="hover:text-heading underline underline-offset-2">Listed by mistake?</a>
-    </div>
-  </footer>
+    </main>
+  </div>
 
 <script>
   const RAW = 'https://raw.githubusercontent.com/itsF4LCON/hive-blocklist/main';
@@ -171,9 +80,9 @@
   const fmt = n => Number(n || 0).toLocaleString('en-US');
 
   function heading(title, right) {
-    const row = el('div', 'flex items-center justify-between border-b border-border pb-4');
-    row.append(el('h2', 'text-lg font-medium text-heading', title));
-    if (right) row.append(el('span', 'text-xs font-mono text-muted', right));
+    const row = el('div', 'flex items-center justify-between border-b border-[#e2dfd7] pb-3');
+    row.append(el('span', 'note-label text-[#141413]', title));
+    if (right) row.append(el('span', 'note-label', right));
     return row;
   }
 
@@ -190,35 +99,30 @@
   function renderList(index) {
     content.replaceChildren(heading('All reports', String(index.length).padStart(2, '0')));
     if (!index.length) {
-      content.append(el('p', 'text-sm text-body font-light', 'The first report comes out next Monday.'));
+      content.append(el('p', 'text-sm text-[#3f3e3b] font-light', 'The first report comes out next Monday.'));
       return;
     }
-    const grid = el('div', 'grid grid-cols-1 gap-4');
+    const list = el('div', 'border-t border-[#e2dfd7] divide-y divide-[#e2dfd7]');
     for (const w of index) {
-      const a = el('a', 'block p-6 border border-border bg-black dark-surface interactive-element group');
+      const a = el('a', 'block py-5 hover:bg-[#f4f2ec]/60 px-3 -mx-3 transition-colors group');
       a.href = `?w=${encodeURIComponent(w.week)}`;
-      const top = el('div', 'flex items-center justify-between mb-4');
-      top.append(el('span', 'text-[10px] font-mono text-muted uppercase tracking-wider border border-border px-2 py-0.5', w.week));
-      top.append(el('span', 'text-[10px] font-mono text-muted', `${w.period_start} → ${w.period_end}`));
+      const top = el('div', 'flex items-center justify-between mb-2');
+      top.append(el('span', 'font-mono text-[10px] uppercase tracking-wider border border-[#d4d1c9] px-2 py-0.5 text-[#141413]', w.week));
+      top.append(el('span', 'font-mono text-[10px] text-[#7a7872]', `${w.period_start} → ${w.period_end}`));
       a.append(top);
-      a.append(el('h3', 'text-base font-medium text-heading mb-2', w.title));
-      a.append(el('p', 'text-sm text-body font-light mb-4', w.summary));
-      const foot = el('div', 'flex items-center gap-2 text-[10px] font-mono text-muted group-hover:text-heading transition-colors');
-      foot.append(el('span', null, 'Read report'));
-      const icon = el('i', 'w-3 h-3');
-      icon.setAttribute('data-lucide', 'arrow-right');
-      foot.append(icon);
-      a.append(foot);
-      grid.append(a);
+      a.append(el('h3', 'font-editorial text-2xl text-[#141413] mb-1', w.title));
+      a.append(el('p', 'text-sm text-[#3f3e3b] font-light mb-2', w.summary));
+      a.append(el('div', 'font-mono text-[10px] uppercase tracking-wider text-[#7a7872] group-hover:text-[#141413]', 'Read report →'));
+      list.append(a);
     }
-    content.append(grid);
+    content.append(list);
   }
 
   function tile(label, value, sub, subClass) {
-    const t = el('div', 'border border-border p-4 space-y-1');
-    t.append(el('div', 'text-[10px] font-mono text-muted uppercase tracking-wider', label));
-    t.append(el('div', 'text-2xl font-medium text-heading', value));
-    if (sub) t.append(el('div', `text-[11px] font-mono ${subClass || 'text-muted'}`, sub));
+    const t = el('div', 'border border-[#e2dfd7] bg-[#f4f2ec]/50 p-4 space-y-1');
+    t.append(el('div', 'note-label', label));
+    t.append(el('div', 'text-2xl font-mono font-medium text-[#141413]', value));
+    if (sub) t.append(el('div', `text-[11px] font-mono ${subClass || 'text-[#7a7872]'}`, sub));
     return t;
   }
 
@@ -229,19 +133,16 @@
   }
 
   function topTable(title, rows, unit) {
-    const box = el('div', 'border border-border p-5 space-y-3');
-    box.append(el('h3', 'text-[10px] font-mono text-muted uppercase tracking-wider', title));
-    if (!rows.length) {
-      box.append(el('p', 'text-xs font-mono text-muted', 'Nothing this week.'));
-      return box;
-    }
+    const box = el('div', 'border border-[#e2dfd7] p-5 space-y-3 bg-[#fbfaf7]');
+    box.append(el('h3', 'note-label', title));
+    if (!rows.length) { box.append(el('p', 'text-xs font-mono text-[#7a7872]', 'Nothing this week.')); return box; }
     const max = Math.max(...rows.map(r => r.n));
     for (const r of rows) {
       const row = el('div', 'space-y-1');
       const line = el('div', 'flex items-baseline justify-between gap-4 text-xs font-mono');
-      line.append(el('span', 'text-heading truncate', r.k));
-      line.append(el('span', 'text-muted shrink-0', `${fmt(r.n)} ${unit}`));
-      const bar = el('div', 'h-1 bg-black');
+      line.append(el('span', 'text-[#141413] truncate', r.k));
+      line.append(el('span', 'text-[#7a7872] shrink-0', `${fmt(r.n)} ${unit}`));
+      const bar = el('div', 'h-1 bg-[#141413]');
       bar.style.width = `${Math.max(2, (r.n / max) * 100)}%`;
       row.append(line, bar);
       box.append(row);
@@ -251,15 +152,12 @@
 
   function renderReport(r) {
     document.title = `${r.week} — hive Weekly Reports`;
-    const back = el('a', 'inline-flex items-center gap-2 text-xs font-mono text-muted hover:text-heading transition-colors');
+    const back = el('a', 'mono-btn', '<< All reports');
     back.href = location.pathname;
-    const icon = el('i', 'w-3 h-3');
-    icon.setAttribute('data-lucide', 'arrow-left');
-    back.append(icon, el('span', null, 'All reports'));
 
     const head = el('div', 'space-y-2');
-    head.append(el('div', 'text-[10px] font-mono text-muted uppercase tracking-wider', `${r.period_start} → ${r.period_end}`));
-    head.append(el('h2', 'text-2xl sm:text-3xl font-medium text-heading tracking-tight', r.title));
+    head.append(el('div', 'note-label', `${r.period_start} → ${r.period_end}`));
+    head.append(el('h2', 'font-editorial text-3xl sm:text-4xl text-[#141413]', r.title));
 
     const [evSub, evCls] = change(r.change.events, r.previous);
     const [ipSub, ipCls] = change(r.change.ips, r.previous);
@@ -272,7 +170,7 @@
     );
 
     const story = el('div', 'max-w-2xl space-y-3');
-    for (const h of r.highlights) story.append(el('p', 'text-base leading-relaxed text-body font-light', h));
+    for (const h of r.highlights) story.append(el('p', 'text-sm sm:text-base leading-relaxed text-[#3f3e3b] font-light', h));
 
     const tops = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-4');
     tops.append(
@@ -282,28 +180,28 @@
       topTable('Source countries', r.top.countries, 'events'),
     );
 
-    const ipBox = el('div', 'border border-border overflow-x-auto');
+    const ipBox = el('div', 'border border-[#e2dfd7] overflow-x-auto');
     const table = el('table', 'w-full text-xs font-mono');
-    const thead = el('tr', 'text-left text-[10px] text-muted uppercase tracking-wider border-b border-border');
+    const thead = el('tr', 'text-left text-[10px] text-[#7a7872] uppercase tracking-wider border-b border-[#e2dfd7]');
     for (const h of ['Address', 'SSH', 'HTTP', 'Last seen']) thead.append(el('th', 'px-4 py-3 font-normal', h));
     table.append(thead);
     for (const e of r.top_ips) {
-      const tr = el('tr', 'border-b border-border last:border-0');
+      const tr = el('tr', 'border-b border-[#e2dfd7] last:border-0');
       const seen = e.last_seen ? new Date(e.last_seen * 1000).toISOString().slice(0, 16).replace('T', ' ') : '—';
-      tr.append(el('td', 'px-4 py-2 text-heading', e.ip), el('td', 'px-4 py-2', fmt(e.ssh)),
-                el('td', 'px-4 py-2', fmt(e.http)), el('td', 'px-4 py-2 text-muted', seen));
+      tr.append(el('td', 'px-4 py-2 text-[#141413]', e.ip), el('td', 'px-4 py-2', fmt(e.ssh)),
+                el('td', 'px-4 py-2', fmt(e.http)), el('td', 'px-4 py-2 text-[#7a7872]', seen));
       table.append(tr);
     }
     ipBox.append(table);
 
-    const dl = el('div', 'flex flex-wrap gap-3');
+    const dl = el('div', 'flex flex-wrap gap-2.5');
     for (const [name, url] of Object.entries(r.lists || {})) {
-      const a = el('a', 'inline-flex items-center gap-2 border border-border hover:border-borderHover text-heading px-4 py-2 text-xs font-mono transition-colors', name);
+      const a = el('a', 'mono-btn', name);
       a.href = url;
       a.target = '_blank';
       dl.append(a);
     }
-    const usage = el('pre', null,
+    const usage = el('pre', 'paper-pre',
       'curl -fsSL https://raw.githubusercontent.com/itsF4LCON/hive-blocklist/main/lists/ipset.txt | sudo ipset restore\n' +
       'sudo iptables -I INPUT -m set --match-set hive-blocklist src -j DROP');
 
@@ -311,15 +209,14 @@
       back, head, tiles, story,
       heading('What they tried'), tops,
       heading('Busiest addresses', 'top 10'), ipBox,
-      heading('Block them'), el('p', 'text-sm text-body font-light max-w-2xl',
+      heading('Block them'), el('p', 'text-sm text-[#3f3e3b] font-light max-w-2xl',
         'These lists always hold the latest week. Each address drops off 7 days after it stops attacking.'),
       dl, usage,
     );
   }
 
   function renderError(message) {
-    const box = el('div', 'text-xs font-mono text-muted border border-border px-4 py-3 bg-card inline-block', message);
-    content.replaceChildren(box);
+    content.replaceChildren(el('div', 'text-xs font-mono text-[#7a7872] border border-[#e2dfd7] px-4 py-3 bg-[#f4f2ec] inline-block', message));
   }
 
   async function main() {
@@ -336,29 +233,9 @@
       if (!week && e.message.startsWith('404')) renderList([]);
       else renderError(week ? `Couldn't load the report for ${week} (${e.message}).` : `Couldn't load reports (${e.message}).`);
     }
-    if (window.lucide) lucide.createIcons();
   }
-
-  if (window.lucide) lucide.createIcons();
   main();
 </script>
-  <script>
-    (() => {
-      const toggle = document.getElementById('menu-toggle');
-      const menu = document.getElementById('mobile-nav');
-      if (!toggle || !menu) return;
-      const setOpen = (open) => {
-        menu.classList.toggle('hidden', !open);
-        toggle.setAttribute('aria-expanded', open);
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        toggle.querySelector('.menu-open').classList.toggle('hidden', open);
-        toggle.querySelector('.menu-close').classList.toggle('hidden', !open);
-      };
-      toggle.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
-      menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-      matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
-    })();
-  </script>
+<script src="./footer.js"></script>
 </body>
 </html>

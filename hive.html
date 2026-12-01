@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hive Live Attack Map — F4LCON</title>
+  <meta name="description" content="Live SSH and HTTP honeypot attack map and real-time feed from hive by F4LCON.">
+  <meta name="theme-color" content="#111513">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+</head>
+<body>
+  <div class="mist-backdrop">
+    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+        <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn">Projects &gt;</a>
+          <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
+          <a href="./hive.html" class="mono-btn is-active">Live Map</a>
+          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
+
+      <div class="p-6 sm:p-10 space-y-10 flex-grow">
+
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="note-label">OBSERVATORY // HIVE HONEYPOT</div>
+            <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
+              Live Attack Map.
+            </h1>
+            <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
+              A decoy SSH and web server that bots find on their own. Every login attempt and probe it receives shows up here live. Nothing is ever let in.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="./reports.html" class="mono-btn">Weekly Reports &gt;</a>
+            <a href="https://github.com/itsF4LCON/hive" target="_blank" rel="noopener" class="mono-btn-solid">View Source ↗</a>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-9 border border-[#141413] bg-[#0c0d10] p-4 relative">
+            <svg id="hiveMap" viewBox="0 0 960 500" class="w-full h-auto block" role="img" aria-label="World map of attack sources in the last 24 hours"></svg>
+            <div id="hiveMapNote" class="absolute bottom-3 left-4 text-[10px] font-mono text-[#9b9890] uppercase tracking-wider">Sources · last 24h</div>
+            <a href="https://db-ip.com" target="_blank" rel="noopener" class="absolute bottom-3 right-4 text-[10px] font-mono text-[#9b9890] hover:text-white transition-colors">IP geolocation by DB-IP</a>
+          </div>
+
+          <div class="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4">
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-5 flex flex-col justify-center">
+              <div class="note-label mb-1">Attempts · 24h</div>
+              <div id="hiveTotal" class="text-2xl sm:text-3xl font-mono font-medium text-[#141413]">–</div>
+            </div>
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-5 flex flex-col justify-center">
+              <div class="note-label mb-1">Sources · 24h</div>
+              <div id="hiveSources" class="text-2xl sm:text-3xl font-mono font-medium text-[#141413]">–</div>
+            </div>
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/60 p-5 flex flex-col justify-center">
+              <div class="note-label mb-1">Top country · 7d</div>
+              <div id="hiveCountry" class="text-2xl sm:text-3xl font-mono font-medium text-[#141413]">–</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-5 font-mono text-xs">
+          <div class="border border-[#e2dfd7] p-5 bg-[#fbfaf7]">
+            <h2 class="note-label mb-3">Top passwords · 7d</h2>
+            <ol id="hivePasswords" class="space-y-1.5"><li class="text-[#7a7872]">–</li></ol>
+          </div>
+          <div class="border border-[#e2dfd7] p-5 bg-[#fbfaf7]">
+            <h2 class="note-label mb-3">Top probed paths · 7d</h2>
+            <ol id="hivePaths" class="space-y-1.5"><li class="text-[#7a7872]">–</li></ol>
+          </div>
+          <div class="border border-[#e2dfd7] p-5 bg-[#fbfaf7]">
+            <h2 class="note-label mb-3">Top usernames · 7d</h2>
+            <ol id="hiveUsers" class="space-y-1.5"><li class="text-[#7a7872]">–</li></ol>
+          </div>
+        </section>
+
+        <section class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-6 font-mono text-xs min-h-[160px]">
+          <div class="flex items-center justify-between mb-4">
+            <span class="note-label text-[#141413] flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+              Live feed
+            </span>
+            <span id="hiveStatus" class="note-label">Connecting...</span>
+          </div>
+          <div id="hiveFeed" class="space-y-2">
+            <div class="text-[#7a7872] animate-pulse">Waiting for the first attackers...</div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span>F4LCON / HIVE OBSERVATORY / 2026</span>
+        <div class="flex gap-5">
+          <a href="./index.html" class="hover:text-[#141413]">Home</a>
+          <a href="./reports.html" class="hover:text-[#141413]">Weekly Reports</a>
+          <a href="https://github.com/itsF4LCON/hive-blocklist" target="_blank" rel="noopener" class="hover:text-[#141413]">Blocklist ↗</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const HIVE_API = (['localhost', '127.0.0.1'].includes(location.hostname)
+      && new URLSearchParams(location.search).get('hive')) || 'https://hive.xivlabs.tech';
+    const hiveSeen = new Set();
+    let hiveProjection = null;
+
+    function escapeHTML(str) {
+      return (str || '').replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+    }
+
+    function timeSince(date) {
+      const s = Math.floor((new Date() - date) / 1000);
+      if (s > 86400) return Math.floor(s / 86400) + 'd ago';
+      if (s > 3600) return Math.floor(s / 3600) + 'h ago';
+      if (s > 60) return Math.floor(s / 60) + 'm ago';
+      return Math.max(0, s) + 's ago';
+    }
+
+    async function drawHiveMap() {
+      const svg = document.getElementById('hiveMap');
+      try {
+        for (let i = 0; i < 50 && !(window.d3 && d3.geoPath && window.topojson); i++) {
+          await new Promise(r => setTimeout(r, 100));
+        }
+        const world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
+        hiveProjection = d3.geoNaturalEarth1().fitSize([960, 500], { type: 'Sphere' });
+        const path = d3.geoPath(hiveProjection);
+        const land = topojson.feature(world, world.objects.countries);
+        const borders = topojson.mesh(world, world.objects.countries, (a, b) => a !== b);
+        svg.innerHTML = `
+          <path d="${path({ type: 'Sphere' })}" fill="#0c0d10" stroke="#262830"/>
+          <path d="${path(land)}" fill="#252830"/>
+          <path d="${path(borders)}" fill="none" stroke="#0c0d10" stroke-width="0.5"/>
+          <g id="hivePoints"></g>
+          <g id="hivePings"></g>`;
+      } catch (e) {
+        document.getElementById('hiveMapNote').textContent = 'Map unavailable';
+      }
+    }
+
+    function hiveXY(lon, lat) {
+      if (!hiveProjection || lon == null || lat == null) return null;
+      const p = hiveProjection([lon, lat]);
+      return p && isFinite(p[0]) && isFinite(p[1]) ? p : null;
+    }
+
+    function hiveList(id, rows) {
+      const el = document.getElementById(id);
+      if (!rows || !rows.length) { el.innerHTML = '<li class="text-[#7a7872]">Nothing yet</li>'; return; }
+      el.innerHTML = rows.map(r => `
+        <li class="flex justify-between gap-4">
+          <span class="text-[#141413] truncate">${escapeHTML(r.k)}</span>
+          <span class="text-[#7a7872] shrink-0">${Number(r.n).toLocaleString()}</span>
+        </li>`).join('');
+    }
+
+    async function refreshHiveStats() {
+      try {
+        const res = await fetch(`${HIVE_API}/stats`);
+        if (!res.ok) throw new Error(res.status);
+        const s = await res.json();
+        document.getElementById('hiveTotal').textContent = Number(s.total_24h).toLocaleString();
+        document.getElementById('hiveSources').textContent = Number(s.unique_sources_24h).toLocaleString();
+        document.getElementById('hiveCountry').textContent = (s.top_countries[0] && s.top_countries[0].k) || '–';
+        hiveList('hivePasswords', s.top_passwords);
+        hiveList('hivePaths', s.top_paths);
+        hiveList('hiveUsers', s.top_usernames);
+
+        const g = document.getElementById('hivePoints');
+        if (g) {
+          const max = Math.max(1, ...s.points_24h.map(p => p.n));
+          g.innerHTML = s.points_24h.map(p => {
+            const xy = hiveXY(p.lon, p.lat);
+            if (!xy) return '';
+            const r = 2 + 6 * Math.sqrt(p.n / max);
+            return `<circle cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="${r.toFixed(1)}" fill="#ef4444" fill-opacity="0.65"><title>${Number(p.n)} hits</title></circle>`;
+          }).join('');
+        }
+      } catch (e) {}
+    }
+
+    async function refreshHiveFeed() {
+      const feed = document.getElementById('hiveFeed');
+      const status = document.getElementById('hiveStatus');
+      try {
+        const res = await fetch(`${HIVE_API}/recent?limit=12`);
+        if (!res.ok) throw new Error(res.status);
+        const events = await res.json();
+        status.textContent = 'Live · updates every minute';
+        if (!events.length) { feed.innerHTML = '<div class="text-[#7a7872]">Waiting for the first attackers...</div>'; return; }
+
+        const pings = document.getElementById('hivePings');
+        const firstLoad = hiveSeen.size === 0;
+        feed.innerHTML = events.map(e => {
+          const key = `${e.ts}|${e.ip_masked}|${e.username}|${e.password}|${e.path}`;
+          const isNew = !hiveSeen.has(key);
+          hiveSeen.add(key);
+          if (isNew && !firstLoad && pings) {
+            const xy = hiveXY(e.lon, e.lat);
+            if (xy) {
+              const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              c.setAttribute('cx', xy[0]); c.setAttribute('cy', xy[1]); c.setAttribute('r', 4);
+              c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#ef4444'); c.setAttribute('stroke-width', 1.5);
+              c.classList.add('hive-ping');
+              pings.appendChild(c);
+              setTimeout(() => c.remove(), 5000);
+            }
+          }
+          const what = e.service === 'ssh'
+            ? `<span class="text-[#7a7872]">SSH</span> ${escapeHTML(e.username)} <span class="text-[#7a7872]">/</span> ${escapeHTML(e.password)}`
+            : `<span class="text-[#7a7872]">HTTP</span> ${escapeHTML(e.method)} ${escapeHTML(e.path)}`;
+          const when = timeSince(new Date(Math.min(e.ts * 1000, Date.now())));
+          return `
+            <div class="flex justify-between items-start gap-4 border-l-2 ${isNew && !firstLoad ? 'border-red-600' : 'border-[#d4d1c9]'} pl-3 py-0.5">
+              <div class="text-[#141413] truncate">${what}</div>
+              <div class="text-[#7a7872] shrink-0 text-[10px] uppercase tracking-wider">${escapeHTML(e.country || '??')} · ${when}</div>
+            </div>`;
+        }).join('');
+        if (hiveSeen.size > 2000) hiveSeen.clear();
+      } catch (e) {
+        status.textContent = 'Offline';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await drawHiveMap();
+      refreshHiveStats();
+      refreshHiveFeed();
+      setInterval(refreshHiveFeed, 30000);
+      setInterval(refreshHiveStats, 60000);
+    });
+  </script>
+  <script src="./footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — F4LCON</title>
+  <meta name="description" content="Security tools, Rust systems, web experiments, and a 2nd-place Godot game jam by F4LCON.">
+  <meta name="theme-color" content="#111513">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <div class="mist-backdrop">
+    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+        <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn is-active">Projects</a>
+          <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
+          <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
+          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
+
+      <div class="p-6 sm:p-10 space-y-14 flex-grow">
+
+        <section class="max-w-2xl space-y-3">
+          <div class="note-label">LEDGER // 07 PROJECTS</div>
+          <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
+            Projects &amp; tinkering.
+          </h1>
+          <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
+            Mostly Rust, Cloudflare edge infrastructure, security tools, and the occasional game. Pick any entry on the left to inspect the dossier.
+          </p>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 border border-[#e2dfd7] bg-[#fbfaf7]">
+
+          <div id="projectLedger" class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#e2dfd7] flex flex-col">
+
+          </div>
+
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-[#f4f2ec]/60">
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2dfd7] pb-3">
+                <span id="dossierIndex" class="font-mono text-[11px] uppercase tracking-widest text-[#7a7872]">ENTRY 01 // THREAT INTELLIGENCE</span>
+                <span id="dossierLang" class="font-mono text-[10px] uppercase tracking-wider border border-[#d4d1c9] px-2 py-0.5 text-[#141413]">Rust</span>
+              </div>
+
+              <div class="space-y-2.5">
+                <h2 id="dossierTitle" class="font-editorial text-4xl text-[#141413] tracking-tight">hive</h2>
+                <p id="dossierDesc" class="text-sm text-[#3f3e3b] leading-relaxed font-light"></p>
+                <p id="dossierDetail" class="text-xs text-[#7a7872] leading-relaxed"></p>
+              </div>
+
+              <div id="dossierPreview"></div>
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-[#e2dfd7]">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Stack: <span id="dossierStack" class="text-[#141413]"></span></div>
+              <div id="dossierActions" class="flex flex-wrap gap-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="aps-demo" class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-6 sm:p-8 space-y-4 scroll-mt-10">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="note-label text-[#141413]">TINKER BENCH // TRY APS LIVE</div>
+            <span class="font-mono text-[10px] text-[#7a7872] uppercase tracking-wider">POST api.xivlabs.tech/scan</span>
+          </div>
+          <p class="text-sm text-[#3f3e3b] font-light max-w-2xl">
+            Paste any URL to check its domain against the threat cache, or classify it at the edge with Workers AI.
+          </p>
+          <form id="apsDemoForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="apsDemoInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" required maxlength="2048"
+                   placeholder="https://paypa1-login.com/verify"
+                   class="flex-1 min-w-0 border border-[#d4d1c9] bg-[#fbfaf7] px-3.5 py-2.5 text-xs font-mono text-[#141413] placeholder:text-[#9b9890] focus:outline-none focus:border-[#141413]">
+            <button id="apsDemoBtn" type="submit" class="mono-btn-solid justify-center disabled:opacity-50">Scan URL</button>
+          </form>
+          <div id="apsDemoResult" class="hidden border px-4 py-3 font-mono text-xs" aria-live="polite"></div>
+        </section>
+
+        <section id="left-behind" class="border border-[#e2dfd7] bg-[#fbfaf7] scroll-mt-10">
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <a href="https://itsf4lcon.itch.io/left-behind-the-case" target="_blank" rel="noopener" class="md:col-span-5 block border-b md:border-b-0 md:border-r border-[#e2dfd7] bg-[#141413] overflow-hidden group">
+              <img src="https://img.itch.zone/aW1nLzMwMzE2MDQ5LnBuZw==/original/DG9TAZ.png" alt="Left Behind: The Case cover art" loading="lazy" class="w-full h-full object-cover aspect-[315/250] group-hover:scale-[1.03] transition-transform duration-500">
+            </a>
+            <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+                  <span class="bg-[#141413] text-[#fbfaf7] px-2.5 py-0.5">2nd Place Overall</span>
+                  <span class="border border-[#d4d1c9] px-2 py-0.5 text-[#7a7872]">Jam Jar 2026</span>
+                  <span class="border border-[#d4d1c9] px-2 py-0.5 text-[#7a7872]">Godot 4</span>
+                </div>
+                <h2 class="font-editorial text-3xl sm:text-4xl text-[#141413]">Left Behind: The Case</h2>
+                <p class="text-sm text-[#3f3e3b] font-light leading-relaxed">
+                  Detective game inspired by <em>Phoenix Wright: Ace Attorney</em>, built in 48 hours for Auckland Games Week's Jam Jar (theme: <span class="font-mono text-xs text-[#141413]">"Leave it behind"</span>). Catch the suspect's lies using the evidence he left behind. Almost all sound effects were recorded and made from scratch.
+                </p>
+              </div>
+
+              <div class="border-t border-[#e2dfd7] pt-4">
+                <table class="w-full text-xs font-mono">
+                  <thead>
+                    <tr class="text-[10px] text-[#7a7872] uppercase tracking-wider text-left">
+                      <th class="pb-2 font-normal">Criteria</th>
+                      <th class="pb-2 font-normal text-right">Rank</th>
+                      <th class="pb-2 font-normal text-right">Score</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-[#3f3e3b]">
+                    <tr class="border-t border-[#e2dfd7]"><td class="py-2">Innovative use of Theme</td><td class="py-2 text-right text-[#141413] font-medium">#1</td><td class="py-2 text-right">4.083</td></tr>
+                    <tr class="border-t border-[#e2dfd7]"><td class="py-2">I wish this was a full game</td><td class="py-2 text-right text-[#141413] font-medium">#1</td><td class="py-2 text-right">4.417</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5">
+                <a href="https://itsf4lcon.itch.io/left-behind-the-case" target="_blank" rel="noopener" class="mono-btn-solid">Play in Browser ↗</a>
+                <a href="https://itch.io/jam/jam-jar-2026/rate/5063777" target="_blank" rel="noopener" class="mono-btn">Jam Results &gt;</a>
+                <a href="https://www.youtube.com/watch?v=Be3sKek5ECE" target="_blank" rel="noopener" class="mono-btn">Watch Results ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span>F4LCON / PROJECTS / 2026</span>
+        <div class="flex gap-5">
+          <a href="./index.html" class="hover:text-[#141413]">Home</a>
+          <a href="./oss.html" class="hover:text-[#141413]">Open Source</a>
+          <a href="./hive.html" class="hover:text-[#141413]">Live Map</a>
+          <a href="./aps-api.html" class="hover:text-[#141413]">APS API</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'hive', num: '01', name: 'hive', lang: 'Rust', category: 'Threat Intelligence',
+        stack: 'Rust · Cloudflare Workers · D3 · TopoJSON',
+        desc: 'Low-interaction SSH and HTTP honeypot that records every login attempt and probe without ever letting anyone in, feeding a live attack map through a Cloudflare Worker.',
+        detail: 'Built to observe real-world botnets, credential stuffing, and web exploit sweeps continuously from an isolated decoy.',
+        preview: [
+          '$ hive --listen 0.0.0.0:22,80',
+          '[OK] ssh decoy armed (0 logins permitted)',
+          '[OK] http nginx decoy armed',
+          '[TX] telemetry -> hive.xivlabs.tech'
+        ],
+        links: [
+          { label: 'Live Attack Map', href: './hive.html', solid: true },
+          { label: 'Weekly Reports', href: './reports.html' },
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/hive', ext: true }
+        ]
+      },
+      {
+        id: 'aps', num: '02', name: 'aps', lang: 'Rust', category: 'Threat Intelligence',
+        stack: 'Rust · Cloudflare Workers · D1 · KV · Workers AI',
+        desc: 'Edge anti-phishing scanner for links in email. About 100 ms for a URL it has seen, about half a second for a new one.',
+        detail: 'Combines explainable URL signals (brand lookalikes, homoglyphs, RDAP domain age) with OpenPhish and Llama 3.1 on Workers AI. Evaluated on 12,807 phishing URLs & Tranco top 10,000.',
+        preview: [
+          'POST https://api.xivlabs.tech/scan',
+          '{"url":"https://paypa1-login.com/verify"}',
+          '-> BLOCKED (104ms) // homoglyph + brand lookalike'
+        ],
+        links: [
+          { label: 'Get Free API Key', href: './aps-api.html', solid: true },
+          { label: 'Try Live Below ↓', href: '#aps-demo' },
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/aps', ext: true }
+        ]
+      },
+      {
+        id: 'hive-blocklist', num: '03', name: 'hive-blocklist', lang: 'Python', category: 'Threat Intelligence',
+        stack: 'Python · GitHub Actions · ipset / iptables / nginx',
+        desc: 'Free, self-updating blocklist of the IPs attacking the hive honeypot, rebuilt weekly by GitHub Actions in iptables, nginx and plain-text formats.',
+        detail: 'Addresses automatically drop off 7 days after they stop attacking, keeping the blocklists fresh with zero manual upkeep.',
+        preview: [
+          'curl -fsSL .../hive-blocklist/main/lists/ipset.txt | sudo ipset restore',
+          'sudo iptables -I INPUT -m set --match-set hive-blocklist src -j DROP'
+        ],
+        links: [
+          { label: 'Weekly Reports', href: './reports.html', solid: true },
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/hive-blocklist', ext: true }
+        ]
+      },
+      {
+        id: 'postburn', num: '04', name: 'postburn', lang: 'Rust', category: 'Privacy',
+        stack: 'Rust · Cloudflare Durable Objects · WebCrypto',
+        desc: 'One-time secret links, encrypted in the browser. The server never sees the key, and the secret burns after one read.',
+        detail: 'AES-256-GCM encryption runs in the browser; the key stays in the URL #fragment. Each secret lives in its own Durable Object and is deleted atomically on read.',
+        preview: [
+          'CIPHER  : AES-256-GCM (WebCrypto client-side)',
+          'KEY     : URL #fragment (never leaves browser)',
+          'STORAGE : 1 Durable Object / secret -> atomic burn'
+        ],
+        links: [
+          { label: 'Send a Secret ↗', href: 'https://burn.xivlabs.tech', solid: true, ext: true },
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/postburn', ext: true }
+        ]
+      },
+      {
+        id: 'desk', num: '05', name: 'desk', lang: 'Rust', category: 'Remote Access',
+        stack: 'Rust · WebRTC · H.264 · Cloudflare Tunnel & Access',
+        desc: 'Self-hosted remote desktop for Linux in any browser: 1080p60 hardware-encoded H.264 over WebRTC, behind Cloudflare Tunnel + Access, a password and TOTP.',
+        detail: 'Zero open ports on the host machine, hardware-accelerated video encoding, and layered authentication out of the box.',
+        preview: [
+          '$ desk --encoder h264-hw --fps 60',
+          '[OK] 1080p60 WebRTC stream via Cloudflare Tunnel',
+          '[AUTH] CF Access + Password + TOTP'
+        ],
+        links: [
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/desk', solid: true, ext: true }
+        ]
+      },
+      {
+        id: 'grove', num: '06', name: 'grove', lang: 'Rust', category: 'Developer Tools',
+        stack: 'Rust · Terminal UI · GitHub GraphQL API',
+        desc: 'Terminal app that grows your GitHub repos into a forest of procedurally generated bonsai trees.',
+        detail: 'Size, leaves, and season are driven by each repository\'s real commit history, stars, and CI status via GitHub GraphQL.',
+        preview: [
+          '$ grove --user itsF4LCON',
+          '      ,@@@@@,       hive     [autumn]',
+          '    ,,  ,@@@@@/     aps      [spring]',
+          '       \\|||/        postburn [summer]'
+        ],
+        links: [
+          { label: 'Install Guide ↗', href: 'https://github.com/itsF4LCON/grove#install', solid: true, ext: true },
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/grove', ext: true }
+        ]
+      },
+      {
+        id: 'dealbreaker', num: '07', name: 'dealbreaker', lang: 'Rust', category: 'Multiplayer Game',
+        stack: 'Rust · Cloudflare Durable Objects · WebSockets',
+        desc: 'Multiplayer card game for 2 to 8 friends in the browser. Special cards start live mini-games, duels and bets, kept in sync by Cloudflare Durable Objects.',
+        detail: 'Instant browser rooms with real-time synchronized game state, duels, and chaotic party mechanics.',
+        preview: [
+          'ROOM // 6/8 PLAYERS CONNECTED',
+          '> Special card played: [DUEL]',
+          '> State synced via Cloudflare Durable Object'
+        ],
+        links: [
+          { label: 'Play Now ↗', href: 'https://dealbreaker.xivlabs.tech', solid: true, ext: true },
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/dealbreaker', ext: true }
+        ]
+      }
+    ];
+
+    let selectedId = 'hive';
+
+    function escapeHTML(str) {
+      return (str || '').replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+    }
+
+    function renderLedger() {
+      const ledger = document.getElementById('projectLedger');
+      const cur = PROJECTS.find(p => p.id === selectedId) || PROJECTS[0];
+
+      ledger.innerHTML = PROJECTS.map(p => `
+        <button type="button" data-id="${p.id}" class="ledger-row ${p.id === cur.id ? 'is-selected' : ''}">
+          <span class="flex items-baseline gap-3 min-w-0">
+            <span class="font-mono text-[10px] ledger-muted text-[#7a7872]">${p.num}</span>
+            <span class="font-medium text-sm truncate">${escapeHTML(p.name)}</span>
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-wider ledger-muted text-[#7a7872] shrink-0">${escapeHTML(p.lang)}</span>
+        </button>
+      `).join('');
+
+      ledger.querySelectorAll('[data-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedId = btn.dataset.id;
+          renderLedger();
+        });
+      });
+
+      document.getElementById('dossierIndex').textContent = `ENTRY ${cur.num} // ${cur.category.toUpperCase()}`;
+      document.getElementById('dossierLang').textContent = cur.lang;
+      document.getElementById('dossierTitle').textContent = cur.name;
+      document.getElementById('dossierDesc').textContent = cur.desc;
+      document.getElementById('dossierDetail').textContent = cur.detail;
+      document.getElementById('dossierStack').textContent = cur.stack;
+
+      const prev = document.getElementById('dossierPreview');
+      if (cur.image) {
+        prev.innerHTML = `<img src="${cur.image}" alt="${escapeHTML(cur.name)}" class="w-full max-h-56 object-cover border border-[#e2dfd7]">`;
+      } else {
+        prev.innerHTML = `<pre class="paper-pre">${cur.preview.map(escapeHTML).join('\n')}</pre>`;
+      }
+
+      document.getElementById('dossierActions').innerHTML = cur.links.map(l => `
+        <a href="${l.href}" ${l.ext ? 'target="_blank" rel="noopener"' : ''} class="${l.solid ? 'mono-btn-solid' : 'mono-btn'}">${escapeHTML(l.label)}</a>
+      `).join('');
+    }
+
+    (() => {
+      const form = document.getElementById('apsDemoForm');
+      if (!form) return;
+      const input = document.getElementById('apsDemoInput');
+      const btn = document.getElementById('apsDemoBtn');
+      const out = document.getElementById('apsDemoResult');
+
+      const show = (tone, label, detail) => {
+        const tones = {
+          safe: 'border-emerald-700 text-emerald-900 bg-emerald-50',
+          blocked: 'border-red-700 text-red-900 bg-red-50',
+          info: 'border-[#d4d1c9] text-[#3f3e3b] bg-[#fbfaf7]'
+        };
+        out.className = `border px-4 py-3 font-mono text-xs ${tones[tone]}`;
+        out.textContent = '';
+        const strong = document.createElement('div');
+        strong.className = 'font-medium mb-1';
+        strong.textContent = label;
+        const p = document.createElement('div');
+        p.className = 'opacity-80 break-words';
+        p.textContent = detail;
+        out.append(strong, p);
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let url = input.value.trim();
+        if (!url) return;
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        btn.disabled = true;
+        btn.textContent = 'Scanning...';
+        const started = performance.now();
+        try {
+          const res = await fetch('https://api.xivlabs.tech/scan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
+          });
+          const ms = Math.round(performance.now() - started);
+          if (res.ok) {
+            const data = await res.json();
+            show(data.blocked ? 'blocked' : 'safe', `${data.blocked ? 'BLOCKED' : 'SAFE'} · ${ms}ms round trip`, data.reason || '');
+          } else if (res.status === 429) {
+            show('info', 'RATE LIMITED', 'The demo allows 5 scans per minute. Try again shortly, or get a free API key.');
+          } else {
+            show('info', `ERROR ${res.status}`, (await res.text()) || 'The scanner rejected this request.');
+          }
+        } catch (err) {
+          show('info', 'ERR_CONNECTION', 'Could not reach the aps API.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Scan URL';
+        }
+      });
+    })();
+
+    renderLedger();
+  </script>
+  <script src="./footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Source — F4LCON</title>
+  <meta name="description" content="Open source Rust contributions by F4LCON to PhotoCraft, nushell, ruxen, and rfd.">
+  <meta name="theme-color" content="#111513">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
+  <style>
+.patch-slip {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 1rem 1.1rem;
+      background: #fbfaf7;
+      border: 1px solid #e2dfd7;
+      text-decoration: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+    .patch-slip:hover {
+      border-color: #141413;
+      background: #f4f2ec;
+      transform: translateY(-1px);
+    }
+    .release-node {
+      position: relative;
+      padding: 0.9rem 1rem;
+      background: #fbfaf7;
+      transition: background-color 0.16s ease;
+      text-decoration: none;
+      display: block;
+    }
+    .release-node:hover {
+      background: #f4f2ec;
+    }
+  </style>
+</head>
+<body>
+  <div class="mist-backdrop">
+    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+        <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn">Projects &gt;</a>
+          <a href="./oss.html" class="mono-btn is-active">Open Source</a>
+          <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
+          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
+
+      <div class="p-6 sm:p-10 space-y-14 flex-grow">
+
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="note-label">PATCH LOG // RUST ECOSYSTEM</div>
+            <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
+              Open Source.
+            </h1>
+            <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
+              Small fixes, full dialogs, and regression tests shipped into projects I actually use and admire. Statuses and star counts sync live from GitHub.
+            </p>
+          </div>
+          <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="mono-btn shrink-0 self-start md:self-auto">GitHub Profile ↗</a>
+        </section>
+
+        <section class="space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-t border-[#141413] pt-6">
+            <div class="flex flex-wrap items-baseline gap-3">
+              <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener" class="font-editorial text-3xl sm:text-5xl text-[#141413] hover:underline leading-none">PhotoCraft</a>
+              <span data-stars="storytold/photocraft" class="font-mono text-xs text-[#7a7872]">54k ★</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">· Pure Rust</span>
+            </div>
+            <div class="font-mono text-[11px] text-[#7a7872]">
+              <span id="pcMerged" class="text-[#141413] font-medium">27</span> merged ·
+              <span id="pcReview" class="text-[#141413] font-medium">12</span> in review ·
+              <span id="pcTotal" class="text-[#141413] font-medium">39</span> total
+            </div>
+          </div>
+
+          <p class="text-sm text-[#3f3e3b] font-light leading-relaxed max-w-2xl">
+            Clean-room reimplementation of Adobe Photoshop in pure Rust. Credited in <em>About › Contributors</em> across three consecutive releases.
+          </p>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
+            <a href="https://github.com/storytold/photocraft/releases/tag/v0.7.0" target="_blank" rel="noopener" class="release-node">
+              <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">
+                <span>v0.7.0</span>
+                <span>↗</span>
+              </div>
+              <div class="font-mono text-sm text-[#141413] font-medium">+2 PRs</div>
+              <div class="text-[11px] text-[#7a7872] mt-0.5">Listed under New Contributors</div>
+            </a>
+            <a href="https://github.com/storytold/photocraft/releases/tag/v0.8.2" target="_blank" rel="noopener" class="release-node">
+              <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">
+                <span>v0.8.2</span>
+                <span>↗</span>
+              </div>
+              <div class="font-mono text-sm text-[#141413] font-medium">+2 PRs</div>
+              <div class="text-[11px] text-[#7a7872] mt-0.5">Tools &amp; export fixes</div>
+            </a>
+            <a href="https://github.com/storytold/photocraft/releases/tag/v0.9.0" target="_blank" rel="noopener" class="release-node">
+              <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">
+                <span>v0.9.0</span>
+                <span>↗</span>
+              </div>
+              <div class="font-mono text-sm text-[#141413] font-medium">+21 PRs</div>
+              <div class="text-[11px] text-[#7a7872] mt-0.5">Dialogs, panels &amp; file I/O</div>
+            </a>
+            <div class="release-node bg-[#f4f2ec]/60">
+              <div class="font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">Next</div>
+              <div class="font-mono text-sm text-[#141413] font-medium"><span id="pcReviewInline">12</span> in review</div>
+              <div class="text-[11px] text-[#7a7872] mt-0.5">Ongoing contributions</div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="patchFilters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter PhotoCraft pull requests">
+              <button type="button" data-filter="highlights" class="mono-btn is-active" role="tab" aria-selected="true">Highlights (4)</button>
+              <button type="button" data-filter="tools" class="mono-btn" role="tab" aria-selected="false">Tools &amp; Type (7)</button>
+              <button type="button" data-filter="panels" class="mono-btn" role="tab" aria-selected="false">Panels &amp; Dialogs (12)</button>
+              <button type="button" data-filter="files" class="mono-btn" role="tab" aria-selected="false">Files &amp; Export (8)</button>
+              <button type="button" data-filter="review" class="mono-btn" role="tab" aria-selected="false">In Review (<span id="pcReviewTab">12</span>)</button>
+              <button type="button" data-filter="all" class="mono-btn" role="tab" aria-selected="false">All (<span id="pcAllTab">39</span>)</button>
+            </div>
+
+            <div id="patchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-2">
+          <div class="note-label">OTHER REPOSITORIES</div>
+          <div class="border-t border-[#e2dfd7] divide-y divide-[#e2dfd7]">
+            <div class="py-5 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+              <div class="space-y-1 max-w-xl">
+                <div class="flex items-center gap-3">
+                  <a href="https://github.com/nushell/nushell" target="_blank" rel="noopener" class="font-editorial text-2xl text-[#141413] hover:underline">nushell</a>
+                  <span data-stars="nushell/nushell" class="font-mono text-[10px] text-[#7a7872]">41k ★</span>
+                </div>
+                <p class="text-xs text-[#7a7872]">A new type of shell.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com/nushell/nushell/pull/19205" target="_blank" rel="noopener" class="text-xs text-[#3f3e3b] hover:text-[#141413]"><span class="font-mono text-[#7a7872] mr-1">#19205</span>open/save: a clear error suggesting def when a converter is an alias</a>
+                <span data-pr="nushell/nushell#19205" class="shrink-0 border border-[#d4d1c9] px-2 py-0.5 font-mono text-[9px] uppercase text-[#141413]">Merged</span>
+              </div>
+            </div>
+
+            <div class="py-5 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+              <div class="space-y-1 max-w-xl">
+                <div class="flex items-center gap-3">
+                  <a href="https://github.com/gvozdetsky/ruxen" target="_blank" rel="noopener" class="font-editorial text-2xl text-[#141413] hover:underline">ruxen</a>
+                  <span class="font-mono text-[10px] text-[#7a7872]">nginx-compatible</span>
+                </div>
+                <p class="text-xs text-[#7a7872]">Experimental nginx-compatible HTTP server and reverse proxy written in Rust.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com/gvozdetsky/ruxen/pull/271" target="_blank" rel="noopener" class="text-xs text-[#3f3e3b] hover:text-[#141413]"><span class="font-mono text-[#7a7872] mr-1">#271</span>One status reason table, matching nginx's ngx_http_status_lines[]</a>
+                <span data-pr="gvozdetsky/ruxen#271" class="shrink-0 border border-[#d4d1c9] px-2 py-0.5 font-mono text-[9px] uppercase text-[#141413]">Merged</span>
+              </div>
+            </div>
+
+            <div class="py-5 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+              <div class="space-y-1 max-w-xl">
+                <div class="flex items-center gap-3">
+                  <a href="https://github.com/PolyMeilex/rfd" target="_blank" rel="noopener" class="font-editorial text-2xl text-[#141413] hover:underline">rfd</a>
+                  <span class="font-mono text-[10px] text-[#7a7872]">file dialogs</span>
+                </div>
+                <p class="text-xs text-[#7a7872]">Rusty file dialogs for Windows, macOS, Linux and the web; the dialog crate PhotoCraft uses.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com/PolyMeilex/rfd/pull/341" target="_blank" rel="noopener" class="text-xs text-[#3f3e3b] hover:text-[#141413]"><span class="font-mono text-[#7a7872] mr-1">#341</span>xdg: apply the save dialog's selected filter to the file extension</a>
+                <span data-pr="PolyMeilex/rfd#341" class="shrink-0 border border-[#d4d1c9] px-2 py-0.5 font-mono text-[9px] uppercase text-[#7a7872]">In review</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span>F4LCON / OPEN SOURCE / 2026</span>
+        <div class="flex gap-5">
+          <a href="./index.html" class="hover:text-[#141413]">Home</a>
+          <a href="./projects.html" class="hover:text-[#141413]">Projects</a>
+          <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="hover:text-[#141413]">GitHub ↗</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const PHOTOCRAFT_PRS = [
+
+      { id: 3465, cat: 'tools', status: 'merged', title: 'Brush and Pencil: hold ~ to erase, and Clear mode' },
+      { id: 4479, cat: 'tools', status: 'merged', title: 'Puppet Warp: ⌘Z / ⌘⇧Z undo and redo pin edits' },
+      { id: 4510, cat: 'tools', status: 'merged', title: 'Shapes: regression test for the options-bar Fill swatch' },
+      { id: 4612, cat: 'tools', status: 'merged', title: 'Pen: a close-path pointer over the first anchor' },
+      { id: 4687, cat: 'tools', status: 'merged', title: 'Move tool: rotate arrow outside the transform controls' },
+      { id: 4730, cat: 'tools', status: 'merged', title: 'Pen: a new path joins the selected path' },
+      { id: 4870, cat: 'tools', status: 'merged', title: 'Distort: a quad dragged past the horizon draws only its front side' },
+
+      { id: 4563, cat: 'panels', status: 'merged', highlight: true, title: 'A New Brush Preset dialog for every way of making a preset' },
+      { id: 4705, cat: 'panels', status: 'merged', highlight: true, title: "Load Files into Stack: Photoshop's dialog with a Source Files list" },
+      { id: 3545, cat: 'panels', status: 'merged', highlight: true, title: 'History panel snapshots: camera button, snapshot rows and scripting' },
+      { id: 4371, cat: 'panels', status: 'merged', highlight: true, title: 'Smart Filters: select a filter and drag it onto another smart object' },
+      { id: 4399, cat: 'panels', status: 'merged', title: 'Color panel: the spectrum field in every theme' },
+      { id: 4607, cat: 'panels', status: 'merged', title: 'Layers panel menus: highlight the item a press-drag is over' },
+      { id: 4637, cat: 'panels', status: 'merged', title: 'Properties: Align and Distribute with the Background selected' },
+      { id: 4801, cat: 'panels', status: 'merged', title: 'New Document: a custom background colour' },
+      { id: 4854, cat: 'panels', status: 'merged', title: 'Navigator: one compact zoom row' },
+      { id: 4880, cat: 'panels', status: 'merged', title: 'Alerts: Enter is OK' },
+      { id: 4898, cat: 'panels', status: 'merged', title: 'Layer locks: the pixel lock clears the transparency lock' },
+      { id: 6351, cat: 'panels', status: 'merged', title: 'Filters: the live preview at full resolution at 100 %' },
+
+      { id: 2448, cat: 'files', status: 'merged', title: 'OpenEXR/HDR export: linearize grayscale documents too' },
+      { id: 2731, cat: 'files', status: 'merged', title: 'Home screen: remove individual Recent entries' },
+      { id: 4390, cat: 'files', status: 'merged', title: 'Actions: record Save a Copy and play it back as a copy' },
+      { id: 4405, cat: 'files', status: 'merged', title: 'Save As: ICO, GIF and BMP in the file type list' },
+      { id: 4411, cat: 'files', status: 'merged', title: 'Recent files: a saved document is listed' },
+      { id: 4425, cat: 'files', status: 'merged', title: 'SVG: a clipped group opens as shapes with a vector mask' },
+      { id: 4578, cat: 'files', status: 'merged', title: 'Save for Web: no matte by default' },
+      { id: 6386, cat: 'files', status: 'merged', title: 'Targa: RLE packets end with their scanline' },
+
+      { id: 6387, cat: 'review', status: 'review', title: 'Video Frames to Layers: every page of a multi-page TIFF' },
+      { id: 6366, cat: 'review', status: 'review', title: 'Type: the text caret shows on a white background' },
+      { id: 6346, cat: 'review', status: 'review', title: 'File › Open: a file type filter per format' },
+      { id: 6344, cat: 'review', status: 'review', title: 'Replace Color: a Result swatch that sets the sliders' },
+      { id: 6338, cat: 'review', status: 'review', title: 'Smart Filters: an edited filter previews again' },
+      { id: 6335, cat: 'review', status: 'review', title: 'Replace Color: the eyedropper is ready when it opens' },
+      { id: 6039, cat: 'review', status: 'review', title: 'Window › Arrange: tiles keep their documents and get rulers' },
+      { id: 6038, cat: 'review', status: 'review', title: 'Type: Korean paragraphs wrap between words' },
+      { id: 6035, cat: 'review', status: 'review', title: 'Image Size: Indexed Color resamples with Nearest Neighbor' },
+      { id: 6030, cat: 'review', status: 'review', title: 'Help › Search: typed letters go to the field' },
+      { id: 6026, cat: 'review', status: 'review', title: 'Marquee: Fixed Size selects exactly the entered size' },
+      { id: 3567, cat: 'review', status: 'review', title: 'History panel: New Snapshot dialog and the first snapshot' }
+    ];
+
+    const CAT_LABELS = { tools: 'Tools & Type', panels: 'Panels & Dialogs', files: 'Files & Export', review: 'In Review' };
+    let activeFilter = 'highlights';
+
+    function escapeHTML(str) {
+      return (str || '').replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+    }
+
+    function updateCounts() {
+      const merged = PHOTOCRAFT_PRS.filter(p => p.status === 'merged').length;
+      const review = PHOTOCRAFT_PRS.filter(p => p.status === 'review').length;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('pcMerged', merged);
+      set('pcReview', review);
+      set('pcReviewInline', review);
+      set('pcReviewTab', review);
+      set('pcTotal', PHOTOCRAFT_PRS.length);
+      set('pcAllTab', PHOTOCRAFT_PRS.length);
+    }
+
+    function renderPatches() {
+      const grid = document.getElementById('patchGrid');
+      if (!grid) return;
+
+      const list = PHOTOCRAFT_PRS.filter(p => {
+        if (activeFilter === 'highlights') return p.highlight;
+        if (activeFilter === 'review') return p.status === 'review';
+        if (activeFilter === 'all') return true;
+        return p.cat === activeFilter;
+      });
+
+      grid.innerHTML = list.map(p => {
+        const isMerged = p.status === 'merged';
+        const statusText = isMerged ? 'Merged' : p.status === 'closed' ? 'Closed' : 'In review';
+        return `
+          <a href="https://github.com/storytold/photocraft/pull/${p.id}" target="_blank" rel="noopener" class="patch-slip group">
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+              <span class="text-[#7a7872]">#${p.id} · ${CAT_LABELS[p.cat] || 'Patch'}</span>
+              <span class="flex items-center gap-1.5 ${isMerged ? 'text-[#141413]' : 'text-[#7a7872]'}">
+                <span class="w-1.5 h-1.5 rounded-full ${isMerged ? 'bg-[#141413]' : 'border border-[#7a7872]'}"></span>
+                ${statusText}
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm text-[#141413] font-light leading-snug group-hover:underline underline-offset-4">
+              ${escapeHTML(p.title)}
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    document.getElementById('patchFilters')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll('#patchFilters [data-filter]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on);
+      });
+      renderPatches();
+    });
+
+    const PR_STATUS_CACHE_KEY = 'pr-status-v1';
+    const STAR_CACHE_KEY = 'repo-stars-v1';
+
+    async function setupPrStatuses() {
+      let states = null;
+      try {
+        const c = JSON.parse(localStorage.getItem(PR_STATUS_CACHE_KEY));
+        if (c && Date.now() - c.at < 3600000) states = c.states;
+      } catch (e) {}
+      if (!states) {
+        try {
+          const res = await fetch('https://api.github.com/search/issues?q=author:itsF4LCON+type:pr+is:public&per_page=100');
+          if (!res.ok) return;
+          const data = await res.json();
+          states = {};
+          for (const pr of data.items || []) {
+            const m = pr.html_url.match(/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)/);
+            if (!m) continue;
+            states[`${m[1]}#${m[2]}`] = pr.pull_request && pr.pull_request.merged_at ? 'merged' : pr.state === 'open' ? 'review' : 'closed';
+          }
+          try { localStorage.setItem(PR_STATUS_CACHE_KEY, JSON.stringify({ at: Date.now(), states })); } catch (e) {}
+        } catch (e) { return; }
+      }
+
+      PHOTOCRAFT_PRS.forEach(p => {
+        const s = states[`storytold/photocraft#${p.id}`];
+        if (s) p.status = s;
+      });
+      updateCounts();
+      renderPatches();
+
+      const labels = { merged: 'Merged', review: 'In review', closed: 'Closed' };
+      document.querySelectorAll('[data-pr]').forEach(b => {
+        const s = states[b.dataset.pr];
+        if (s) b.textContent = labels[s];
+      });
+    }
+
+    async function setupStarCounts() {
+      const badges = [...document.querySelectorAll('[data-stars]')];
+      if (!badges.length) return;
+      let stars = {};
+      try {
+        const c = JSON.parse(localStorage.getItem(STAR_CACHE_KEY));
+        if (c && Date.now() - c.at < 3600000) stars = c.stars || {};
+      } catch (e) {}
+      const repos = [...new Set(badges.map(b => b.dataset.stars))];
+      const missing = repos.filter(r => typeof stars[r] !== 'number');
+      if (missing.length) {
+        await Promise.all(missing.map(async r => {
+          try {
+            const res = await fetch(`https://api.github.com/repos/${r}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (typeof data.stargazers_count === 'number') stars[r] = data.stargazers_count;
+          } catch (e) {}
+        }));
+        try { localStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ at: Date.now(), stars })); } catch (e) {}
+      }
+      const short = n => n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`;
+      badges.forEach(b => {
+        const n = stars[b.dataset.stars];
+        if (typeof n === 'number') b.textContent = `${short(n)} ★`;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCounts();
+      renderPatches();
+      setupPrStatuses();
+      setupStarCounts();
+    });
+  </script>
+  <script src="./footer.js"></script>
+</body>
+</html>

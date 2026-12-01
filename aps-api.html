@@ -3,71 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APS API — XIV Labs</title>
+  <title>APS Edge API — F4LCON</title>
+  <meta name="theme-color" content="#111513">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            surface: '#f5f1e8',
-            card: '#fffaf0',
-            border: '#c8c0b3',
-            borderHover: '#000000',
-            heading: '#000000',
-            body: '#24211d',
-            muted: '#5d574e',
-          },
-          fontFamily: {
-            mono: ['"JetBrains Mono"', 'monospace'],
-            sans: ['"Inter"', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
   <style>
-    body {
-      background-color: #edeae2;
-      color: #000000;
-      font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #000; }
-    ::-webkit-scrollbar-thumb { background: #000; }
-
-    .interactive-element { transition: all 0.2s ease; }
-    .interactive-element:hover { border-color: #000000; }
-
-    .dark-surface { background-color: #000000; color: #ffffff; }
-    .dark-surface .text-muted { color: #a8a29e; }
-
-    pre {
-      background: #000;
-      color: #e5e7eb;
-      border-radius: 0;
-      padding: 1rem 1.25rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      overflow-x: auto;
-    }
-    .token-key   { color: #7dd3fc; }
-    .token-str   { color: #86efac; }
-    .token-bool  { color: #fca5a5; }
-    .token-num   { color: #fde68a; }
-
+.token-key  { color: #93c5fd; }
+    .token-str  { color: #86efac; }
+    .token-bool { color: #fca5a5; }
+    .token-num  { color: #fde68a; }
     #key-box {
-      background: #000;
-      border: 1px solid #333;
-      color: #22c55e;
+      background: #141413;
+      border: 1px solid #141413;
+      color: #4ade80;
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
       padding: 14px 16px;
@@ -77,243 +29,126 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-black selection:text-white">
+<body>
+  <div class="mist-backdrop">
+    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
 
-  <header class="border-b border-border bg-black dark-surface sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center group">
-        <span class="font-mono text-xs font-medium tracking-wider text-white flex items-center gap-2">
-          F4LCON <span class="text-muted">/</span> xivlabs.tech
-        </span>
-      </a>
+      <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+        <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn">Projects &gt;</a>
+          <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
+          <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
+          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
 
-      <nav class="hidden md:flex items-center space-x-8 text-xs font-mono">
-        <a href="/#about"      class="text-muted hover:text-white transition-colors">About</a>
-        <a href="/#projects"   class="text-muted hover:text-white transition-colors">Projects</a>
-        <a href="/#tech-stack" class="text-muted hover:text-white transition-colors">Tech Stack</a>
-        <a href="/reports"     class="text-muted hover:text-white transition-colors">Reports</a>
-        <a href="/resume" class="text-muted hover:text-white transition-colors">Resume</a>
-        <a href="/#activity"   class="text-muted hover:text-white transition-colors">Activity</a>
-        <a href="https://github.com/itsF4LCON" target="_blank" class="text-muted hover:text-white transition-colors">GitHub</a>
-      </nav>
+      <div class="p-6 sm:p-10 space-y-14 flex-grow max-w-4xl">
 
-      <div class="flex items-center gap-4">
-        <div class="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-muted">
-          <span class="w-1.5 h-1.5 bg-muted rounded-full"></span>
-          <span>BE</span>
-        </div>
-        <button type="button" id="menu-toggle" class="md:hidden -mr-2 p-2 text-white" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
-          <svg class="menu-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="menu-close w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav id="mobile-nav" class="md:hidden hidden" aria-label="Main">
-      <a href="/#about" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">About</a>
-      <a href="/#projects" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Projects</a>
-      <a href="/#tech-stack" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Tech Stack</a>
-      <a href="/reports" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Reports</a>
-      <a href="/resume" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Resume</a>
-      <a href="/#activity" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">Activity</a>
-      <a href="https://github.com/itsF4LCON" target="_blank" class="block px-6 py-3 border-t border-white/10 text-sm font-mono text-muted hover:text-white transition-colors">GitHub</a>
-    </nav>
-  </header>
+        <section class="space-y-4">
+          <div class="note-label">API ACCESS // EDGE V1.0</div>
+          <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">APS Edge API.</h1>
+          <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed max-w-2xl">
+            Phishing URL detection on Cloudflare's edge: about 100 ms for a URL it has seen, about half a second for a new one.
+            The browser extension works out of the box — no key needed. Direct API access for your own projects requires a key.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a href="#get-key" class="mono-btn-solid">Generate Free Key ↓</a>
+            <a href="https://github.com/itsF4LCON/aps" target="_blank" rel="noopener" class="mono-btn">View Source ↗</a>
+          </div>
+        </section>
 
-  <main class="max-w-5xl mx-auto px-6 pt-24 pb-20 space-y-20 w-full flex-grow">
+        <section class="space-y-5">
+          <div class="note-label border-b border-[#e2dfd7] pb-2">01 // ARCHITECTURE</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
+            <div class="p-5 bg-[#fbfaf7] space-y-2">
+              <div class="note-label">01</div>
+              <h2 class="text-sm font-medium text-[#141413]">URL Signals</h2>
+              <p class="text-xs text-[#3f3e3b] font-light leading-relaxed">Brand lookalikes, homoglyphs, combosquats, shared hosting and domain age from RDAP, each with a weight. Every verdict lists its reasons.</p>
+            </div>
+            <div class="p-5 bg-[#fbfaf7] space-y-2">
+              <div class="note-label">02</div>
+              <h2 class="text-sm font-medium text-[#141413]">Feed &amp; AI</h2>
+              <p class="text-xs text-[#3f3e3b] font-light leading-relaxed">Checks the OpenPhish feed, then asks Llama 3.1 on Workers AI about URLs the signals can't decide. Clean results are re-checked after 6 hours, flagged ones after 7 days.</p>
+            </div>
+            <div class="p-5 bg-[#fbfaf7] space-y-2">
+              <div class="note-label">03</div>
+              <h2 class="text-sm font-medium text-[#141413]">Edge Response</h2>
+              <p class="text-xs text-[#3f3e3b] font-light leading-relaxed">Runs in the nearest Cloudflare location. Measured from Belgium: about 100 ms for a cached URL, 0.5 to 0.7 s for a new one.</p>
+            </div>
+          </div>
+        </section>
 
-    <section class="space-y-6">
-      <div class="inline-flex items-center border border-border px-3 py-1 text-[10px] font-mono text-muted uppercase tracking-wider">
-        API Access
-      </div>
-      <div class="space-y-3 max-w-2xl">
-        <h1 class="text-4xl sm:text-5xl font-medium text-heading tracking-tight">APS Edge API</h1>
-        <p class="text-lg leading-relaxed text-body font-light">
-          Phishing URL detection on Cloudflare's edge: about 100 ms for a URL it has seen, about half a second for a new one.
-          The browser extension works out of the box — no key needed.
-          Direct API access for your own projects requires a key.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <a href="https://github.com/itsF4LCON/aps" target="_blank"
-           class="inline-flex items-center space-x-2 bg-heading text-white hover:bg-body px-5 py-2.5 text-xs font-mono font-medium transition-colors">
-          <span>View Source</span>
-          <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-        </a>
-      </div>
-    </section>
-
-    <section class="space-y-8">
-      <div class="flex items-center justify-between border-b border-border pb-4">
-        <h2 class="text-lg font-medium text-heading">How It Works</h2>
-        <span class="text-xs font-mono text-muted">Architecture</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="p-6 border border-border bg-black dark-surface">
-          <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-3">01</div>
-          <h3 class="text-sm font-medium text-white mb-2">URL Signals</h3>
-          <p class="text-sm text-gray-400 font-light">Brand lookalikes, homoglyphs, combosquats, shared hosting and domain age from RDAP, each with a weight. Every verdict lists its reasons.</p>
-        </div>
-        <div class="p-6 border border-border bg-black dark-surface">
-          <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-3">02</div>
-          <h3 class="text-sm font-medium text-white mb-2">Feed &amp; AI</h3>
-          <p class="text-sm text-gray-400 font-light">Checks the OpenPhish feed, then asks Llama 3.1 on Workers AI about URLs the signals can't decide. Clean results are re-checked after 6 hours, flagged ones after 7 days.</p>
-        </div>
-        <div class="p-6 border border-border bg-black dark-surface">
-          <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-3">03</div>
-          <h3 class="text-sm font-medium text-white mb-2">Edge Response</h3>
-          <p class="text-sm text-gray-400 font-light">Runs in the nearest Cloudflare location. Measured from Belgium: about 100 ms for a cached URL, 0.5 to 0.7 s for a new one, most of it the model call.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="space-y-8">
-      <div class="flex items-center justify-between border-b border-border pb-4">
-        <h2 class="text-lg font-medium text-heading">API Reference</h2>
-        <span class="text-xs font-mono text-muted">v1.0</span>
-      </div>
-
-      <div class="border border-border bg-surface p-6 space-y-5">
-        <div class="flex items-center gap-3">
-          <span class="font-mono text-xs bg-black text-white px-2 py-1">POST</span>
-          <span class="font-mono text-sm text-heading">https://api.xivlabs.tech/scan</span>
-        </div>
-
-        <p class="text-sm text-body font-light">
-          Scans a URL and returns a verdict. Requires an <code class="font-mono text-xs bg-card border border-border px-1">X-API-Key</code> header for direct API access.
-          The browser extension is exempt — it is identified by its browser origin automatically.
-        </p>
-
-        <div class="space-y-3">
-          <div class="text-[10px] font-mono text-muted uppercase tracking-wider">Request</div>
-          <pre><span class="text-gray-500">// Headers</span>
+        <section class="space-y-5">
+          <div class="note-label border-b border-[#e2dfd7] pb-2">02 // API REFERENCE</div>
+          <div class="border border-[#e2dfd7] p-6 space-y-5 bg-[#f4f2ec]/40">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs bg-[#141413] text-[#fbfaf7] px-2.5 py-1">POST</span>
+              <span class="font-mono text-sm text-[#141413] break-all">https://api.xivlabs.tech/scan</span>
+            </div>
+            <p class="text-sm text-[#3f3e3b] font-light">
+              Scans a URL and returns a verdict. Requires an <code class="font-mono text-xs bg-[#fbfaf7] border border-[#d4d1c9] px-1.5 py-0.5">X-API-Key</code> header for direct API access.
+              30 requests per minute per client (IPv4 or IPv6 /64).
+            </p>
+            <div class="space-y-2">
+              <div class="note-label">Request</div>
+              <pre class="paper-pre"><span class="text-[#7a7872]">// Headers</span>
 Content-Type: application/json
 X-API-Key: aps_<span class="token-str">your_key_here</span>
 
-<span class="text-gray-500">// Body</span>
+<span class="text-[#7a7872]">// Body</span>
 {
   <span class="token-key">"url"</span>: <span class="token-str">"https://example.com"</span>
 }</pre>
-        </div>
-
-        <div class="space-y-3">
-          <div class="text-[10px] font-mono text-muted uppercase tracking-wider">Response</div>
-          <pre>{
+            </div>
+            <div class="space-y-2">
+              <div class="note-label">Response</div>
+              <pre class="paper-pre">{
   <span class="token-key">"blocked"</span>: <span class="token-bool">false</span>,
   <span class="token-key">"reason"</span>: <span class="token-str">"No phishing signals found."</span>,
-  <span class="token-key">"score"</span>: 0,
+  <span class="token-key">"score"</span>: <span class="token-num">0</span>,
   <span class="token-key">"signals"</span>: []
 }</pre>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
-          <div class="border border-border p-3 text-center">
-            <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">200</div>
-            <div class="text-xs text-heading">Success</div>
-          </div>
-          <div class="border border-border p-3 text-center">
-            <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">400</div>
-            <div class="text-xs text-heading">Bad URL</div>
-          </div>
-          <div class="border border-border p-3 text-center">
-            <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">401</div>
-            <div class="text-xs text-heading">No Key</div>
-          </div>
-          <div class="border border-border p-3 text-center">
-            <div class="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">429</div>
-            <div class="text-xs text-heading">Rate Limited</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="border border-border bg-surface p-6 space-y-4">
-        <h3 class="text-sm font-medium text-heading">Rate Limits</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 bg-heading rounded-full mt-1.5 shrink-0"></div>
-            <div>
-              <div class="text-xs font-mono text-heading mb-0.5">Extension</div>
-              <div class="text-sm text-body font-light">30 requests per minute per client (an IPv4 address or IPv6 /64).</div>
             </div>
           </div>
-          <div class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 bg-heading rounded-full mt-1.5 shrink-0"></div>
-            <div>
-              <div class="text-xs font-mono text-heading mb-0.5">API Key</div>
-              <div class="text-sm text-body font-light">30 requests per minute per client, counted together with extension use.</div>
+        </section>
+
+        <section id="get-key" class="space-y-5 scroll-mt-10">
+          <div class="note-label border-b border-[#e2dfd7] pb-2">03 // GET AN API KEY (FREE)</div>
+          <div class="border border-[#e2dfd7] p-6 space-y-5 bg-[#fbfaf7]">
+            <p class="text-sm text-[#3f3e3b] font-light leading-relaxed">
+              Keys are issued instantly. Store yours securely — it won't be shown again. Limits are per client, not per key.
+            </p>
+            <div class="space-y-4">
+              <button id="generate-btn" class="mono-btn-solid disabled:opacity-50">
+                <span id="generate-label">Generate Key</span>
+              </button>
+              <div id="key-box" role="status" aria-live="polite"></div>
+              <div id="key-actions" class="hidden flex flex-wrap items-center gap-4">
+                <button id="copy-btn" class="mono-btn"><span>Copy Key</span></button>
+                <span class="note-label">⚠ save this — it won't be shown again</span>
+              </div>
+              <div id="key-error" class="hidden text-xs font-mono text-red-700"></div>
             </div>
           </div>
+        </section>
+
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span>F4LCON / APS API / 2026</span>
+        <div class="flex gap-5">
+          <a href="./index.html" class="hover:text-[#141413]">Home</a>
+          <a href="./projects.html" class="hover:text-[#141413]">Projects</a>
+          <a href="https://github.com/itsF4LCON/aps" target="_blank" rel="noopener" class="hover:text-[#141413]">GitHub ↗</a>
         </div>
-      </div>
-    </section>
+      </footer>
 
-    <section class="space-y-8" id="get-key">
-      <div class="flex items-center justify-between border-b border-border pb-4">
-        <h2 class="text-lg font-medium text-heading">Get an API Key</h2>
-        <span class="text-xs font-mono text-muted">Free</span>
-      </div>
-
-      <div class="border border-border bg-surface p-6 space-y-6 max-w-xl">
-        <p class="text-sm text-body font-light leading-relaxed">
-          Keys are issued instantly. Store yours securely — it won't be shown again.
-          Limits are per client, not per key, so extra keys don't buy extra requests.
-        </p>
-
-        <div class="space-y-4">
-          <button id="generate-btn"
-            class="inline-flex items-center space-x-2 bg-heading text-white hover:bg-body px-5 py-2.5 text-xs font-mono font-medium transition-colors disabled:opacity-50">
-            <i data-lucide="key" class="w-3 h-3"></i>
-            <span id="generate-label">Generate Key</span>
-          </button>
-
-          <div id="key-box" role="status" aria-live="polite"></div>
-
-          <div id="key-actions" class="hidden flex items-center gap-4">
-            <button id="copy-btn"
-              class="inline-flex items-center space-x-2 border border-border hover:border-borderHover text-heading px-4 py-2 text-xs font-mono transition-colors">
-              <i data-lucide="copy" class="w-3 h-3"></i>
-              <span>Copy Key</span>
-            </button>
-            <span class="text-[10px] font-mono text-muted uppercase tracking-wider">
-              ⚠ save this — it won't be shown again
-            </span>
-          </div>
-
-          <div id="key-error" class="hidden text-xs font-mono text-red-600"></div>
-        </div>
-
-        <div class="space-y-3 pt-2 border-t border-border">
-          <div class="text-[10px] font-mono text-muted uppercase tracking-wider">Quick Start</div>
-          <pre>const res = await fetch(<span class="token-str">"https://api.xivlabs.tech/scan"</span>, {
-  method: <span class="token-str">"POST"</span>,
-  headers: {
-    <span class="token-str">"Content-Type"</span>: <span class="token-str">"application/json"</span>,
-    <span class="token-str">"X-API-Key"</span>: <span class="token-str">"aps_your_key_here"</span>,
-  },
-  body: JSON.stringify({ url: <span class="token-str">"https://example.com"</span> }),
-});
-const { blocked, reason } = await res.json();</pre>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-border bg-surface py-8">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-muted gap-4">
-      <span>XIV LABS &copy; 2026 / itsF4LCON</span>
-      <div class="flex space-x-6">
-        <a href="https://github.com/itsF4LCON" class="hover:text-heading transition-colors">GitHub</a>
-        <a href="https://pypi.org/user/itsF4LCON/" class="hover:text-heading transition-colors">Pypi</a>
-        <a href="https://www.linkedin.com/in/rangeerts/" target="_blank" class="hover:text-heading transition-colors">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
+    </main>
+  </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-
       const generateBtn   = document.getElementById('generate-btn');
       const generateLabel = document.getElementById('generate-label');
       const keyBox        = document.getElementById('key-box');
@@ -328,13 +163,11 @@ const { blocked, reason } = await res.json();</pre>
         keyError.classList.add('hidden');
         keyBox.style.display = 'none';
         keyActions.classList.add('hidden');
-
         try {
           const res = await fetch('https://api.xivlabs.tech/keygen', { method: 'POST' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           currentKey = data.key;
-
           keyBox.textContent = currentKey;
           keyBox.style.display = 'block';
           keyActions.classList.remove('hidden');
@@ -345,7 +178,6 @@ const { blocked, reason } = await res.json();</pre>
           generateLabel.textContent = 'Generate Key';
         } finally {
           generateBtn.disabled = false;
-          lucide.createIcons();
         }
       });
 
@@ -353,9 +185,9 @@ const { blocked, reason } = await res.json();</pre>
         if (!currentKey) return;
         try {
           await navigator.clipboard.writeText(currentKey);
-          const icon = copyBtn.querySelector('span');
-          icon.textContent = 'Copied!';
-          setTimeout(() => { icon.textContent = 'Copy Key'; }, 2000);
+          const span = copyBtn.querySelector('span');
+          span.textContent = 'Copied!';
+          setTimeout(() => { span.textContent = 'Copy Key'; }, 2000);
         } catch {
           const ta = document.createElement('textarea');
           ta.value = currentKey;
@@ -367,23 +199,6 @@ const { blocked, reason } = await res.json();</pre>
       });
     });
   </script>
-  <script>
-    (() => {
-      const toggle = document.getElementById('menu-toggle');
-      const menu = document.getElementById('mobile-nav');
-      if (!toggle || !menu) return;
-      const setOpen = (open) => {
-        menu.classList.toggle('hidden', !open);
-        toggle.setAttribute('aria-expanded', open);
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        toggle.querySelector('.menu-open').classList.toggle('hidden', open);
-        toggle.querySelector('.menu-close').classList.toggle('hidden', !open);
-      };
-      toggle.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
-      menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-      matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
-    })();
-  </script>
+  <script src="./footer.js"></script>
 </body>
 </html>
