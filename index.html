@@ -22,7 +22,8 @@
 <body>
 
   <div class="mist-backdrop flex flex-col justify-center">
-    <main class="paper-sheet w-full min-h-[86svh] flex flex-col justify-between relative overflow-hidden">
+    <div class="paper-desk">
+      <main class="paper-sheet w-full min-h-[86svh] flex flex-col justify-between relative overflow-hidden">
 
       <canvas id="inkCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none" aria-hidden="true"></canvas>
 
@@ -44,9 +45,9 @@
       <section class="relative z-20 flex-grow grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 px-4 sm:px-8 md:px-12 py-4 sm:py-6">
 
         <article class="md:col-span-4 md:self-start flex items-start gap-4 md:block md:max-w-[260px] md:space-y-3">
-          <div class="dither-thumb">
+          <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="dither-thumb block" title="F4LCON on GitHub" aria-label="Visit F4LCON on GitHub">
             <img src="https://github.com/itsF4LCON.png?size=160" alt="F4LCON">
-          </div>
+          </a>
           <div class="space-y-1.5 min-w-0">
             <div class="note-label">NOTE-001 — The person</div>
             <p class="note-copy">
@@ -115,18 +116,65 @@
 
       </section>
 
-      <footer class="relative z-20 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] bg-[#fbfaf7]/90 font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+      <footer class="relative z-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] bg-[#fbfaf7]/90 font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
         <span class="text-[#141413] font-medium">RAN GEERTS / F4LCON / 2026</span>
 
-        <div class="flex items-center gap-3">
+        <nav class="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label="Links">
+          <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="hover:text-[#141413] transition-colors">GitHub ↗</a>
+          <a href="https://pypi.org/user/itsF4LCON/" target="_blank" rel="noopener" class="hover:text-[#141413] transition-colors">PyPI ↗</a>
+          <a href="https://me.developers.google.com/u/GeertsRan" target="_blank" rel="noopener" class="hover:text-[#141413] transition-colors">Google Dev ↗</a>
+          <a href="https://www.linkedin.com/in/rangeerts/" target="_blank" rel="noopener" class="hover:text-[#141413] transition-colors">LinkedIn ↗</a>
+          <span class="text-[#d4d1c9] hidden sm:inline" aria-hidden="true">/</span>
+          <a href="./aps-api.html" class="hover:text-[#141413] transition-colors">APS API</a>
+          <a href="./reports.html" class="hover:text-[#141413] transition-colors">Reports</a>
+          <a href="./resume.pdf" download="F4LCON-resume.pdf" class="hover:text-[#141413] transition-colors">Resume PDF</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
           <span>INK</span>
           <button type="button" id="replayInkBtn" class="border border-[#d4d1c9] px-2 py-0.5 text-[#141413] hover:bg-[#141413] hover:text-[#fbfaf7] transition-colors cursor-pointer">Replay</button>
-          <span class="hidden sm:inline">SKY</span>
-          <button type="button" id="skyCycleBtn" class="border border-[#d4d1c9] px-2 py-0.5 text-[#141413] hover:bg-[#141413] hover:text-[#fbfaf7] transition-colors cursor-pointer">Auto</button>
         </div>
       </footer>
 
-    </main>
+      </main>
+
+      <aside class="paper-piece paper-piece--court" data-draggable data-piece-id="half-court" aria-label="Draggable half-court basketball piece">
+        <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+          <span class="inline-flex items-center gap-2 min-w-0">
+            <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="truncate text-[#141413]">PIECE-001 — HALF COURT</span>
+          </span>
+          <span class="shrink-0 text-[#9b9890]">DRAG</span>
+        </div>
+        <div class="p-2 bg-[#fbfaf7]">
+          <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" title="Click court to take a shot"></canvas>
+        </div>
+        <div class="paper-piece-foot">
+          <span>3V0 SHOOTAROUND · CLICK TO SHOOT</span>
+          <span id="courtScore" class="text-[#141413]">00 PTS</span>
+        </div>
+      </aside>
+
+      <aside class="paper-piece paper-piece--pikachu" data-draggable data-piece-id="pikachu-felt-hat" aria-label="Draggable Pikachu with Grey Felt Hat card piece">
+        <div class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset">
+          <span class="inline-flex items-center gap-2 min-w-0">
+            <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="truncate text-[#141413]">PIECE-002 — SVP 085</span>
+          </span>
+          <span class="shrink-0 text-[#9b9890]">DRAG</span>
+        </div>
+        <div class="p-2.5 bg-[#fbfaf7]">
+          <div class="tcg-card-wrap" data-tilt-card>
+            <img src="https://images.pokemontcg.io/svp/85_hires.png" alt="Pikachu with Grey Felt Hat (SVP EN 085) Pokémon promo card" loading="lazy" decoding="async">
+            <div class="tcg-glare" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="paper-piece-foot">
+          <span>GREY FELT HAT · VAN GOGH</span>
+          <span class="text-[#141413]">OWNED</span>
+        </div>
+      </aside>
+    </div>
   </div>
 
   <script>
@@ -316,6 +364,7 @@
       });
     })();
   </script>
-  <script src="./footer.js"></script>
+  <script src="./pieces.js"></script>
+  <script src="./court.js"></script>
 </body>
 </html>
