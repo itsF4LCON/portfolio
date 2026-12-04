@@ -169,6 +169,67 @@
             <span class="text-[#141413]">OWNED</span>
           </div>
         </aside>
+
+        <aside class="paper-piece paper-piece--f16" data-draggable data-piece-id="f16-falcon" aria-label="Draggable 3D F-16 Fighting Falcon model piece">
+          <div class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="truncate text-[#141413]">PIECE-003 — F-16 FALCON</span>
+            </span>
+            <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
+          </div>
+          <div class="p-1.5 bg-[#fbfaf7]">
+            <canvas id="f16Canvas" class="f16-canvas" width="152" height="92" title="Drag to orbit 3D pixel F-16 · Click for afterburner"></canvas>
+          </div>
+          <div class="paper-piece-foot">
+            <span id="f16Status">F-16AM · BE</span>
+            <button type="button" id="f16ModeBtn" class="piece-mini-btn">WIRE</button>
+          </div>
+        </aside>
+
+        <aside class="paper-piece paper-piece--beatpad" data-draggable data-piece-id="beat-pad" aria-label="Draggable pocket beat pad piece">
+          <div class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="truncate text-[#141413]">PIECE-004 — BEAT PAD</span>
+            </span>
+            <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
+          </div>
+          <div id="beatPadRoot" class="p-2.5 bg-[#fbfaf7]">
+            <div class="beat-leds" aria-hidden="true">
+              <span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span>
+              <span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span>
+              <span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span>
+              <span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span>
+            </div>
+            <div class="beat-grid">
+              <button type="button" class="beat-pad" data-pad="kick">
+                <span class="beat-pad-num">1</span>
+                <span class="beat-pad-name">808</span>
+              </button>
+              <button type="button" class="beat-pad" data-pad="snare">
+                <span class="beat-pad-num">2</span>
+                <span class="beat-pad-name">Clap</span>
+              </button>
+              <button type="button" class="beat-pad" data-pad="hat">
+                <span class="beat-pad-num">3</span>
+                <span class="beat-pad-name">Hat</span>
+              </button>
+              <button type="button" class="beat-pad" data-pad="chord">
+                <span class="beat-pad-num">4</span>
+                <span class="beat-pad-name">Synth</span>
+              </button>
+            </div>
+          </div>
+          <div class="paper-piece-foot">
+            <span>KEYS 1–4</span>
+            <div class="flex items-center gap-1">
+              <button type="button" id="beatRecBtn" class="piece-mini-btn" title="Record 16-step loop">REC</button>
+              <button type="button" id="beatPlayBtn" class="piece-mini-btn" title="Play recorded loop">PLAY</button>
+              <button type="button" id="beatClrBtn" class="piece-mini-btn" title="Clear recorded loop">CLR</button>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </div>
@@ -362,5 +423,7 @@
   </script>
   <script src="./pieces.js"></script>
   <script src="./court.js"></script>
+  <script src="./f16.js"></script>
+  <script src="./beatpad.js"></script>
 </body>
 </html>
