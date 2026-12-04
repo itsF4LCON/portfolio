@@ -138,42 +138,49 @@
 
       </main>
 
-      <aside class="paper-piece paper-piece--court" data-draggable data-piece-id="half-court" aria-label="Draggable half-court basketball piece">
-        <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
-          <span class="inline-flex items-center gap-2 min-w-0">
-            <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="truncate text-[#141413]">PIECE-001 — HALF COURT</span>
-          </span>
-          <span class="shrink-0 text-[#9b9890]">DRAG</span>
-        </div>
-        <div class="p-2 bg-[#fbfaf7]">
-          <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" title="Click court to take a shot"></canvas>
-        </div>
-        <div class="paper-piece-foot">
-          <span>3V0 SHOOTAROUND · CLICK TO SHOOT</span>
-          <span id="courtScore" class="text-[#141413]">00 PTS</span>
-        </div>
-      </aside>
+      <div class="paper-pieces-hint" aria-hidden="true">
+        <span>Desk pieces</span>
+        <span>Swipe →</span>
+      </div>
 
-      <aside class="paper-piece paper-piece--pikachu" data-draggable data-piece-id="pikachu-felt-hat" aria-label="Draggable Pikachu with Grey Felt Hat card piece">
-        <div class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset">
-          <span class="inline-flex items-center gap-2 min-w-0">
-            <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="truncate text-[#141413]">PIECE-002 — SVP 085</span>
-          </span>
-          <span class="shrink-0 text-[#9b9890]">DRAG</span>
-        </div>
-        <div class="p-2.5 bg-[#fbfaf7]">
-          <div class="tcg-card-wrap" data-tilt-card>
-            <img src="https://images.pokemontcg.io/svp/85_hires.png" alt="Pikachu with Grey Felt Hat (SVP EN 085) Pokémon promo card" loading="lazy" decoding="async">
-            <div class="tcg-glare" aria-hidden="true"></div>
+      <div class="paper-pieces-tray" aria-label="Desk pieces">
+        <aside class="paper-piece paper-piece--court" data-draggable data-piece-id="half-court" aria-label="Draggable half-court basketball piece">
+          <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="truncate text-[#141413]">PIECE-001 — HALF COURT</span>
+            </span>
+            <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
           </div>
-        </div>
-        <div class="paper-piece-foot">
-          <span>GREY FELT HAT · VAN GOGH</span>
-          <span class="text-[#141413]">OWNED</span>
-        </div>
-      </aside>
+          <div class="p-2 bg-[#fbfaf7]">
+            <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" title="Click court to take a shot"></canvas>
+          </div>
+          <div class="paper-piece-foot">
+            <span>3V0 SHOOTAROUND · TAP TO SHOOT</span>
+            <span id="courtScore" class="text-[#141413]">00 PTS</span>
+          </div>
+        </aside>
+
+        <aside class="paper-piece paper-piece--pikachu" data-draggable data-piece-id="pikachu-felt-hat" aria-label="Draggable Pikachu with Grey Felt Hat card piece">
+          <div class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="truncate text-[#141413]">PIECE-002 — SVP 085</span>
+            </span>
+            <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
+          </div>
+          <div class="p-2.5 bg-[#fbfaf7]">
+            <div class="tcg-card-wrap" data-tilt-card>
+              <img src="https://images.pokemontcg.io/svp/85_hires.png" alt="Pikachu with Grey Felt Hat (SVP EN 085) Pokémon promo card" loading="lazy" decoding="async">
+              <div class="tcg-glare" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="paper-piece-foot">
+            <span>GREY FELT HAT · VAN GOGH</span>
+            <span class="text-[#141413]">OWNED</span>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 

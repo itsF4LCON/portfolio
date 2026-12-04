@@ -89,7 +89,13 @@ body {
     0 18px 44px rgba(0, 0, 0, 0.22),
     0 3px 10px rgba(0, 0, 0, 0.11);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
-  touch-action: none;
+  touch-action: pan-x pan-y;
+}
+
+@media (min-width: 1024px) {
+  .paper-piece {
+    touch-action: none;
+  }
 }
 
 .paper-piece.is-floating {
@@ -166,13 +172,66 @@ body {
   color: var(--ink-muted);
 }
 
-.paper-piece--court {
-  width: 100%;
-  max-width: 340px;
-  margin: 1rem auto 0;
+.paper-pieces-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(251, 250, 247, 0.58);
+}
+
+.paper-pieces-tray {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.65rem 0.25rem 0.75rem;
+  scrollbar-width: none;
+}
+
+.paper-pieces-tray::-webkit-scrollbar {
+  display: none;
+}
+
+.paper-pieces-tray .paper-piece {
+  flex: 0 0 80%;
+  max-width: 300px;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.paper-pieces-tray .paper-piece--pikachu {
+  flex: 0 0 66%;
+  max-width: 236px;
+}
+
+@media (max-width: 1023px) {
+  .paper-piece-bar {
+    cursor: default;
+  }
+  .paper-piece-grip,
+  .paper-piece-drag-hint {
+    display: none;
+  }
 }
 
 @media (min-width: 1024px) {
+  .paper-pieces-hint {
+    display: none;
+  }
+  .paper-pieces-tray {
+    display: contents;
+  }
+  .paper-pieces-tray .paper-piece {
+    flex: none;
+  }
   .paper-piece--court {
     position: absolute;
     top: 396px;

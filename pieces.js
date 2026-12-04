@@ -127,6 +127,7 @@
   function initTiltCard(card) {
     const glare = card.querySelector('.tcg-glare');
     card.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
       const rect = card.getBoundingClientRect();
       const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
       const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
