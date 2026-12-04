@@ -175,7 +175,7 @@ body {
 @media (min-width: 1024px) {
   .paper-piece--court {
     position: absolute;
-    top: 336px;
+    top: 396px;
     right: max(-206px, calc((1240px - 100vw) * 0.5 + 24px));
     width: 288px;
     max-width: none;
