@@ -77,8 +77,9 @@ https://github.com/itsF4LCON
   </style>
 </head>
 <body>
-  <div class="mist-backdrop">
-    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
+  <div class="mist-backdrop flex flex-col justify-center">
+    <div class="paper-desk">
+      <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
 
       <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
         <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
@@ -193,6 +194,59 @@ https://github.com/itsF4LCON
       </footer>
 
     </main>
+
+    <div class="paper-pieces-hint" aria-hidden="true">
+      <span>Desk pieces</span>
+      <span>Swipe →</span>
+    </div>
+
+    <div class="paper-pieces-tray" aria-label="Desk pieces">
+      <aside class="paper-piece paper-piece--swatches" data-draggable data-piece-id="oss-swatches" aria-label="Draggable PhotoCraft color swatches piece">
+        <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+          <span class="inline-flex items-center gap-2 min-w-0">
+            <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="truncate text-[#141413]">PIECE-003 — SWATCHES</span>
+          </span>
+          <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
+        </div>
+        <div class="p-2.5 bg-[#fbfaf7] space-y-2.5">
+          <div class="flex items-center gap-2.5 border border-[#e2dfd7] bg-[#f4f2ec]/70 p-1.5">
+            <span id="swatchPreview" class="w-7 h-7 shrink-0 border border-[#141413]/20" style="background:#c2410c;"></span>
+            <div class="min-w-0 font-mono leading-tight">
+              <div id="swatchName" class="text-[10px] uppercase tracking-wider text-[#141413] truncate">RUST ORANGE</div>
+              <div id="swatchRgb" class="text-[9px] text-[#7a7872]">194 · 65 · 12</div>
+            </div>
+          </div>
+          <div id="swatchGrid" class="grid grid-cols-6 gap-1"></div>
+        </div>
+        <div class="paper-piece-foot">
+          <span>PHOTOCRAFT · PALETTE</span>
+          <span id="swatchHex" class="text-[#141413]">#C2410C</span>
+        </div>
+      </aside>
+
+      <aside class="paper-piece paper-piece--heatmap" data-draggable data-piece-id="oss-heatmap" aria-label="Draggable GitHub contribution heatmap piece">
+        <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+          <span class="inline-flex items-center gap-2 min-w-0">
+            <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="truncate text-[#141413]">PIECE-004 — GREEN SQUARES</span>
+          </span>
+          <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
+        </div>
+        <div class="p-2.5 bg-[#fbfaf7] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[9px] uppercase tracking-wider text-[#7a7872]">LAST 14 WEEKS</span>
+            <span class="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-[#86efac] bg-[#f0fdf4] text-[#166534] font-medium">40 MERGED</span>
+          </div>
+          <div id="heatmapGrid" class="grid gap-[3px]" style="grid-template-columns: repeat(14, minmax(0, 1fr));"></div>
+        </div>
+        <div class="paper-piece-foot">
+          <span>GITHUB · ITSF4LCON</span>
+          <span id="heatmapTotal" class="text-[#166534]">ACTIVE</span>
+        </div>
+      </aside>
+    </div>
+    </div>
   </div>
 
   <script>
@@ -489,13 +543,73 @@ https://github.com/itsF4LCON
       renderDetail();
     }
 
+    function setupDeskPieces() {
+      const SWATCHES = [
+        ['#c2410c', 'RUST ORANGE'], ['#ea580c', 'EMBER'], ['#f59e0b', 'AMBER'], ['#eab308', 'CADMIUM'], ['#84cc16', 'CHARTREUSE'], ['#16a34a', 'MERGED GREEN'],
+        ['#0f766e', 'TEAL'], ['#06b6d4', 'CYAN'], ['#3b82f6', 'ZEKROM BLUE'], ['#2563eb', 'COBALT'], ['#6366f1', 'INDIGO'], ['#8b5cf6', 'VIOLET'],
+        ['#d946ef', 'MAGENTA'], ['#ec4899', 'ROSE'], ['#f43f5e', 'CRIMSON'], ['#141413', 'INDIA INK'], ['#7a7872', 'STONE'], ['#fbfaf7', 'PAPER']
+      ];
+      const grid = document.getElementById('swatchGrid');
+      const preview = document.getElementById('swatchPreview');
+      const nameEl = document.getElementById('swatchName');
+      const rgbEl = document.getElementById('swatchRgb');
+      const hexEl = document.getElementById('swatchHex');
+      if (grid && preview && nameEl && rgbEl && hexEl) {
+        const selectSwatch = (hex, label) => {
+          const n = parseInt(hex.slice(1), 16);
+          preview.style.background = hex;
+          nameEl.textContent = label;
+          rgbEl.textContent = `${(n >> 16) & 255} · ${(n >> 8) & 255} · ${n & 255}`;
+          hexEl.textContent = hex.toUpperCase();
+        };
+        grid.innerHTML = SWATCHES.map(([hex, label]) => `
+          <button type="button" data-hex="${hex}" data-label="${label}" title="${label} (${hex})"
+                  class="w-full aspect-square border border-[#141413]/15 hover:scale-110 transition-transform cursor-pointer"
+                  style="background:${hex};"></button>
+        `).join('');
+        grid.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-hex]');
+          if (btn) selectSwatch(btn.dataset.hex, btn.dataset.label);
+        });
+      }
+
+      const hm = document.getElementById('heatmapGrid');
+      if (hm) {
+        const LEVELS = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'];
+        const drawHeatmap = (levels) => {
+          hm.innerHTML = levels.map(lv => `<span class="aspect-square rounded-[2px]" style="background:${LEVELS[lv] || LEVELS[0]};"></span>`).join('');
+        };
+        const fallback = Array.from({ length: 98 }, (_, i) => {
+          const v = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+          const r = Math.abs(v);
+          return r > 0.84 ? 4 : r > 0.66 ? 3 : r > 0.45 ? 2 : r > 0.25 ? 1 : 0;
+        });
+        drawHeatmap(fallback);
+
+        fetch('https://github-contributions-api.jogruber.de/v4/itsF4LCON?y=last')
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (!data || !Array.isArray(data.contributions)) return;
+            const last98 = data.contributions.slice(-98);
+            if (!last98.length) return;
+            drawHeatmap(last98.map(d => Math.min(4, Math.max(0, d.level || 0))));
+            const sum = last98.reduce((a, d) => a + (d.count || 0), 0);
+            const totalEl = document.getElementById('heatmapTotal');
+            if (totalEl && sum > 0) totalEl.textContent = `${sum} COMMITS`;
+          })
+          .catch(() => {});
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       updateGlobalStats();
       renderLedger();
       renderDetail();
+      setupDeskPieces();
       setupPrStatuses();
       setupStarCounts();
     });
   </script>
+  <script src="./pieces.js"></script>
 </body>
 </html>
