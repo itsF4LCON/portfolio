@@ -25,6 +25,105 @@ https://github.com/itsF4LCON
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./theme.css">
+  <style>
+    .paper-pieces-tray .paper-piece--ad {
+      width: 100%;
+      max-width: 248px;
+      perspective: 800px;
+    }
+    @media (min-width: 1024px) {
+      .paper-pieces-tray .paper-piece--ad {
+        position: absolute;
+        top: 112px;
+        right: -24px;
+        width: 224px;
+        max-width: none;
+        margin: 0;
+        transform: rotate(1.1deg);
+      }
+      .paper-pieces-tray .paper-piece--ad.is-moved {
+        transform: rotate(0deg);
+      }
+    }
+    @media (min-width: 1360px) {
+      .paper-pieces-tray .paper-piece--ad {
+        right: -78px;
+        width: 236px;
+      }
+    }
+    @media (min-width: 1520px) {
+      .paper-pieces-tray .paper-piece--ad {
+        right: -108px;
+      }
+    }
+    .ad-sheet {
+      position: relative;
+      background: #fbfaf7;
+      transition: opacity 0.14s ease, transform 0.22s ease;
+    }
+    .paper-piece--ad.is-fold-1 .ad-sheet,
+    .paper-piece--ad.is-fold-2 .ad-sheet,
+    .paper-piece--ad.is-flying .ad-sheet {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+    .paper-piece--ad.is-fold-1,
+    .paper-piece--ad.is-fold-2,
+    .paper-piece--ad.is-flying {
+      border-color: transparent !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .ad-origami-svg {
+      position: absolute;
+      inset: -12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.08s ease, transform 0.42s cubic-bezier(0.32, 0.04, 0.2, 1);
+      will-change: transform, opacity;
+    }
+    .paper-piece--ad.is-fold-1 .ad-origami-svg,
+    .paper-piece--ad.is-fold-2 .ad-origami-svg {
+      opacity: 1;
+    }
+    .ad-origami-svg .fold-corner-l,
+    .ad-origami-svg .fold-corner-r {
+      transition: transform 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-box: fill-box;
+    }
+    .ad-origami-svg .fold-corner-l {
+      transform-origin: 100% 50%;
+    }
+    .ad-origami-svg .fold-corner-r {
+      transform-origin: 0% 50%;
+    }
+    .paper-piece--ad.is-fold-1 .ad-origami-svg .fold-corner-l,
+    .paper-piece--ad.is-fold-1 .ad-origami-svg .fold-corner-r {
+      transform: scaleX(-1);
+    }
+    .ad-origami-svg .plane-final {
+      opacity: 0;
+      transform: scale(0.92) rotate(4deg);
+      transform-origin: 50% 50%;
+      transition: opacity 0.1s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .paper-piece--ad.is-fold-2 .ad-origami-svg .fold-stage-1 {
+      opacity: 0;
+      transition: opacity 0.08s ease;
+    }
+    .paper-piece--ad.is-fold-2 .ad-origami-svg .plane-final {
+      opacity: 1;
+      transform: scale(1) rotate(-6deg);
+    }
+    .paper-piece--ad.is-flying .ad-origami-svg {
+      opacity: 0;
+      transform: translate3d(480px, -360px, 0) scale(0.32) rotate(-20deg);
+    }
+  </style>
 </head>
 <body>
 
@@ -140,6 +239,47 @@ https://github.com/itsF4LCON
       </div>
 
       <div class="paper-pieces-tray" aria-label="Desk pieces">
+        <aside class="paper-piece paper-piece--ad" data-draggable data-piece-id="parents-ad" aria-label="Classified ad for perbal-belibaste.com">
+          <div class="ad-sheet">
+            <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+              <span class="inline-flex items-center gap-1.5 min-w-0">
+                <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
+                <span class="truncate text-[#141413]">PERBAL / BÉLIBASTE</span>
+              </span>
+              <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
+            </div>
+            <button type="button" id="adFlyBtn" class="w-full text-left p-3 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer block space-y-1.5">
+              <div class="font-editorial text-xl leading-tight text-[#141413]">perbal / bélibaste</div>
+              <p class="text-[11px] leading-snug text-[#3f3e3b] font-light">
+                my parents wanted ad space on my site ;) sculpture, installation &amp; art made by hand.
+              </p>
+              <div class="font-mono text-[9px] uppercase tracking-wider text-[#c2410c] pt-0.5">
+                fold &amp; visit →
+              </div>
+            </button>
+            <div class="paper-piece-foot">
+              <span>SPONSORED</span>
+              <span class="text-[#141413]">PERBAL-BELIBASTE.COM</span>
+            </div>
+          </div>
+
+          <div class="ad-origami-svg" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="w-32 h-32 drop-shadow-lg">
+              <g class="fold-stage-1">
+                <polygon points="22,16 98,16 98,104 22,104" fill="#fbfaf7" stroke="#141413" stroke-width="1.6"/>
+                <line x1="60" y1="16" x2="60" y2="104" stroke="#d4d1c9" stroke-width="1" stroke-dasharray="3 3"/>
+                <polygon class="fold-corner-l" points="22,16 60,16 22,58" fill="#e2dfd7" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
+                <polygon class="fold-corner-r" points="60,16 98,16 98,58" fill="#f4f2ec" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+              <g class="plane-final">
+                <polygon points="10,48 110,18 46,66" fill="#fbfaf7" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
+                <polygon points="46,66 110,18 82,92 58,74" fill="#f4f2ec" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
+                <polygon points="46,66 110,18 58,74 52,92" fill="#d4d1c9" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/>
+                <polygon points="58,74 68,81 52,92" fill="#b8b3a8" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </div>
+        </aside>
         <aside class="paper-piece paper-piece--court" data-draggable data-piece-id="half-court" aria-label="Draggable half-court basketball piece">
           <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
             <span class="inline-flex items-center gap-2 min-w-0">
@@ -368,6 +508,28 @@ https://github.com/itsF4LCON
     })();
   </script>
   <script src="./pieces.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById('adFlyBtn');
+      const card = btn?.closest('.paper-piece--ad');
+      if (!btn || !card) return;
+      let launched = false;
+      btn.addEventListener('click', () => {
+        if (launched) return;
+        launched = true;
+        card.classList.add('is-fold-1');
+        setTimeout(() => card.classList.add('is-fold-2'), 140);
+        setTimeout(() => card.classList.add('is-flying'), 280);
+        setTimeout(() => {
+          window.location.href = 'https://perbal-belibaste.com';
+        }, 680);
+      });
+      window.addEventListener('pageshow', () => {
+        launched = false;
+        card.classList.remove('is-fold-1', 'is-fold-2', 'is-flying');
+      });
+    })();
+  </script>
   <script src="./court.js"></script>
 </body>
 </html>
