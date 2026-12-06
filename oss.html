@@ -18,7 +18,7 @@ https://github.com/itsF4LCON
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./theme.css?v=2">
   <style>
     .oss-repo-row {
       width: 100%;
@@ -73,6 +73,58 @@ https://github.com/itsF4LCON
       color: #fbfaf7;
       background: #141413;
       border-color: #141413;
+    }
+    .paper-pieces-tray .paper-piece--swatches {
+      width: 100%;
+      max-width: 248px;
+    }
+    .paper-pieces-tray .paper-piece--heatmap {
+      width: 100%;
+      max-width: 268px;
+    }
+    @media (min-width: 1024px) {
+      .paper-pieces-tray .paper-piece--swatches {
+        position: absolute;
+        top: 120px;
+        right: -28px;
+        width: 224px;
+        max-width: none;
+        margin: 0;
+        transform: rotate(1.15deg);
+      }
+      .paper-pieces-tray .paper-piece--swatches.is-moved {
+        transform: rotate(0deg);
+      }
+      .paper-pieces-tray .paper-piece--heatmap {
+        position: absolute;
+        bottom: 58px;
+        left: -26px;
+        width: 244px;
+        max-width: none;
+        margin: 0;
+        transform: rotate(-1.2deg);
+      }
+      .paper-pieces-tray .paper-piece--heatmap.is-moved {
+        transform: rotate(0deg);
+      }
+    }
+    @media (min-width: 1360px) {
+      .paper-pieces-tray .paper-piece--swatches {
+        right: -82px;
+        width: 236px;
+      }
+      .paper-pieces-tray .paper-piece--heatmap {
+        left: -78px;
+        width: 256px;
+      }
+    }
+    @media (min-width: 1520px) {
+      .paper-pieces-tray .paper-piece--swatches {
+        right: -116px;
+      }
+      .paper-pieces-tray .paper-piece--heatmap {
+        left: -108px;
+      }
     }
   </style>
 </head>
