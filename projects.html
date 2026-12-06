@@ -37,7 +37,7 @@ https://github.com/itsF4LCON
       <div class="p-6 sm:p-10 space-y-14 flex-grow">
 
         <section class="max-w-2xl space-y-3">
-          <div class="note-label">LEDGER // 07 PROJECTS</div>
+          <div class="note-label">LEDGER // 08 PROJECTS</div>
           <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
             Projects &amp; tinkering.
           </h1>
@@ -170,7 +170,22 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'aps', num: '02', name: 'aps', lang: 'Rust', category: 'Threat Intelligence',
+        id: 'swordfish', num: '02', name: 'swordfish', lang: 'Rust', category: 'Secret Scanning',
+        stack: 'Rust · gix · Aho-Corasick · rayon',
+        desc: 'Hunts secrets in git history and tells the full story of each leak: when it appeared, when it was removed, exposure days, and which refs can still reach it.',
+        detail: 'Scans 35k commits / 71k unique blobs in ~1 s; achieves 94.3% recall, 99.5% precision (0.968 F1), and 100% leak timeline accuracy.',
+        preview: [
+          '$ swordfish scan ./repo',
+          '● [1/2] aws-access-key-id  AKIA****  [REMOVED, STILL IN HISTORY]',
+          '  introduced 2025-03-05 · removed 2025-03-26 · exposed 21.00 days',
+          '  reachable  refs/heads/main, refs/tags/v1.0.0'
+        ],
+        links: [
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/swordfish', solid: true, ext: true }
+        ]
+      },
+      {
+        id: 'aps', num: '03', name: 'aps', lang: 'Rust', category: 'Threat Intelligence',
         stack: 'Rust · Cloudflare Workers · D1 · KV · Workers AI',
         desc: 'Edge anti-phishing scanner for links in email. About 100 ms for a URL it has seen, about half a second for a new one.',
         detail: 'Combines explainable URL signals (brand lookalikes, homoglyphs, RDAP domain age) with OpenPhish and Llama 3.1 on Workers AI. Evaluated on 12,807 phishing URLs & Tranco top 10,000.',
@@ -186,7 +201,7 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'hive-blocklist', num: '03', name: 'hive-blocklist', lang: 'Python', category: 'Threat Intelligence',
+        id: 'hive-blocklist', num: '04', name: 'hive-blocklist', lang: 'Python', category: 'Threat Intelligence',
         stack: 'Python · GitHub Actions · ipset / iptables / nginx',
         desc: 'Free, self-updating blocklist of the IPs attacking the hive honeypot, rebuilt weekly by GitHub Actions in iptables, nginx and plain-text formats.',
         detail: 'Addresses automatically drop off 7 days after they stop attacking, keeping the blocklists fresh with zero manual upkeep.',
@@ -200,63 +215,59 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'postburn', num: '04', name: 'postburn', lang: 'Rust', category: 'Privacy',
-        stack: 'Rust · Cloudflare Durable Objects · WebCrypto',
-        desc: 'One-time secret links, encrypted in the browser. The server never sees the key, and the secret burns after one read.',
-        detail: 'AES-256-GCM encryption runs in the browser; the key stays in the URL #fragment. Each secret lives in its own Durable Object and is deleted atomically on read.',
+        id: 'claude-bounty', num: '05', name: 'claude-bounty', lang: 'Python', category: 'AppSec Guardrails',
+        stack: 'Python · Claude Code Hooks · PreToolUse · SCOPE.md',
+        desc: 'Authorized-only bug bounty guardrails for Claude Code: a workflow skill paired with a fail-closed scope-enforcing PreToolUse hook.',
+        detail: 'Requires written confirmation in SCOPE.md via /bounty and blocks Bash, WebFetch, and WebSearch tooling against any out-of-scope host.',
         preview: [
-          'CIPHER  : AES-256-GCM (WebCrypto client-side)',
-          'KEY     : URL #fragment (never leaves browser)',
-          'STORAGE : 1 Durable Object / secret -> atomic burn'
+          '[PreToolUse] scope_guard.py -> checking target vs SCOPE.md',
+          '  in-scope   : *.example-program.com  [ALLOWED]',
+          '  out-of-scope: prod.unrelated.net    [BLOCKED: fail-closed]'
         ],
         links: [
-          { label: 'Send a Secret ↗', href: 'https://burn.xivlabs.tech', solid: true, ext: true },
-          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/postburn', ext: true }
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/claude-bounty', solid: true, ext: true }
         ]
       },
       {
-        id: 'desk', num: '05', name: 'desk', lang: 'Rust', category: 'Remote Access',
-        stack: 'Rust · WebRTC · H.264 · Cloudflare Tunnel & Access',
-        desc: 'Self-hosted remote desktop for Linux in any browser: 1080p60 hardware-encoded H.264 over WebRTC, behind Cloudflare Tunnel + Access, a password and TOTP.',
-        detail: 'Zero open ports on the host machine, hardware-accelerated video encoding, and layered authentication out of the box.',
+        id: 'prodigy', num: '06', name: 'Prodigy', lang: 'Rust', category: 'Systems / Emulation',
+        stack: 'Rust · D3D12 · HLSL/DXIL · Win64',
+        desc: 'Native Xbox Series X|S (GDK) → Windows compatibility layer in pure Rust with automatic mesh-shader emulation for older GPUs.',
+        detail: 'No CPU emulation: implements kernelx, d3d12_xs, DirectStorage (zlib/BCPack), and CoW VFS, recompiling RDNA2 shaders to DXIL with vs_6_6 mesh emulation & Wave64→Wave32.',
         preview: [
-          '$ desk --encoder h264-hw --fps 60',
-          '[OK] 1080p60 WebRTC stream via Cloudflare Tunnel',
-          '[AUTH] CF Access + Password + TOTP'
+          '$ prodigy run D:\\Games\\MyTitle',
+          '[VFS] CoW overlay mounted (GAME:, S:\\, T:\\)',
+          '[GPU] RDNA2 -> DXIL (vs_6_6 mesh fallback + Wave64->Wave32)'
         ],
         links: [
-          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/desk', solid: true, ext: true }
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/Prodigy', solid: true, ext: true }
         ]
       },
       {
-        id: 'grove', num: '06', name: 'grove', lang: 'Rust', category: 'Developer Tools',
-        stack: 'Rust · Terminal UI · GitHub GraphQL API',
-        desc: 'Terminal app that grows your GitHub repos into a forest of procedurally generated bonsai trees.',
-        detail: 'Size, leaves, and season are driven by each repository\'s real commit history, stars, and CI status via GitHub GraphQL.',
+        id: 'uav-control', num: '07', name: 'uav-control', lang: 'Python', category: 'Robotics / Flight',
+        stack: 'Python · Godot 4 · MAVLink · Raspberry Pi 5',
+        desc: 'Fixed-wing UAV flight control, 6-DOF aerodynamics simulator, OpenStreetMap Web GCS, and Raspberry Pi 5 + Pixhawk MAVLink stack.',
+        detail: 'Runs an L1/TECS autonomous controller over 921,600 baud MAVLink (/dev/ttyAMA0) with live UDP telemetry to a Godot 4 3D viewer and RTH/kill fail-safes.',
         preview: [
-          '$ grove --user itsF4LCON',
-          '      ,@@@@@,       hive     [autumn]',
-          '    ,,  ,@@@@@/     aps      [spring]',
-          '       \\|||/        postburn [summer]'
+          '$ python3 pi5_bridge.py --mavlink /dev/ttyAMA0 --baud 921600',
+          '[L1/TECS] climb -> WP1(7,5) -> WP2(-6,-4) -> RTH glide',
+          '[GCS] http://127.0.0.1:8080 · UDP telemetry active'
         ],
         links: [
-          { label: 'Install Guide ↗', href: 'https://github.com/itsF4LCON/grove#install', solid: true, ext: true },
-          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/grove', ext: true }
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/uav-control', solid: true, ext: true }
         ]
       },
       {
-        id: 'dealbreaker', num: '07', name: 'dealbreaker', lang: 'Rust', category: 'Multiplayer Game',
-        stack: 'Rust · Cloudflare Durable Objects · WebSockets',
-        desc: 'Multiplayer card game for 2 to 8 friends in the browser. Special cards start live mini-games, duels and bets, kept in sync by Cloudflare Durable Objects.',
-        detail: 'Instant browser rooms with real-time synchronized game state, duels, and chaotic party mechanics.',
+        id: 'abridge', num: '08', name: 'Abridge', lang: 'Python', category: 'Hardware / Video',
+        stack: 'Android Camera2 · MediaCodec H.264 · PyAV · ADB',
+        desc: 'Turns an old Android phone into a low-latency USB hardware H.264 virtual webcam for Windows and Linux.',
+        detail: 'Pipes Camera2 directly into MediaCodec H.264 (0 CPU pixel copies, 6–10 Mbps @ 30 FPS) over ADB USB and decodes in <2 ms/frame to OBS Virtual Camera or v4l2loopback.',
         preview: [
-          'ROOM // 6/8 PLAYERS CONNECTED',
-          '> Special card played: [DUEL]',
-          '> State synced via Cloudflare Durable Object'
+          '$ python main.py --1080p --headless',
+          '[ADB] forward tcp:9000 -> MediaCodec H.264 (0 copies)',
+          '[CAM] PyAV decode <2ms -> Virtual Camera active'
         ],
         links: [
-          { label: 'Play Now ↗', href: 'https://dealbreaker.xivlabs.tech', solid: true, ext: true },
-          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/dealbreaker', ext: true }
+          { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/Abridge', solid: true, ext: true }
         ]
       }
     ];
