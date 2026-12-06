@@ -20,32 +20,59 @@ https://github.com/itsF4LCON
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./theme.css">
   <style>
-.patch-slip {
+    .oss-repo-row {
+      width: 100%;
+      text-align: left;
+      padding: 1.1rem 1.25rem;
+      background: #fbfaf7;
+      border-bottom: 1px solid #e2dfd7;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .oss-repo-row:last-child {
+      border-bottom: 0;
+    }
+    .oss-repo-row:hover {
+      background: #f4f2ec;
+    }
+    .oss-repo-row.is-active {
+      background: #f4f2ec;
+      box-shadow: inset 3px 0 0 #141413;
+    }
+    .oss-pr-row {
       display: flex;
-      flex-direction: column;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 0.65rem;
-      padding: 1rem 1.1rem;
-      background: #fbfaf7;
-      border: 1px solid #e2dfd7;
+      gap: 1rem;
+      padding: 0.78rem 0.25rem;
       text-decoration: none;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+      transition: background-color 0.14s ease, padding-inline 0.14s ease;
     }
-    .patch-slip:hover {
+    .oss-pr-row:hover {
+      background: #fbfaf7;
+      padding-inline: 0.65rem;
+    }
+    .oss-filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.32rem 0.6rem;
+      border: 1px solid transparent;
+      color: #7a7872;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .oss-filter-btn:hover {
+      color: #141413;
+      border-color: #d4d1c9;
+    }
+    .oss-filter-btn.is-active {
+      color: #fbfaf7;
+      background: #141413;
       border-color: #141413;
-      background: #f4f2ec;
-      transform: translateY(-1px);
-    }
-    .release-node {
-      position: relative;
-      padding: 0.9rem 1rem;
-      background: #fbfaf7;
-      transition: background-color 0.16s ease;
-      text-decoration: none;
-      display: block;
-    }
-    .release-node:hover {
-      background: #f4f2ec;
     }
   </style>
 </head>
@@ -63,132 +90,95 @@ https://github.com/itsF4LCON
         </nav>
       </header>
 
-      <div class="p-6 sm:p-10 space-y-14 flex-grow">
+      <div class="p-6 sm:p-10 space-y-10 flex-grow">
 
         <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-3">
-            <div class="note-label">PATCH LOG // RUST ECOSYSTEM</div>
+          <div class="max-w-2xl space-y-2.5">
+            <div class="note-label">NOTE-004 // OPEN SOURCE LEDGER</div>
             <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
               Open Source.
             </h1>
             <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
-              Small fixes, full dialogs, and regression tests shipped into projects I actually use and admire. Statuses and star counts sync live from GitHub.
+              Patches, dialogs, and regression tests shipped into Rust projects I use. Select a repository on the left to inspect its pull requests.
             </p>
           </div>
           <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="mono-btn shrink-0 self-start md:self-auto">GitHub Profile ↗</a>
         </section>
 
-        <section class="space-y-7">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-t border-[#141413] pt-6">
-            <div class="flex flex-wrap items-baseline gap-3">
-              <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener" class="font-editorial text-3xl sm:text-5xl text-[#141413] hover:underline leading-none">PhotoCraft</a>
-              <span data-stars="storytold/photocraft" class="font-mono text-xs text-[#7a7872]">54k ★</span>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">· Pure Rust</span>
-            </div>
-            <div class="font-mono text-[11px] text-[#7a7872]">
-              <span id="pcMerged" class="text-[#141413] font-medium">27</span> merged ·
-              <span id="pcReview" class="text-[#141413] font-medium">12</span> in review ·
-              <span id="pcTotal" class="text-[#141413] font-medium">39</span> total
-            </div>
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Repositories</div>
+            <div class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">04</div>
           </div>
-
-          <p class="text-sm text-[#3f3e3b] font-light leading-relaxed max-w-2xl">
-            Clean-room reimplementation of Adobe Photoshop in pure Rust. Credited in <em>About › Contributors</em> across three consecutive releases.
-          </p>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
-            <a href="https://github.com/storytold/photocraft/releases/tag/v0.7.0" target="_blank" rel="noopener" class="release-node">
-              <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">
-                <span>v0.7.0</span>
-                <span>↗</span>
-              </div>
-              <div class="font-mono text-sm text-[#141413] font-medium">+2 PRs</div>
-              <div class="text-[11px] text-[#7a7872] mt-0.5">Listed under New Contributors</div>
-            </a>
-            <a href="https://github.com/storytold/photocraft/releases/tag/v0.8.2" target="_blank" rel="noopener" class="release-node">
-              <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">
-                <span>v0.8.2</span>
-                <span>↗</span>
-              </div>
-              <div class="font-mono text-sm text-[#141413] font-medium">+2 PRs</div>
-              <div class="text-[11px] text-[#7a7872] mt-0.5">Tools &amp; export fixes</div>
-            </a>
-            <a href="https://github.com/storytold/photocraft/releases/tag/v0.9.0" target="_blank" rel="noopener" class="release-node">
-              <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">
-                <span>v0.9.0</span>
-                <span>↗</span>
-              </div>
-              <div class="font-mono text-sm text-[#141413] font-medium">+21 PRs</div>
-              <div class="text-[11px] text-[#7a7872] mt-0.5">Dialogs, panels &amp; file I/O</div>
-            </a>
-            <div class="release-node bg-[#f4f2ec]/60">
-              <div class="font-mono text-[10px] text-[#7a7872] uppercase tracking-wider mb-1.5">Next</div>
-              <div class="font-mono text-sm text-[#141413] font-medium"><span id="pcReviewInline">12</span> in review</div>
-              <div class="text-[11px] text-[#7a7872] mt-0.5">Ongoing contributions</div>
-            </div>
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Merged PRs</div>
+            <div id="statMerged" class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">29</div>
           </div>
-
-          <div class="space-y-4">
-            <div id="patchFilters" class="flex flex-nowrap sm:flex-wrap overflow-x-auto items-center gap-2 pb-1 sm:pb-0 -mx-1 px-1" role="tablist" aria-label="Filter PhotoCraft pull requests">
-              <button type="button" data-filter="highlights" class="mono-btn is-active" role="tab" aria-selected="true">Highlights (4)</button>
-              <button type="button" data-filter="tools" class="mono-btn" role="tab" aria-selected="false">Tools &amp; Type (7)</button>
-              <button type="button" data-filter="panels" class="mono-btn" role="tab" aria-selected="false">Panels &amp; Dialogs (12)</button>
-              <button type="button" data-filter="files" class="mono-btn" role="tab" aria-selected="false">Files &amp; Export (8)</button>
-              <button type="button" data-filter="review" class="mono-btn" role="tab" aria-selected="false">In Review (<span id="pcReviewTab">12</span>)</button>
-              <button type="button" data-filter="all" class="mono-btn" role="tab" aria-selected="false">All (<span id="pcAllTab">39</span>)</button>
-            </div>
-
-            <div id="patchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-
-            </div>
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">In Review</div>
+            <div id="statReview" class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">13</div>
+          </div>
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Releases Credited</div>
+            <div class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">03</div>
           </div>
         </section>
 
-        <section class="space-y-2">
-          <div class="note-label">OTHER REPOSITORIES</div>
-          <div class="border-t border-[#e2dfd7] divide-y divide-[#e2dfd7]">
-            <div class="py-5 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
-              <div class="space-y-1 max-w-xl">
-                <div class="flex items-center gap-3">
-                  <a href="https://github.com/nushell/nushell" target="_blank" rel="noopener" class="font-editorial text-2xl text-[#141413] hover:underline">nushell</a>
-                  <span data-stars="nushell/nushell" class="font-mono text-[10px] text-[#7a7872]">41k ★</span>
+        <section class="grid grid-cols-1 lg:grid-cols-12 border border-[#e2dfd7] bg-[#fbfaf7]">
+
+          <div id="repoLedger" class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#e2dfd7] flex flex-col" role="tablist" aria-label="Repositories">
+          </div>
+
+          <div class="lg:col-span-8 p-5 sm:p-8 flex flex-col justify-between gap-6 bg-[#f4f2ec]/55">
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2dfd7] pb-3">
+                <span id="repoIndex" class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">REPO 01 // PURE RUST</span>
+                <div class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-[#7a7872]">
+                  <span id="repoStars" class="text-[#141413]"></span>
+                  <span id="repoSummary"></span>
                 </div>
-                <p class="text-xs text-[#7a7872]">A new type of shell.</p>
               </div>
-              <div class="flex items-center gap-3">
-                <a href="https://github.com/nushell/nushell/pull/19205" target="_blank" rel="noopener" class="text-xs text-[#3f3e3b] hover:text-[#141413]"><span class="font-mono text-[#7a7872] mr-1">#19205</span>open/save: a clear error suggesting def when a converter is an alias</a>
-                <span data-pr="nushell/nushell#19205" class="shrink-0 border border-[#d4d1c9] px-2 py-0.5 font-mono text-[9px] uppercase text-[#141413]">Merged</span>
+
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+                <div class="space-y-1.5 max-w-xl">
+                  <h2 id="repoTitle" class="font-editorial text-3xl sm:text-4xl text-[#141413] tracking-tight leading-none">PhotoCraft</h2>
+                  <p id="repoDesc" class="text-xs sm:text-sm text-[#3f3e3b] font-light leading-relaxed"></p>
+                </div>
+                <a id="repoLink" href="https://github.com/storytold/photocraft" target="_blank" rel="noopener" class="mono-btn shrink-0 self-start">View Repo ↗</a>
+              </div>
+
+              <div id="repoReleases" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
+                <a href="https://github.com/storytold/photocraft/releases/tag/v0.7.0" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors px-3 py-2.5 block">
+                  <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872]"><span>v0.7.0</span><span>↗</span></div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5">+2 PRs</div>
+                </a>
+                <a href="https://github.com/storytold/photocraft/releases/tag/v0.8.2" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors px-3 py-2.5 block">
+                  <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872]"><span>v0.8.2</span><span>↗</span></div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5">+2 PRs</div>
+                </a>
+                <a href="https://github.com/storytold/photocraft/releases/tag/v0.9.0" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors px-3 py-2.5 block">
+                  <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872]"><span>v0.9.0</span><span>↗</span></div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5">+21 PRs</div>
+                </a>
+                <div class="bg-[#fbfaf7] px-3 py-2.5">
+                  <div class="font-mono text-[10px] text-[#7a7872]">NEXT</div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5"><span id="pcReviewInline">12</span> in review</div>
+                </div>
+              </div>
+
+              <div id="patchFilters" class="hidden flex flex-nowrap sm:flex-wrap overflow-x-auto items-center gap-1.5 border-b border-[#e2dfd7] pb-2.5" role="tablist" aria-label="Filter pull requests">
+              </div>
+
+              <div id="prList" class="divide-y divide-[#e2dfd7]">
               </div>
             </div>
 
-            <div class="py-5 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
-              <div class="space-y-1 max-w-xl">
-                <div class="flex items-center gap-3">
-                  <a href="https://github.com/gvozdetsky/ruxen" target="_blank" rel="noopener" class="font-editorial text-2xl text-[#141413] hover:underline">ruxen</a>
-                  <span class="font-mono text-[10px] text-[#7a7872]">nginx-compatible</span>
-                </div>
-                <p class="text-xs text-[#7a7872]">Experimental nginx-compatible HTTP server and reverse proxy written in Rust.</p>
-              </div>
-              <div class="flex items-center gap-3">
-                <a href="https://github.com/gvozdetsky/ruxen/pull/271" target="_blank" rel="noopener" class="text-xs text-[#3f3e3b] hover:text-[#141413]"><span class="font-mono text-[#7a7872] mr-1">#271</span>One status reason table, matching nginx's ngx_http_status_lines[]</a>
-                <span data-pr="gvozdetsky/ruxen#271" class="shrink-0 border border-[#d4d1c9] px-2 py-0.5 font-mono text-[9px] uppercase text-[#141413]">Merged</span>
-              </div>
-            </div>
-
-            <div class="py-5 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
-              <div class="space-y-1 max-w-xl">
-                <div class="flex items-center gap-3">
-                  <a href="https://github.com/PolyMeilex/rfd" target="_blank" rel="noopener" class="font-editorial text-2xl text-[#141413] hover:underline">rfd</a>
-                  <span class="font-mono text-[10px] text-[#7a7872]">file dialogs</span>
-                </div>
-                <p class="text-xs text-[#7a7872]">Rusty file dialogs for Windows, macOS, Linux and the web; the dialog crate PhotoCraft uses.</p>
-              </div>
-              <div class="flex items-center gap-3">
-                <a href="https://github.com/PolyMeilex/rfd/pull/341" target="_blank" rel="noopener" class="text-xs text-[#3f3e3b] hover:text-[#141413]"><span class="font-mono text-[#7a7872] mr-1">#341</span>xdg: apply the save dialog's selected filter to the file extension</a>
-                <span data-pr="PolyMeilex/rfd#341" class="shrink-0 border border-[#d4d1c9] px-2 py-0.5 font-mono text-[9px] uppercase text-[#7a7872]">In review</span>
-              </div>
+            <div class="pt-3 border-t border-[#e2dfd7] flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+              <span>STATUSES SYNC LIVE FROM GITHUB</span>
+              <span id="repoSlug">storytold/photocraft</span>
             </div>
           </div>
+
         </section>
 
       </div>
@@ -206,115 +196,229 @@ https://github.com/itsF4LCON
   </div>
 
   <script>
-    const PHOTOCRAFT_PRS = [
+    const REPOS = [
+      {
+        key: 'photocraft',
+        index: 'REPO 01 // PURE RUST',
+        name: 'PhotoCraft',
+        slug: 'storytold/photocraft',
+        fallbackStars: '54k ★',
+        desc: 'Clean-room reimplementation of Adobe Photoshop in pure Rust. Credited in About › Contributors across v0.7.0, v0.8.2, and v0.9.0.',
+        showReleases: true,
+        prs: [
+          { id: 4563, cat: 'panels', status: 'merged', highlight: true, title: 'A New Brush Preset dialog for every way of making a preset' },
+          { id: 4705, cat: 'panels', status: 'merged', highlight: true, title: "Load Files into Stack: Photoshop's dialog with a Source Files list" },
+          { id: 3545, cat: 'panels', status: 'merged', highlight: true, title: 'History panel snapshots: camera button, snapshot rows and scripting' },
+          { id: 4371, cat: 'panels', status: 'merged', highlight: true, title: 'Smart Filters: select a filter and drag it onto another smart object' },
 
-      { id: 3465, cat: 'tools', status: 'merged', title: 'Brush and Pencil: hold ~ to erase, and Clear mode' },
-      { id: 4479, cat: 'tools', status: 'merged', title: 'Puppet Warp: ⌘Z / ⌘⇧Z undo and redo pin edits' },
-      { id: 4510, cat: 'tools', status: 'merged', title: 'Shapes: regression test for the options-bar Fill swatch' },
-      { id: 4612, cat: 'tools', status: 'merged', title: 'Pen: a close-path pointer over the first anchor' },
-      { id: 4687, cat: 'tools', status: 'merged', title: 'Move tool: rotate arrow outside the transform controls' },
-      { id: 4730, cat: 'tools', status: 'merged', title: 'Pen: a new path joins the selected path' },
-      { id: 4870, cat: 'tools', status: 'merged', title: 'Distort: a quad dragged past the horizon draws only its front side' },
+          { id: 3465, cat: 'tools', status: 'merged', title: 'Brush and Pencil: hold ~ to erase, and Clear mode' },
+          { id: 4479, cat: 'tools', status: 'merged', title: 'Puppet Warp: ⌘Z / ⌘⇧Z undo and redo pin edits' },
+          { id: 4510, cat: 'tools', status: 'merged', title: 'Shapes: regression test for the options-bar Fill swatch' },
+          { id: 4612, cat: 'tools', status: 'merged', title: 'Pen: a close-path pointer over the first anchor' },
+          { id: 4687, cat: 'tools', status: 'merged', title: 'Move tool: rotate arrow outside the transform controls' },
+          { id: 4730, cat: 'tools', status: 'merged', title: 'Pen: a new path joins the selected path' },
+          { id: 4870, cat: 'tools', status: 'merged', title: 'Distort: a quad dragged past the horizon draws only its front side' },
 
-      { id: 4563, cat: 'panels', status: 'merged', highlight: true, title: 'A New Brush Preset dialog for every way of making a preset' },
-      { id: 4705, cat: 'panels', status: 'merged', highlight: true, title: "Load Files into Stack: Photoshop's dialog with a Source Files list" },
-      { id: 3545, cat: 'panels', status: 'merged', highlight: true, title: 'History panel snapshots: camera button, snapshot rows and scripting' },
-      { id: 4371, cat: 'panels', status: 'merged', highlight: true, title: 'Smart Filters: select a filter and drag it onto another smart object' },
-      { id: 4399, cat: 'panels', status: 'merged', title: 'Color panel: the spectrum field in every theme' },
-      { id: 4607, cat: 'panels', status: 'merged', title: 'Layers panel menus: highlight the item a press-drag is over' },
-      { id: 4637, cat: 'panels', status: 'merged', title: 'Properties: Align and Distribute with the Background selected' },
-      { id: 4801, cat: 'panels', status: 'merged', title: 'New Document: a custom background colour' },
-      { id: 4854, cat: 'panels', status: 'merged', title: 'Navigator: one compact zoom row' },
-      { id: 4880, cat: 'panels', status: 'merged', title: 'Alerts: Enter is OK' },
-      { id: 4898, cat: 'panels', status: 'merged', title: 'Layer locks: the pixel lock clears the transparency lock' },
-      { id: 6351, cat: 'panels', status: 'merged', title: 'Filters: the live preview at full resolution at 100 %' },
+          { id: 4399, cat: 'panels', status: 'merged', title: 'Color panel: the spectrum field in every theme' },
+          { id: 4607, cat: 'panels', status: 'merged', title: 'Layers panel menus: highlight the item a press-drag is over' },
+          { id: 4637, cat: 'panels', status: 'merged', title: 'Properties: Align and Distribute with the Background selected' },
+          { id: 4801, cat: 'panels', status: 'merged', title: 'New Document: a custom background colour' },
+          { id: 4854, cat: 'panels', status: 'merged', title: 'Navigator: one compact zoom row' },
+          { id: 4880, cat: 'panels', status: 'merged', title: 'Alerts: Enter is OK' },
+          { id: 4898, cat: 'panels', status: 'merged', title: 'Layer locks: the pixel lock clears the transparency lock' },
+          { id: 6351, cat: 'panels', status: 'merged', title: 'Filters: the live preview at full resolution at 100 %' },
 
-      { id: 2448, cat: 'files', status: 'merged', title: 'OpenEXR/HDR export: linearize grayscale documents too' },
-      { id: 2731, cat: 'files', status: 'merged', title: 'Home screen: remove individual Recent entries' },
-      { id: 4390, cat: 'files', status: 'merged', title: 'Actions: record Save a Copy and play it back as a copy' },
-      { id: 4405, cat: 'files', status: 'merged', title: 'Save As: ICO, GIF and BMP in the file type list' },
-      { id: 4411, cat: 'files', status: 'merged', title: 'Recent files: a saved document is listed' },
-      { id: 4425, cat: 'files', status: 'merged', title: 'SVG: a clipped group opens as shapes with a vector mask' },
-      { id: 4578, cat: 'files', status: 'merged', title: 'Save for Web: no matte by default' },
-      { id: 6386, cat: 'files', status: 'merged', title: 'Targa: RLE packets end with their scanline' },
+          { id: 2448, cat: 'files', status: 'merged', title: 'OpenEXR/HDR export: linearize grayscale documents too' },
+          { id: 2731, cat: 'files', status: 'merged', title: 'Home screen: remove individual Recent entries' },
+          { id: 4390, cat: 'files', status: 'merged', title: 'Actions: record Save a Copy and play it back as a copy' },
+          { id: 4405, cat: 'files', status: 'merged', title: 'Save As: ICO, GIF and BMP in the file type list' },
+          { id: 4411, cat: 'files', status: 'merged', title: 'Recent files: a saved document is listed' },
+          { id: 4425, cat: 'files', status: 'merged', title: 'SVG: a clipped group opens as shapes with a vector mask' },
+          { id: 4578, cat: 'files', status: 'merged', title: 'Save for Web: no matte by default' },
+          { id: 6386, cat: 'files', status: 'merged', title: 'Targa: RLE packets end with their scanline' },
 
-      { id: 6387, cat: 'review', status: 'review', title: 'Video Frames to Layers: every page of a multi-page TIFF' },
-      { id: 6366, cat: 'review', status: 'review', title: 'Type: the text caret shows on a white background' },
-      { id: 6346, cat: 'review', status: 'review', title: 'File › Open: a file type filter per format' },
-      { id: 6344, cat: 'review', status: 'review', title: 'Replace Color: a Result swatch that sets the sliders' },
-      { id: 6338, cat: 'review', status: 'review', title: 'Smart Filters: an edited filter previews again' },
-      { id: 6335, cat: 'review', status: 'review', title: 'Replace Color: the eyedropper is ready when it opens' },
-      { id: 6039, cat: 'review', status: 'review', title: 'Window › Arrange: tiles keep their documents and get rulers' },
-      { id: 6038, cat: 'review', status: 'review', title: 'Type: Korean paragraphs wrap between words' },
-      { id: 6035, cat: 'review', status: 'review', title: 'Image Size: Indexed Color resamples with Nearest Neighbor' },
-      { id: 6030, cat: 'review', status: 'review', title: 'Help › Search: typed letters go to the field' },
-      { id: 6026, cat: 'review', status: 'review', title: 'Marquee: Fixed Size selects exactly the entered size' },
-      { id: 3567, cat: 'review', status: 'review', title: 'History panel: New Snapshot dialog and the first snapshot' }
+          { id: 6387, cat: 'review', status: 'review', title: 'Video Frames to Layers: every page of a multi-page TIFF' },
+          { id: 6366, cat: 'review', status: 'review', title: 'Type: the text caret shows on a white background' },
+          { id: 6346, cat: 'review', status: 'review', title: 'File › Open: a file type filter per format' },
+          { id: 6344, cat: 'review', status: 'review', title: 'Replace Color: a Result swatch that sets the sliders' },
+          { id: 6338, cat: 'review', status: 'review', title: 'Smart Filters: an edited filter previews again' },
+          { id: 6335, cat: 'review', status: 'review', title: 'Replace Color: the eyedropper is ready when it opens' },
+          { id: 6039, cat: 'review', status: 'review', title: 'Window › Arrange: tiles keep their documents and get rulers' },
+          { id: 6038, cat: 'review', status: 'review', title: 'Type: Korean paragraphs wrap between words' },
+          { id: 6035, cat: 'review', status: 'review', title: 'Image Size: Indexed Color resamples with Nearest Neighbor' },
+          { id: 6030, cat: 'review', status: 'review', title: 'Help › Search: typed letters go to the field' },
+          { id: 6026, cat: 'review', status: 'review', title: 'Marquee: Fixed Size selects exactly the entered size' },
+          { id: 3567, cat: 'review', status: 'review', title: 'History panel: New Snapshot dialog and the first snapshot' }
+        ]
+      },
+      {
+        key: 'nushell',
+        index: 'REPO 02 // SHELL',
+        name: 'nushell',
+        slug: 'nushell/nushell',
+        fallbackStars: '41k ★',
+        desc: 'A new type of shell — structured pipelines and modern ergonomics in Rust.',
+        showReleases: false,
+        prs: [
+          { id: 19205, cat: 'cli', status: 'merged', title: 'open/save: a clear error suggesting def when a converter is an alias' }
+        ]
+      },
+      {
+        key: 'ruxen',
+        index: 'REPO 03 // HTTP SERVER',
+        name: 'ruxen',
+        slug: 'gvozdetsky/ruxen',
+        fallbackStars: 'Rust',
+        desc: 'Experimental nginx-compatible HTTP server and reverse proxy written in Rust.',
+        showReleases: false,
+        prs: [
+          { id: 271, cat: 'http', status: 'merged', title: "One status reason table, matching nginx's ngx_http_status_lines[]" }
+        ]
+      },
+      {
+        key: 'rfd',
+        index: 'REPO 04 // DESKTOP',
+        name: 'rfd',
+        slug: 'PolyMeilex/rfd',
+        fallbackStars: 'Rust',
+        desc: 'Rusty file dialogs for Windows, macOS, Linux and the web; the dialog crate PhotoCraft uses.',
+        showReleases: false,
+        prs: [
+          { id: 341, cat: 'xdg', status: 'review', title: "xdg: apply the save dialog's selected filter to the file extension" }
+        ]
+      }
     ];
 
-    const CAT_LABELS = { tools: 'Tools & Type', panels: 'Panels & Dialogs', files: 'Files & Export', review: 'In Review' };
+    const PR_STATUS_CACHE_KEY = 'pr-status-v1';
+    const STAR_CACHE_KEY = 'repo-stars-v1';
+
+    let activeRepoKey = 'photocraft';
     let activeFilter = 'highlights';
+    let starMap = {};
 
     function escapeHTML(str) {
       return (str || '').replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
     }
 
-    function updateCounts() {
-      const merged = PHOTOCRAFT_PRS.filter(p => p.status === 'merged').length;
-      const review = PHOTOCRAFT_PRS.filter(p => p.status === 'review').length;
-      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      set('pcMerged', merged);
-      set('pcReview', review);
-      set('pcReviewInline', review);
-      set('pcReviewTab', review);
-      set('pcTotal', PHOTOCRAFT_PRS.length);
-      set('pcAllTab', PHOTOCRAFT_PRS.length);
+    function repoCounts(repo) {
+      const merged = repo.prs.filter(p => p.status === 'merged').length;
+      const review = repo.prs.filter(p => p.status === 'review').length;
+      return { merged, review, total: repo.prs.length };
     }
 
-    function renderPatches() {
-      const grid = document.getElementById('patchGrid');
-      if (!grid) return;
+    function updateGlobalStats() {
+      let merged = 0, review = 0;
+      for (const r of REPOS) {
+        const c = repoCounts(r);
+        merged += c.merged;
+        review += c.review;
+      }
+      const mEl = document.getElementById('statMerged');
+      const rEl = document.getElementById('statReview');
+      if (mEl) mEl.textContent = String(merged).padStart(2, '0');
+      if (rEl) rEl.textContent = String(review).padStart(2, '0');
+    }
 
-      const list = PHOTOCRAFT_PRS.filter(p => {
-        if (activeFilter === 'highlights') return p.highlight;
-        if (activeFilter === 'review') return p.status === 'review';
-        if (activeFilter === 'all') return true;
-        return p.cat === activeFilter;
-      });
+    function renderLedger() {
+      const el = document.getElementById('repoLedger');
+      if (!el) return;
+      el.innerHTML = REPOS.map((r, idx) => {
+        const active = r.key === activeRepoKey;
+        const c = repoCounts(r);
+        const stars = starMap[r.slug] || r.fallbackStars;
+        const summary = c.review
+          ? (c.merged ? `${c.merged} merged · ${c.review} review` : `${c.review} in review`)
+          : `${c.merged} merged`;
+        return `
+          <button type="button" data-repo="${r.key}" role="tab" aria-selected="${active}" class="oss-repo-row ${active ? 'is-active' : ''}">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#7a7872]">
+              <span>0${idx + 1}</span>
+              <span>${escapeHTML(stars)}</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mt-1">
+              <span class="font-editorial text-2xl text-[#141413] leading-tight">${escapeHTML(r.name)}</span>
+              <span class="font-mono text-[10px] text-[#7a7872]">${summary}</span>
+            </div>
+          </button>`;
+      }).join('');
+    }
 
-      grid.innerHTML = list.map(p => {
+    function renderDetail() {
+      const repo = REPOS.find(r => r.key === activeRepoKey) || REPOS[0];
+      const c = repoCounts(repo);
+
+      document.getElementById('repoIndex').textContent = repo.index;
+      document.getElementById('repoTitle').textContent = repo.name;
+      document.getElementById('repoDesc').textContent = repo.desc;
+      document.getElementById('repoSlug').textContent = repo.slug;
+      document.getElementById('repoLink').href = `https://github.com/${repo.slug}`;
+      document.getElementById('repoStars').textContent = starMap[repo.slug] || repo.fallbackStars;
+      document.getElementById('repoSummary').textContent = `${c.merged} merged${c.review ? ` · ${c.review} review` : ''}`;
+
+      const releasesEl = document.getElementById('repoReleases');
+      const filtersEl = document.getElementById('patchFilters');
+
+      if (repo.showReleases) {
+        releasesEl.classList.remove('hidden');
+        document.getElementById('pcReviewInline').textContent = c.review;
+        filtersEl.classList.remove('hidden');
+        const filters = [
+          ['highlights', `Highlights (${repo.prs.filter(p => p.highlight).length})`],
+          ['tools', `Tools (${repo.prs.filter(p => p.cat === 'tools').length})`],
+          ['panels', `Panels (${repo.prs.filter(p => p.cat === 'panels').length})`],
+          ['files', `Files (${repo.prs.filter(p => p.cat === 'files').length})`],
+          ['review', `In Review (${c.review})`],
+          ['all', `All (${c.total})`]
+        ];
+        filtersEl.innerHTML = filters.map(([key, label]) => `
+          <button type="button" data-filter="${key}" role="tab" aria-selected="${activeFilter === key}" class="oss-filter-btn ${activeFilter === key ? 'is-active' : ''}">${label}</button>
+        `).join('');
+      } else {
+        releasesEl.classList.add('hidden');
+        filtersEl.classList.add('hidden');
+      }
+
+      const prs = repo.showReleases
+        ? repo.prs.filter(p => {
+            if (activeFilter === 'highlights') return p.highlight;
+            if (activeFilter === 'review') return p.status === 'review';
+            if (activeFilter === 'all') return true;
+            return p.cat === activeFilter;
+          })
+        : repo.prs;
+
+      const listEl = document.getElementById('prList');
+      listEl.innerHTML = prs.map(p => {
         const isMerged = p.status === 'merged';
         const statusText = isMerged ? 'Merged' : p.status === 'closed' ? 'Closed' : 'In review';
         return `
-          <a href="https://github.com/storytold/photocraft/pull/${p.id}" target="_blank" rel="noopener" class="patch-slip group">
-            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
-              <span class="text-[#7a7872]">#${p.id} · ${CAT_LABELS[p.cat] || 'Patch'}</span>
-              <span class="flex items-center gap-1.5 ${isMerged ? 'text-[#141413]' : 'text-[#7a7872]'}">
-                <span class="w-1.5 h-1.5 rounded-full ${isMerged ? 'bg-[#141413]' : 'border border-[#7a7872]'}"></span>
-                ${statusText}
-              </span>
+          <a href="https://github.com/${repo.slug}/pull/${p.id}" target="_blank" rel="noopener" class="oss-pr-row group">
+            <div class="flex items-baseline gap-3 min-w-0">
+              <span class="font-mono text-[11px] text-[#7a7872] shrink-0">#${p.id}</span>
+              <span class="text-xs sm:text-sm text-[#141413] font-light leading-snug group-hover:underline underline-offset-4">${escapeHTML(p.title)}</span>
             </div>
-            <div class="text-xs sm:text-sm text-[#141413] font-light leading-snug group-hover:underline underline-offset-4">
-              ${escapeHTML(p.title)}
-            </div>
+            <span class="inline-flex items-center gap-1.5 shrink-0 font-mono text-[10px] uppercase tracking-wider ${isMerged ? 'text-[#141413]' : 'text-[#7a7872]'}">
+              <span class="w-1.5 h-1.5 rounded-full ${isMerged ? 'bg-[#141413]' : 'border border-[#7a7872]'}"></span>
+              ${statusText}
+            </span>
           </a>`;
       }).join('');
     }
+
+    document.getElementById('repoLedger')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-repo]');
+      if (!btn || btn.dataset.repo === activeRepoKey) return;
+      activeRepoKey = btn.dataset.repo;
+      renderLedger();
+      renderDetail();
+    });
 
     document.getElementById('patchFilters')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter]');
       if (!btn) return;
       activeFilter = btn.dataset.filter;
-      document.querySelectorAll('#patchFilters [data-filter]').forEach(b => {
-        const on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', on);
-      });
-      renderPatches();
+      renderDetail();
     });
-
-    const PR_STATUS_CACHE_KEY = 'pr-status-v1';
-    const STAR_CACHE_KEY = 'repo-stars-v1';
 
     async function setupPrStatuses() {
       let states = null;
@@ -337,51 +441,48 @@ https://github.com/itsF4LCON
         } catch (e) { return; }
       }
 
-      PHOTOCRAFT_PRS.forEach(p => {
-        const s = states[`storytold/photocraft#${p.id}`];
-        if (s) p.status = s;
-      });
-      updateCounts();
-      renderPatches();
-
-      const labels = { merged: 'Merged', review: 'In review', closed: 'Closed' };
-      document.querySelectorAll('[data-pr]').forEach(b => {
-        const s = states[b.dataset.pr];
-        if (s) b.textContent = labels[s];
-      });
+      for (const r of REPOS) {
+        for (const p of r.prs) {
+          const s = states[`${r.slug}#${p.id}`];
+          if (s) p.status = s;
+        }
+      }
+      updateGlobalStats();
+      renderLedger();
+      renderDetail();
     }
 
     async function setupStarCounts() {
-      const badges = [...document.querySelectorAll('[data-stars]')];
-      if (!badges.length) return;
       let stars = {};
       try {
         const c = JSON.parse(localStorage.getItem(STAR_CACHE_KEY));
         if (c && Date.now() - c.at < 3600000) stars = c.stars || {};
       } catch (e) {}
-      const repos = [...new Set(badges.map(b => b.dataset.stars))];
-      const missing = repos.filter(r => typeof stars[r] !== 'number');
+      const slugs = REPOS.map(r => r.slug);
+      const missing = slugs.filter(s => typeof stars[s] !== 'number');
       if (missing.length) {
-        await Promise.all(missing.map(async r => {
+        await Promise.all(missing.map(async s => {
           try {
-            const res = await fetch(`https://api.github.com/repos/${r}`);
+            const res = await fetch(`https://api.github.com/repos/${s}`);
             if (!res.ok) return;
             const data = await res.json();
-            if (typeof data.stargazers_count === 'number') stars[r] = data.stargazers_count;
+            if (typeof data.stargazers_count === 'number') stars[s] = data.stargazers_count;
           } catch (e) {}
         }));
         try { localStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ at: Date.now(), stars })); } catch (e) {}
       }
       const short = n => n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`;
-      badges.forEach(b => {
-        const n = stars[b.dataset.stars];
-        if (typeof n === 'number') b.textContent = `${short(n)} ★`;
-      });
+      for (const s of slugs) {
+        if (typeof stars[s] === 'number') starMap[s] = `${short(stars[s])} ★`;
+      }
+      renderLedger();
+      renderDetail();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      updateCounts();
-      renderPatches();
+      updateGlobalStats();
+      renderLedger();
+      renderDetail();
       setupPrStatuses();
       setupStarCounts();
     });
