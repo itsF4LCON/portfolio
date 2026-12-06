@@ -37,7 +37,7 @@ https://github.com/itsF4LCON
     }
     .oss-repo-row.is-active {
       background: #f4f2ec;
-      box-shadow: inset 3px 0 0 var(--repo-accent, #141413);
+      box-shadow: inset 3px 0 0 #141413;
     }
     .oss-pr-row {
       display: flex;
@@ -71,35 +71,8 @@ https://github.com/itsF4LCON
     }
     .oss-filter-btn.is-active {
       color: #fbfaf7;
-      background: var(--repo-accent, #141413);
-      border-color: var(--repo-accent, #141413);
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      flex-shrink: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.625rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.18rem 0.5rem;
-      border: 1px solid #d4d1c9;
-    }
-    .status-pill--merged {
-      color: #166534;
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-    }
-    .status-pill--review {
-      color: #9a3412;
-      background: #fff7ed;
-      border-color: #fed7aa;
-    }
-    .status-pill--closed {
-      color: #7a7872;
-      background: #f4f2ec;
-      border-color: #e2dfd7;
+      background: #141413;
+      border-color: #141413;
     }
   </style>
 </head>
@@ -133,20 +106,20 @@ https://github.com/itsF4LCON
         </section>
 
         <section class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
-          <div class="bg-[#fbfaf7] px-4 py-3.5 border-t-2 border-t-[#141413]">
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
             <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Repositories</div>
             <div class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">04</div>
           </div>
-          <div class="bg-[#fbfaf7] px-4 py-3.5 border-t-2 border-t-[#16a34a]">
-            <div class="font-mono text-[10px] uppercase tracking-widest text-[#166534]">Merged PRs</div>
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Merged PRs</div>
             <div id="statMerged" class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">42</div>
           </div>
-          <div class="bg-[#fbfaf7] px-4 py-3.5 border-t-2 border-t-[#c2410c]">
-            <div class="font-mono text-[10px] uppercase tracking-widest text-[#9a3412]">In Review</div>
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">In Review</div>
             <div id="statReview" class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">10</div>
           </div>
-          <div class="bg-[#fbfaf7] px-4 py-3.5 border-t-2 border-t-[#3b82f6]">
-            <div class="font-mono text-[10px] uppercase tracking-widest text-[#1d4ed8]">Releases Credited</div>
+          <div class="bg-[#fbfaf7] px-4 py-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Releases Credited</div>
             <div class="font-editorial text-2xl sm:text-3xl text-[#141413] mt-0.5">03</div>
           </div>
         </section>
@@ -156,7 +129,7 @@ https://github.com/itsF4LCON
           <div id="repoLedger" class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#e2dfd7] flex flex-col" role="tablist" aria-label="Repositories">
           </div>
 
-          <div id="detailPane" class="lg:col-span-8 p-5 sm:p-8 flex flex-col justify-between gap-6 bg-[#f4f2ec]/55 border-t-2 lg:border-t-0" style="--repo-accent: #c2410c;">
+          <div class="lg:col-span-8 p-5 sm:p-8 flex flex-col justify-between gap-6 bg-[#f4f2ec]/55">
             <div class="space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2dfd7] pb-3">
                 <span id="repoIndex" class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">REPO 01 // PURE RUST</span>
@@ -175,21 +148,21 @@ https://github.com/itsF4LCON
               </div>
 
               <div id="repoReleases" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
-                <a href="https://github.com/storytold/photocraft/releases/tag/v0.7.0" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#fff7ed] transition-colors px-3 py-2.5 block">
+                <a href="https://github.com/storytold/photocraft/releases/tag/v0.7.0" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors px-3 py-2.5 block">
                   <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872]"><span>v0.7.0</span><span>↗</span></div>
-                  <div class="font-mono text-xs text-[#166534] font-medium mt-0.5">+2 PRs</div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5">+2 PRs</div>
                 </a>
-                <a href="https://github.com/storytold/photocraft/releases/tag/v0.8.2" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#fff7ed] transition-colors px-3 py-2.5 block">
+                <a href="https://github.com/storytold/photocraft/releases/tag/v0.8.2" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors px-3 py-2.5 block">
                   <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872]"><span>v0.8.2</span><span>↗</span></div>
-                  <div class="font-mono text-xs text-[#166534] font-medium mt-0.5">+2 PRs</div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5">+2 PRs</div>
                 </a>
-                <a href="https://github.com/storytold/photocraft/releases/tag/v0.9.0" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#fff7ed] transition-colors px-3 py-2.5 block">
+                <a href="https://github.com/storytold/photocraft/releases/tag/v0.9.0" target="_blank" rel="noopener" class="bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors px-3 py-2.5 block">
                   <div class="flex items-center justify-between font-mono text-[10px] text-[#7a7872]"><span>v0.9.0</span><span>↗</span></div>
-                  <div class="font-mono text-xs text-[#166534] font-medium mt-0.5">+21 PRs</div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5">+21 PRs</div>
                 </a>
-                <div class="bg-[#fff7ed]/70 px-3 py-2.5">
-                  <div class="font-mono text-[10px] text-[#9a3412]">NEXT</div>
-                  <div class="font-mono text-xs text-[#c2410c] font-medium mt-0.5"><span id="pcReviewInline">9</span> in review</div>
+                <div class="bg-[#fbfaf7] px-3 py-2.5">
+                  <div class="font-mono text-[10px] text-[#7a7872]">NEXT</div>
+                  <div class="font-mono text-xs text-[#141413] font-medium mt-0.5"><span id="pcReviewInline">9</span> in review</div>
                 </div>
               </div>
 
@@ -226,7 +199,6 @@ https://github.com/itsF4LCON
     const REPOS = [
       {
         key: 'photocraft',
-        accent: '#c2410c',
         index: 'REPO 01 // PURE RUST',
         name: 'PhotoCraft',
         slug: 'storytold/photocraft',
@@ -291,7 +263,6 @@ https://github.com/itsF4LCON
       },
       {
         key: 'nushell',
-        accent: '#15803d',
         index: 'REPO 02 // SHELL',
         name: 'nushell',
         slug: 'nushell/nushell',
@@ -304,7 +275,6 @@ https://github.com/itsF4LCON
       },
       {
         key: 'ruxen',
-        accent: '#3b82f6',
         index: 'REPO 03 // HTTP SERVER',
         name: 'ruxen',
         slug: 'gvozdetsky/ruxen',
@@ -317,7 +287,6 @@ https://github.com/itsF4LCON
       },
       {
         key: 'rfd',
-        accent: '#0f766e',
         index: 'REPO 04 // DESKTOP',
         name: 'rfd',
         slug: 'PolyMeilex/rfd',
@@ -371,9 +340,9 @@ https://github.com/itsF4LCON
           ? (c.merged ? `${c.merged} merged · ${c.review} review` : `${c.review} in review`)
           : `${c.merged} merged`;
         return `
-          <button type="button" data-repo="${r.key}" role="tab" aria-selected="${active}" style="--repo-accent: ${r.accent};" class="oss-repo-row ${active ? 'is-active' : ''}">
+          <button type="button" data-repo="${r.key}" role="tab" aria-selected="${active}" class="oss-repo-row ${active ? 'is-active' : ''}">
             <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#7a7872]">
-              <span style="color: ${active ? r.accent : '#7a7872'}">0${idx + 1}</span>
+              <span>0${idx + 1}</span>
               <span>${escapeHTML(stars)}</span>
             </div>
             <div class="flex items-baseline justify-between gap-2 mt-1">
@@ -388,11 +357,7 @@ https://github.com/itsF4LCON
       const repo = REPOS.find(r => r.key === activeRepoKey) || REPOS[0];
       const c = repoCounts(repo);
 
-      const pane = document.getElementById('detailPane');
-      if (pane) pane.style.setProperty('--repo-accent', repo.accent);
-      const idxEl = document.getElementById('repoIndex');
-      idxEl.textContent = repo.index;
-      idxEl.style.color = repo.accent;
+      document.getElementById('repoIndex').textContent = repo.index;
       document.getElementById('repoTitle').textContent = repo.name;
       document.getElementById('repoDesc').textContent = repo.desc;
       document.getElementById('repoSlug').textContent = repo.slug;
@@ -435,18 +400,15 @@ https://github.com/itsF4LCON
       const listEl = document.getElementById('prList');
       listEl.innerHTML = prs.map(p => {
         const isMerged = p.status === 'merged';
-        const isClosed = p.status === 'closed';
-        const statusText = isMerged ? 'Merged' : isClosed ? 'Closed' : 'In review';
-        const pillClass = isMerged ? 'status-pill--merged' : isClosed ? 'status-pill--closed' : 'status-pill--review';
-        const dotColor = isMerged ? '#16a34a' : isClosed ? '#7a7872' : '#ea580c';
+        const statusText = isMerged ? 'Merged' : p.status === 'closed' ? 'Closed' : 'In review';
         return `
           <a href="https://github.com/${repo.slug}/pull/${p.id}" target="_blank" rel="noopener" class="oss-pr-row group">
             <div class="flex items-baseline gap-3 min-w-0">
-              <span class="font-mono text-[11px] shrink-0" style="color: ${repo.accent}">#${p.id}</span>
+              <span class="font-mono text-[11px] text-[#7a7872] shrink-0">#${p.id}</span>
               <span class="text-xs sm:text-sm text-[#141413] font-light leading-snug group-hover:underline underline-offset-4">${escapeHTML(p.title)}</span>
             </div>
-            <span class="status-pill ${pillClass}">
-              <span class="w-1.5 h-1.5 rounded-full" style="background: ${dotColor}"></span>
+            <span class="inline-flex items-center gap-1.5 shrink-0 font-mono text-[10px] uppercase tracking-wider ${isMerged ? 'text-[#141413]' : 'text-[#7a7872]'}">
+              <span class="w-1.5 h-1.5 rounded-full ${isMerged ? 'bg-[#141413]' : 'border border-[#7a7872]'}"></span>
               ${statusText}
             </span>
           </a>`;
