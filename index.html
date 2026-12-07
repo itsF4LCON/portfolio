@@ -34,20 +34,21 @@ https://github.com/itsF4LCON
     @media (min-width: 1024px) {
       .paper-pieces-tray .paper-piece--ad {
         position: absolute;
-        top: 14px;
-        left: calc(40% - 118px);
+        top: 205px;
+        left: max(-260px, calc((1240px - 100vw) * 0.5 + 16px));
         right: auto;
         width: 228px;
         max-width: none;
         margin: 0;
-        transform: rotate(-0.8deg);
+        transform: none;
       }
       .paper-pieces-tray .paper-piece--ad.is-moved {
-        transform: rotate(0deg);
+        transform: none;
       }
     }
     @media (min-width: 1360px) {
       .paper-pieces-tray .paper-piece--ad {
+        left: max(-268px, calc((1240px - 100vw) * 0.5 + 16px));
         width: 236px;
       }
     }
@@ -117,6 +118,94 @@ https://github.com/itsF4LCON
     .paper-piece--ad.is-flying .ad-origami-svg {
       opacity: 0;
       transform: translate3d(480px, -360px, 0) scale(0.32) rotate(-20deg);
+    }
+
+    .paper-pieces-tray .paper-piece--album {
+      width: 100%;
+      max-width: 196px;
+      perspective: 800px;
+    }
+    @media (min-width: 1024px) {
+      .paper-pieces-tray .paper-piece--album {
+        position: absolute;
+        top: 22px;
+        right: max(-208px, calc((1240px - 100vw) * 0.5 + 16px));
+        left: auto;
+        width: 176px;
+        max-width: none;
+        margin: 0;
+        transform: none;
+      }
+      .paper-pieces-tray .paper-piece--album.is-moved {
+        transform: none;
+      }
+    }
+    @media (min-width: 1360px) {
+      .paper-pieces-tray .paper-piece--album {
+        right: max(-216px, calc((1240px - 100vw) * 0.5 + 16px));
+        width: 184px;
+      }
+    }
+    .album-sheet {
+      position: relative;
+      background: #fbfaf7;
+      transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.24s ease;
+    }
+    .paper-piece--album.is-vinyl-1 .album-sheet,
+    .paper-piece--album.is-vinyl-2 .album-sheet,
+    .paper-piece--album.is-vinyl-out .album-sheet {
+      opacity: 0;
+      transform: scale(0.84) rotate(-10deg);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+    .paper-piece--album.is-vinyl-1,
+    .paper-piece--album.is-vinyl-2,
+    .paper-piece--album.is-vinyl-out {
+      border-color: transparent !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .album-vinyl-svg {
+      position: absolute;
+      inset: -16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.68) rotate(-24deg);
+      transition: opacity 0.14s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .paper-piece--album.is-vinyl-1 .album-vinyl-svg,
+    .paper-piece--album.is-vinyl-2 .album-vinyl-svg {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    .album-vinyl-svg .vinyl-disc {
+      transform-origin: 60px 60px;
+    }
+    .paper-piece--album.is-vinyl-2 .album-vinyl-svg .vinyl-disc,
+    .paper-piece--album.is-vinyl-out .album-vinyl-svg .vinyl-disc {
+      animation: vinylSpin 0.85s linear infinite;
+    }
+    .album-vinyl-svg .vinyl-arm {
+      transform-origin: 102px 22px;
+      transform: rotate(-22deg);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .paper-piece--album.is-vinyl-2 .album-vinyl-svg .vinyl-arm {
+      transform: rotate(0deg);
+    }
+    .paper-piece--album.is-vinyl-out .album-vinyl-svg {
+      opacity: 0;
+      transform: translate3d(420px, -90px, 0) scale(0.42) rotate(180deg);
+      transition: opacity 0.36s ease, transform 0.44s cubic-bezier(0.32, 0.04, 0.2, 1);
+    }
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -271,6 +360,59 @@ https://github.com/itsF4LCON
                 <polygon points="46,66 110,18 82,92 58,74" fill="#f4f2ec" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
                 <polygon points="46,66 110,18 58,74 52,92" fill="#d4d1c9" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/>
                 <polygon points="58,74 68,81 52,92" fill="#b8b3a8" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </div>
+        </aside>
+
+        <aside class="paper-piece paper-piece--album" data-draggable data-piece-id="dosenboden-ad" aria-label="Album ad for dosenboden on SoundCloud">
+          <div class="album-sheet">
+            <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+              <span class="inline-flex items-center gap-1.5 min-w-0">
+                <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
+                <span class="truncate text-[#141413]">DOSENBODEN</span>
+              </span>
+              <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
+            </div>
+            <button type="button" id="albumVinylBtn" class="group w-full text-left p-2 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer block space-y-1.5">
+              <div class="w-full aspect-square border border-[#d9d5cb] bg-[#ece9e1] overflow-hidden">
+                <img src="./assets/dosenboden.jpg" alt="Dosenboden — Im The Fish In A Tank cover art" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+              </div>
+              <div class="flex items-baseline justify-between gap-1.5">
+                <span class="font-editorial text-base leading-none text-[#141413]">dosenboden</span>
+                <span class="font-mono text-[8.5px] uppercase tracking-wider text-[#c2410c] shrink-0">spin →</span>
+              </div>
+            </button>
+            <div class="paper-piece-foot">
+              <span>OUT ~1 MO</span>
+              <span class="text-[#141413]">SOUNDCLOUD</span>
+            </div>
+          </div>
+
+          <div class="album-vinyl-svg" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="w-36 h-36 drop-shadow-lg">
+              <defs>
+                <clipPath id="vinylLabelClip">
+                  <circle cx="60" cy="60" r="19"/>
+                </clipPath>
+              </defs>
+              <g class="vinyl-disc">
+                <circle cx="60" cy="60" r="50" fill="#141413" stroke="#2c2b28" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#262523" stroke-width="0.9"/>
+                <circle cx="60" cy="60" r="38" fill="none" stroke="#2c2b28" stroke-width="0.8"/>
+                <circle cx="60" cy="60" r="32" fill="none" stroke="#232220" stroke-width="0.9"/>
+                <circle cx="60" cy="60" r="26" fill="none" stroke="#2c2b28" stroke-width="0.8"/>
+                <path d="M 26 32 A 45 45 0 0 1 56 15" fill="none" stroke="rgba(251,250,247,0.22)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 94 88 A 45 45 0 0 1 64 105" fill="none" stroke="rgba(251,250,247,0.16)" stroke-width="2.5" stroke-linecap="round"/>
+                <image href="./assets/dosenboden.jpg" x="41" y="41" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#vinylLabelClip)"/>
+                <circle cx="60" cy="60" r="19" fill="none" stroke="#141413" stroke-width="1.4"/>
+                <circle cx="60" cy="60" r="3.4" fill="#fbfaf7" stroke="#141413" stroke-width="1"/>
+              </g>
+              <g class="vinyl-arm">
+                <circle cx="102" cy="22" r="5" fill="#e2dfd7" stroke="#141413" stroke-width="1.4"/>
+                <line x1="102" y1="22" x2="86" y2="62" stroke="#fbfaf7" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="102" y1="22" x2="86" y2="62" stroke="#141413" stroke-width="1.1" stroke-linecap="round"/>
+                <rect x="81.5" y="60" width="6.5" height="9" rx="1" transform="rotate(22 84.7 64.5)" fill="#141413" stroke="#fbfaf7" stroke-width="0.8"/>
               </g>
             </svg>
           </div>
@@ -522,6 +664,27 @@ https://github.com/itsF4LCON
       window.addEventListener('pageshow', () => {
         launched = false;
         card.classList.remove('is-fold-1', 'is-fold-2', 'is-flying');
+      });
+    })();
+
+    (() => {
+      const btn = document.getElementById('albumVinylBtn');
+      const card = btn?.closest('.paper-piece--album');
+      if (!btn || !card) return;
+      let launched = false;
+      btn.addEventListener('click', () => {
+        if (launched) return;
+        launched = true;
+        card.classList.add('is-vinyl-1');
+        setTimeout(() => card.classList.add('is-vinyl-2'), 160);
+        setTimeout(() => card.classList.add('is-vinyl-out'), 580);
+        setTimeout(() => {
+          window.location.href = 'https://soundcloud.com/jannescambier/sets/im-the-fish-in-a-tank?si=24086c8694944bd9a12dbf5bd7b82cb8&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing';
+        }, 900);
+      });
+      window.addEventListener('pageshow', () => {
+        launched = false;
+        card.classList.remove('is-vinyl-1', 'is-vinyl-2', 'is-vinyl-out');
       });
     })();
   </script>
