@@ -1,0 +1,330 @@
+<!--
+   ________ __   _________  _  __
+  / __/ / // /  / ___/ __ \/ |/ /
+ / _//_  _/ /__/ /__/ /_/ /    /
+/_/   /_//____/\___/\____/_/|_/
+https://github.com/itsF4LCON
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links — F4LCON</title>
+  <meta name="description" content="All links for F4LCON — xivlabs.tech, SoundCloud, YouTube, TikTok, Instagram, and GitHub.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111513">
+  <link rel="canonical" href="https://xivlabs.tech/links">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="F4LCON — Links">
+  <meta property="og:description" content="xivlabs.tech, SoundCloud, YouTube, TikTok, Instagram &amp; GitHub.">
+  <meta property="og:url" content="https://xivlabs.tech/links">
+  <meta property="og:image" content="https://github.com/itsF4LCON.png?size=400">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
+  <style>
+    .links-sheet {
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .featured-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 0.95rem 1.15rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .featured-link:hover {
+      background: #1d1d1b;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(20, 20, 19, 0.18);
+    }
+
+    .featured-link .link-arrow {
+      transition: transform 0.18s ease;
+    }
+
+    .featured-link:hover .link-arrow {
+      transform: translateX(3px);
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      width: 100%;
+      padding: 0.92rem 1rem;
+      border-bottom: 1px solid var(--paper-border);
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background-color 0.16s ease, color 0.16s ease, padding-left 0.16s ease;
+    }
+
+    .link-row:last-child {
+      border-bottom: none;
+    }
+
+    .link-row:hover,
+    .link-row:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+      padding-left: 1.25rem;
+      outline: none;
+    }
+
+    .link-row .row-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--paper-border);
+      background: var(--paper-soft);
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .link-row:hover .row-icon,
+    .link-row:focus-visible .row-icon {
+      border-color: rgba(251, 250, 247, 0.22);
+      background: rgba(251, 250, 247, 0.1);
+      color: var(--paper);
+    }
+
+    .link-row .row-handle {
+      color: var(--ink-muted);
+      transition: color 0.16s ease;
+    }
+
+    .link-row:hover .row-handle,
+    .link-row:focus-visible .row-handle {
+      color: rgba(251, 250, 247, 0.65);
+    }
+
+    .link-row .row-arrow {
+      color: var(--ink-muted);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .link-row:hover .row-arrow,
+    .link-row:focus-visible .row-arrow {
+      color: var(--paper);
+      transform: translate(2px, -2px);
+    }
+
+    .links-dither {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stagger-in {
+      animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stagger-in {
+        animation: none;
+      }
+      .featured-link,
+      .link-row,
+      .link-row .row-arrow,
+      .featured-link .link-arrow {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mist-backdrop flex flex-col items-center justify-center">
+    <main class="paper-sheet links-sheet flex flex-col justify-between stagger-in">
+
+      <header class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#e2dfd7] bg-[#f4f2ec]/60">
+        <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7a7872]">
+          <span class="text-[#141413] font-medium">XIVLABS.TECH</span> / LINKS
+        </span>
+        <button type="button" id="copyLinkBtn" class="font-mono text-[10px] uppercase tracking-[0.1em] border border-[#d4d1c9] bg-[#fbfaf7] px-2.5 py-1 text-[#141413] hover:bg-[#141413] hover:text-[#fbfaf7] hover:border-[#141413] transition-colors cursor-pointer">
+          Copy URL
+        </button>
+      </header>
+
+      <div class="p-5 sm:p-7 space-y-6">
+
+        <section class="flex items-center gap-4">
+          <a href="./index.html" class="dither-thumb links-dither block" title="Go to xivlabs.tech">
+            <img src="https://github.com/itsF4LCON.png?size=160" alt="F4LCON">
+          </a>
+          <div class="min-w-0 space-y-1">
+            <div class="note-label">DIRECTORY // XIVLABS</div>
+            <h1 class="font-editorial text-3xl sm:text-[2.25rem] leading-none tracking-tight text-[#141413]">
+              F4LCON
+            </h1>
+            <p class="text-xs text-[#3f3e3b] font-light leading-snug">
+              self-taught dev from belgium · code, sound &amp; side quests.
+            </p>
+          </div>
+        </section>
+
+        <section aria-label="Main website">
+          <a href="./index.html" class="featured-link">
+            <span class="font-editorial text-2xl leading-none tracking-tight text-[#fbfaf7]">xivlabs.tech</span>
+            <span class="link-arrow font-mono text-sm text-[#fbfaf7]/85" aria-hidden="true">→</span>
+          </a>
+        </section>
+
+        <section class="space-y-2.5" aria-label="Social links">
+          <div class="flex items-center justify-between">
+            <span class="note-label">01 // CHANNELS</span>
+            <span class="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#9b9890]">05 LINKS</span>
+          </div>
+
+          <nav class="border border-[#e2dfd7] bg-[#fbfaf7]" aria-label="Social profiles">
+
+            <a href="https://soundcloud.com/itssolliia" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="row-icon" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.56 8.87V17h8.76c1.48 0 2.68-1.2 2.68-2.68 0-1.38-1.04-2.51-2.38-2.66a4.47 4.47 0 0 0-4.38-3.66c-.82 0-1.58.22-2.24.61a.62.62 0 0 0-.31.53v.01c-.78-.24-1.48-.37-2.13-.28zM9.2 9.9v7.1h1.35V9.25a5.8 5.8 0 0 0-1.35.65zm-2.35 1.85V17H8.2v-5.85a4.6 4.6 0 0 0-1.35.6zm-2.35.85V17h1.35v-4.65c-.48.03-.93.12-1.35.25zm-2.35 1.45V17H3.5v-3.5a2.6 2.6 0 0 0-1.35.55zM1 15.2V17h.6v-2.1c-.35.1-.55.2-.6.3z"/>
+                  </svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium leading-tight">SoundCloud</span>
+                  <span class="row-handle block font-mono text-[10.5px] tracking-wide truncate mt-0.5">sol · @itssolliia</span>
+                </span>
+              </span>
+              <span class="row-arrow font-mono text-xs shrink-0" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://www.youtube.com/@itsF4LCON" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="row-icon" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.57V8.43L15.82 12 9.6 15.57z"/>
+                  </svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium leading-tight">YouTube</span>
+                  <span class="row-handle block font-mono text-[10.5px] tracking-wide truncate mt-0.5">@itsF4LCON</span>
+                </span>
+              </span>
+              <span class="row-arrow font-mono text-xs shrink-0" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@its.solliia" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="row-icon" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1-.15z"/>
+                  </svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium leading-tight">TikTok</span>
+                  <span class="row-handle block font-mono text-[10.5px] tracking-wide truncate mt-0.5">sol · @its.solliia</span>
+                </span>
+              </span>
+              <span class="row-arrow font-mono text-xs shrink-0" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://www.instagram.com/ran.geerts/" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="row-icon" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"/>
+                    <circle cx="12" cy="12" r="4.3"/>
+                    <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium leading-tight">Instagram</span>
+                  <span class="row-handle block font-mono text-[10.5px] tracking-wide truncate mt-0.5">@ran.geerts</span>
+                </span>
+              </span>
+              <span class="row-arrow font-mono text-xs shrink-0" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="row-icon" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium leading-tight">GitHub</span>
+                  <span class="row-handle block font-mono text-[10.5px] tracking-wide truncate mt-0.5">@itsF4LCON</span>
+                </span>
+              </span>
+              <span class="row-arrow font-mono text-xs shrink-0" aria-hidden="true">↗</span>
+            </a>
+
+          </nav>
+        </section>
+
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3.5 border-t border-[#e2dfd7] bg-[#fbfaf7]/90 font-mono text-[9.5px] uppercase tracking-widest text-[#7a7872]">
+        <span class="text-[#141413] font-medium">F4LCON / 2026</span>
+        <div class="flex items-center gap-3.5">
+          <a href="https://www.linkedin.com/in/rangeerts/" target="_blank" rel="noopener noreferrer" class="hover:text-[#141413] transition-colors">LinkedIn ↗</a>
+          <a href="./resume.html" class="hover:text-[#141413] transition-colors">Resume</a>
+          <a href="mailto:rangeerts@gmail.com" class="hover:text-[#141413] transition-colors">Email</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('copyLinkBtn');
+      if (!btn) return;
+      const url = 'https://xivlabs.tech/links';
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        btn.textContent = 'Copied ✓';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = 'Copy URL';
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>
