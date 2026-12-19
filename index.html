@@ -90,9 +90,30 @@ https://github.com/itsF4LCON
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./theme.css">
-  <link rel="stylesheet" href="./tailwind.css">
+  <link rel="stylesheet" href="./theme.css?v=3">
+  <link rel="stylesheet" href="./tailwind.css?v=3">
   <style>
+    .court-arena {
+      margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    }
+    .court-stage-btn {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .court-board-thumb {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid #d9d5cb;
+      background: #ece9e1;
+    }
+    .court-board-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .court-board {
       position: relative;
       display: flex;
@@ -346,7 +367,7 @@ https://github.com/itsF4LCON
 
     </main>
 
-    <section class="paper-sheet w-full mt-8 sm:mt-10 overflow-hidden" aria-label="Half-court basketball and courtside sponsors">
+    <section class="paper-sheet court-arena w-full mt-8 sm:mt-10 overflow-hidden" aria-label="Half-court basketball and courtside sponsors">
       <div class="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-8 py-3 border-b border-[#e2dfd7] bg-[#f4f2ec]/75 font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
         <div class="flex items-center gap-3">
           <span class="text-[#141413] font-medium">HALF COURT</span>
@@ -360,7 +381,7 @@ https://github.com/itsF4LCON
       </div>
 
       <div class="px-4 sm:px-8 py-6 sm:py-8 bg-[#fbfaf7] flex items-center justify-center">
-        <button type="button" id="courtShootBtn" class="court-shoot-btn max-w-[560px] mx-auto" title="Take a shot" aria-label="Take a basketball shot">
+        <button type="button" id="courtShootBtn" class="court-shoot-btn court-stage-btn max-w-[560px] mx-auto" title="Take a shot" aria-label="Take a basketball shot">
           <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" aria-hidden="true"></canvas>
         </button>
       </div>
@@ -370,7 +391,7 @@ https://github.com/itsF4LCON
         <aside class="court-board court-board--album" data-nosnippet aria-label="Courtside ad for dosenboden on SoundCloud">
           <div class="album-sheet">
             <button type="button" id="albumVinylBtn" class="group w-full h-full text-left px-5 sm:px-7 py-4 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer flex items-center gap-4">
-              <div class="w-14 h-14 shrink-0 border border-[#d9d5cb] bg-[#ece9e1] overflow-hidden">
+              <div class="court-board-thumb w-14 h-14 shrink-0 border border-[#d9d5cb] bg-[#ece9e1] overflow-hidden">
                 <img src="./assets/dosenboden.jpg" alt="Dosenboden — Im The Fish In A Tank cover art" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]">
               </div>
               <div class="min-w-0 flex-grow">
