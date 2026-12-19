@@ -1,0 +1,76 @@
+<!--
+   ________ __   _________  _  __
+  / __/ / // /  / ___/ __ \/ |/ /
+ / _//_  _/ /__/ /__/ /_/ /    /
+/_/   /_//____/\___/\____/_/|_/
+https://github.com/itsF4LCON
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Ran Geerts (F4LCON)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111513">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/tailwind.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="mist-backdrop flex flex-col justify-center">
+    <main class="paper-sheet w-full min-h-[86svh] flex flex-col justify-between">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+        <a href="/" class="mono-btn">&lt;&lt; Home</a>
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="/projects" class="mono-btn">Projects &gt;</a>
+          <a href="/research" class="mono-btn">Research &gt;</a>
+          <a href="/oss" class="mono-btn">Open Source &gt;</a>
+          <a href="/hive" class="mono-btn">Live Map &gt;</a>
+          <a href="/resume" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
+
+      <section id="main-content" class="p-6 sm:p-12 flex-grow flex flex-col justify-center max-w-2xl space-y-6">
+        <div class="font-mono text-xs uppercase tracking-widest text-[#c2410c]">404</div>
+        <h1 class="font-editorial text-5xl sm:text-7xl tracking-tight text-[#141413] leading-[0.98]">
+          Page not found.
+        </h1>
+        <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
+          Nothing lives at <code id="missingPath" class="font-mono text-xs bg-[#f4f2ec] border border-[#e2dfd7] px-2 py-0.5 text-[#141413] break-all">/</code>.
+        </p>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a href="/" class="mono-btn-solid">&lt;&lt; Back Home</a>
+          <a href="/projects" class="mono-btn">Projects &gt;</a>
+          <a href="/research" class="mono-btn">Research &gt;</a>
+          <a href="/resume" class="mono-btn">Resume &gt;</a>
+        </div>
+      </section>
+
+      <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span class="text-[#141413] font-medium">RAN GEERTS / F4LCON / 2026</span>
+        <div class="flex gap-5">
+          <a href="/" class="hover:text-[#141413]">Home</a>
+          <a href="/projects" class="hover:text-[#141413]">Projects</a>
+          <a href="/research" class="hover:text-[#141413]">Research</a>
+          <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="hover:text-[#141413]">GitHub ↗</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const el = document.getElementById('missingPath');
+    if (el && location.pathname) el.textContent = location.pathname;
+  </script>
+</body>
+</html>
