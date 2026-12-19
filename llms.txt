@@ -1,0 +1,32 @@
+# Ran Geerts (F4LCON)
+
+> Ran Geerts (handle: F4LCON / itsF4LCON) is a 17-year-old self-taught developer and security researcher from Belgium. He builds security tools, systems software, and AI safety evaluations, and maintains xivlabs.tech.
+
+## Identity & Profiles
+- Website: https://xivlabs.tech/
+- Resume: https://xivlabs.tech/resume
+- GitHub: https://github.com/itsF4LCON
+- LinkedIn: https://www.linkedin.com/in/rangeerts/
+- PyPI: https://pypi.org/user/itsF4LCON/
+- Google Developers: https://me.developers.google.com/u/GeertsRan
+- itch.io: https://itsf4lcon.itch.io/
+- Contact: rangeerts@proton.me
+
+## Research
+- [SAVE-Guard](https://xivlabs.tech/research): "SAVE-Guard: Diagnosing and Fixing Structured-Data Failures in Open-Source Prompt-Injection Classifiers" (Zenodo preprint, 2026, DOI: https://doi.org/10.5281/zenodo.25401127). Benchmarks 7 open-weight DeBERTa and ModernBERT classifiers across 19,125 structured-data inferences (JSON, CSV, Markdown tables, YAML, XML) and evaluates SAVE, a zero-training pre-processor that cuts largest false-positive spikes 3.3x-11x and lifts Sentinel recall from 0% to 84%-88%. Code & raw logs: https://github.com/itsF4LCON/save-guard
+
+## Selected Projects
+- [Projects Overview](https://xivlabs.tech/projects)
+- **swordfish** (Rust): Git history secret scanner and leak-timeline mapper. Scans 35k commits / 71k blobs in ~1s; 94.3% recall, 99.5% precision (0.968 F1). https://github.com/itsF4LCON/swordfish
+- **hive & hive-blocklist** (Rust, Python, Cloudflare Workers): Low-interaction SSH/HTTP honeypot (0 logins permitted) powering a live attack map (https://xivlabs.tech/hive) and weekly threat reports (https://xivlabs.tech/reports) with 7-day expiring blocklists. https://github.com/itsF4LCON/hive
+- **aps** (Rust, Cloudflare Workers, Workers AI): Edge anti-phishing URL scanner (~100ms cached, ~500ms cold), evaluated on 12,807 phishing URLs and Tranco top 10,000. API docs & free keygen: https://xivlabs.tech/aps-api
+- **Prodigy** (Rust, D3D12, HLSL/DXIL): Xbox Series X|S to Windows compatibility layer with zero CPU emulation, RDNA2 to DXIL shader recompilation, and copy-on-write VFS. https://github.com/itsF4LCON/Prodigy
+- **uav-control** (Python, Godot 4, MAVLink, Raspberry Pi 5): 6-DOF fixed-wing UAV autopilot (L1/TECS), Web GCS, and 3D telemetry viewer. https://github.com/itsF4LCON/uav-control
+- **claude-bounty** (Python): Fail-closed PreToolUse scope guardrail for authorized bug bounty work in Claude Code. https://github.com/itsF4LCON/claude-bounty
+- **Abridge** (Python, Android Camera2, MediaCodec H.264): Low-latency USB hardware H.264 virtual webcam from an Android phone (<2ms decode). https://github.com/itsF4LCON/Abridge
+
+## Open Source
+- [Open Source Ledger](https://xivlabs.tech/oss): 42+ merged pull requests across Rust repositories, including 40+ merged PRs in PhotoCraft (credited in v0.7.0, v0.8.2, and v0.9.0), plus contributions to nushell, ruxen, and rfd.
+
+## Recognition
+- **Left Behind: The Case** (Godot 4): 2nd Place Overall (#1 Innovative use of Theme, #1 "I wish this was a full game") at Auckland Games Week's Jam Jar 2026 (48-hour game jam). https://itsf4lcon.itch.io/left-behind-the-case
