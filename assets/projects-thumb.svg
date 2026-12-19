@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84">
+  <rect width="84" height="84" fill="#141413"/>
+  <!-- Subtle blueprint grid -->
+  <g stroke="#262522" stroke-width="0.75">
+    <line x1="21" y1="0" x2="21" y2="84"/>
+    <line x1="42" y1="0" x2="42" y2="84"/>
+    <line x1="63" y1="0" x2="63" y2="84"/>
+    <line x1="0" y1="21" x2="84" y2="21"/>
+    <line x1="0" y1="42" x2="84" y2="42"/>
+    <line x1="0" y1="63" x2="84" y2="63"/>
+  </g>
+  <!-- Terminal / schematic frame -->
+  <rect x="10" y="12" width="64" height="60" rx="2" fill="#1a1a18" stroke="#3f3e3b" stroke-width="1"/>
+  <line x1="10" y1="22" x2="74" y2="22" stroke="#2f2e2b" stroke-width="1"/>
+  <circle cx="16.5" cy="17" r="2" fill="#c2410c"/>
+  <circle cx="23" cy="17" r="2" fill="#52514c"/>
+  <circle cx="29.5" cy="17" r="2" fill="#52514c"/>
+  <!-- Prompt & schematic bars -->
+  <path d="M 18 33 L 24 38 L 18 43" fill="none" stroke="#fbfaf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="29" y="36.5" width="22" height="3" rx="0.5" fill="#fbfaf7"/>
+  <rect x="18" y="50" width="38" height="2.5" rx="0.5" fill="#7a7872"/>
+  <rect x="18" y="57" width="26" height="2.5" rx="0.5" fill="#52514c"/>
+  <rect x="48" y="57" width="16" height="2.5" rx="0.5" fill="#c2410c"/>
+</svg>
