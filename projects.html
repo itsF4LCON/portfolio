@@ -21,13 +21,14 @@ https://github.com/itsF4LCON
   <link rel="stylesheet" href="./tailwind.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <div class="mist-backdrop">
     <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
 
       <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
         <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
         <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
-          <a href="./projects.html" class="mono-btn is-active">Projects</a>
+          <a href="./projects.html" class="mono-btn is-active" aria-current="page">Projects</a>
           <a href="./research.html" class="mono-btn">Research &gt;</a>
           <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
           <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
@@ -35,16 +36,12 @@ https://github.com/itsF4LCON
         </nav>
       </header>
 
-      <div class="p-6 sm:p-10 space-y-14 flex-grow">
+      <div id="main-content" class="p-6 sm:p-10 space-y-12 flex-grow">
 
-        <section class="max-w-2xl space-y-3">
-          <div class="note-label">LEDGER // 08 PROJECTS</div>
+        <section>
           <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
-            Projects &amp; tinkering.
+            Projects
           </h1>
-          <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
-            Mostly Rust, Cloudflare edge infrastructure, security tools, and the occasional game. Pick any entry on the left to inspect the dossier.
-          </p>
         </section>
 
         <section class="grid grid-cols-1 lg:grid-cols-12 border border-[#e2dfd7] bg-[#fbfaf7]">
@@ -55,59 +52,52 @@ https://github.com/itsF4LCON
 
           <div id="dossierPane" class="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between gap-6 bg-[#f4f2ec]/60">
             <div class="space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2dfd7] pb-3">
-                <span id="dossierIndex" class="font-mono text-[11px] uppercase tracking-widest text-[#7a7872]">ENTRY 01 // THREAT INTELLIGENCE</span>
-                <span id="dossierLang" class="font-mono text-[10px] uppercase tracking-wider border border-[#d4d1c9] px-2 py-0.5 text-[#141413]">Rust</span>
+              <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#e2dfd7] pb-3.5">
+                <h2 id="dossierTitle" class="font-editorial text-4xl text-[#141413] tracking-tight leading-none">hive</h2>
+                <span id="dossierCategory" class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Threat Intelligence</span>
               </div>
 
-              <div class="space-y-2.5">
-                <h2 id="dossierTitle" class="font-editorial text-4xl text-[#141413] tracking-tight">hive</h2>
-                <p id="dossierDesc" class="text-sm text-[#3f3e3b] leading-relaxed font-light"></p>
-                <p id="dossierDetail" class="text-xs text-[#7a7872] leading-relaxed"></p>
-              </div>
+              <p id="dossierDesc" class="text-sm text-[#3f3e3b] leading-relaxed font-light"></p>
 
               <div id="dossierPreview"></div>
             </div>
 
             <div class="space-y-4 pt-4 border-t border-[#e2dfd7]">
-              <div class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">Stack: <span id="dossierStack" class="text-[#141413]"></span></div>
+              <div id="dossierStack" class="font-mono text-[10px] uppercase tracking-widest text-[#7a7872]"></div>
               <div id="dossierActions" class="flex flex-wrap gap-2.5"></div>
             </div>
           </div>
         </section>
 
-        <section id="aps-demo" class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-6 sm:p-8 space-y-4 scroll-mt-10">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="note-label text-[#141413]">TINKER BENCH // TRY APS LIVE</div>
-            <span class="font-mono text-[10px] text-[#7a7872] uppercase tracking-wider">POST api.xivlabs.tech/scan</span>
-          </div>
-          <p class="text-sm text-[#3f3e3b] font-light max-w-2xl">
-            Paste any URL to check its domain against the threat cache, or classify it at the edge with Workers AI.
-          </p>
-          <form id="apsDemoForm" class="flex flex-col sm:flex-row gap-2.5">
-            <input id="apsDemoInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" required maxlength="2048"
-                   placeholder="https://paypa1-login.com/verify"
-                   class="flex-1 min-w-0 border border-[#d4d1c9] bg-[#fbfaf7] px-3.5 py-2.5 text-xs font-mono text-[#141413] placeholder:text-[#9b9890] focus:outline-none focus:border-[#141413]">
-            <button id="apsDemoBtn" type="submit" class="mono-btn-solid justify-center disabled:opacity-50">Scan URL</button>
+        <section id="aps-demo" class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-6 sm:p-8 space-y-3 scroll-mt-10">
+          <form id="apsDemoForm" class="space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <label for="apsDemoInput" class="font-editorial text-2xl sm:text-3xl text-[#141413] leading-none">APS URL Scanner</label>
+              <span class="font-mono text-[10px] text-[#7a7872] uppercase tracking-wider">POST api.xivlabs.tech/scan</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="apsDemoInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" required maxlength="2048"
+                     placeholder="https://paypa1-login.com/verify"
+                     class="flex-1 min-w-0 border border-[#d4d1c9] bg-[#fbfaf7] px-3.5 py-2.5 text-xs font-mono text-[#141413] placeholder:text-[#9b9890] focus:border-[#141413]">
+              <button id="apsDemoBtn" type="submit" class="mono-btn-solid justify-center">Scan URL</button>
+            </div>
           </form>
           <div id="apsDemoResult" class="hidden border px-4 py-3 font-mono text-xs" aria-live="polite"></div>
         </section>
 
         <section id="left-behind" class="border border-[#e2dfd7] bg-[#fbfaf7] scroll-mt-10">
           <div class="grid grid-cols-1 md:grid-cols-12">
-            <a href="https://itsf4lcon.itch.io/left-behind-the-case" target="_blank" rel="noopener" class="md:col-span-5 block border-b md:border-b-0 md:border-r border-[#e2dfd7] bg-[#141413] overflow-hidden group">
+            <a href="https://itsf4lcon.itch.io/left-behind-the-case" target="_blank" rel="noopener" aria-label="Play Left Behind: The Case on itch.io" class="md:col-span-5 block border-b md:border-b-0 md:border-r border-[#e2dfd7] bg-[#141413] overflow-hidden group">
               <img src="https://img.itch.zone/aW1nLzMwMzE2MDQ5LnBuZw==/original/DG9TAZ.png" alt="Left Behind: The Case cover art" loading="lazy" class="w-full h-full object-cover aspect-[315/250] group-hover:scale-[1.03] transition-transform duration-500">
             </a>
             <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div class="space-y-3">
-                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
-                  <span class="bg-[#141413] text-[#fbfaf7] px-2.5 py-0.5">2nd Place Overall</span>
-                  <span class="border border-[#d4d1c9] px-2 py-0.5 text-[#7a7872]">Jam Jar 2026</span>
-                  <span class="border border-[#d4d1c9] px-2 py-0.5 text-[#7a7872]">Godot 4</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 class="font-editorial text-3xl sm:text-4xl text-[#141413] leading-none">Left Behind: The Case</h2>
+                  <span class="font-mono text-[10px] uppercase tracking-wider bg-[#141413] text-[#fbfaf7] px-2.5 py-0.5 shrink-0">2nd · Jam Jar 2026</span>
                 </div>
-                <h2 class="font-editorial text-3xl sm:text-4xl text-[#141413]">Left Behind: The Case</h2>
                 <p class="text-sm text-[#3f3e3b] font-light leading-relaxed">
-                  Detective game inspired by <em>Phoenix Wright: Ace Attorney</em>, built in 48 hours for Auckland Games Week's Jam Jar (theme: <span class="font-mono text-xs text-[#141413]">"Leave it behind"</span>). Catch the suspect's lies using the evidence he left behind. Almost all sound effects were recorded and made from scratch.
+                  <em>Ace Attorney</em>-inspired detective game built in 48 hours in Godot 4 for Auckland Games Week's Jam Jar (theme: <span class="font-mono text-xs text-[#141413]">"Leave it behind"</span>).
                 </p>
               </div>
 
@@ -154,10 +144,9 @@ https://github.com/itsF4LCON
   <script>
     const PROJECTS = [
       {
-        id: 'hive', num: '01', name: 'hive', lang: 'Rust', category: 'Threat Intelligence',
+        id: 'hive', name: 'hive', lang: 'Rust', category: 'Threat Intelligence',
         stack: 'Rust · Cloudflare Workers · D3 · TopoJSON',
-        desc: 'Low-interaction SSH and HTTP honeypot that records every login attempt and probe without ever letting anyone in, feeding a live attack map through a Cloudflare Worker.',
-        detail: 'Built to observe real-world botnets, credential stuffing, and web exploit sweeps continuously from an isolated decoy.',
+        desc: 'Low-interaction SSH and HTTP honeypot (0 logins permitted) streaming live telemetry to a Cloudflare Worker map.',
         preview: [
           '$ hive --listen 0.0.0.0:22,80',
           '[OK] ssh decoy armed (0 logins permitted)',
@@ -171,10 +160,9 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'swordfish', num: '02', name: 'swordfish', lang: 'Rust', category: 'Secret Scanning',
+        id: 'swordfish', name: 'swordfish', lang: 'Rust', category: 'Secret Scanning',
         stack: 'Rust · gix · Aho-Corasick · rayon',
-        desc: 'Hunts secrets in git history and tells the full story of each leak: when it appeared, when it was removed, exposure days, and which refs can still reach it.',
-        detail: 'Scans 35k commits / 71k unique blobs in ~1 s; achieves 94.3% recall, 99.5% precision (0.968 F1), and 100% leak timeline accuracy.',
+        desc: 'Git history secret scanner and leak-timeline mapper. 35k commits / 71k blobs in ~1 s; 94.3% recall, 99.5% precision (0.968 F1).',
         preview: [
           '$ swordfish scan ./repo',
           '● [1/2] aws-access-key-id  AKIA****  [REMOVED, STILL IN HISTORY]',
@@ -186,10 +174,9 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'aps', num: '03', name: 'aps', lang: 'Rust', category: 'Threat Intelligence',
+        id: 'aps', name: 'aps', lang: 'Rust', category: 'Threat Intelligence',
         stack: 'Rust · Cloudflare Workers · D1 · KV · Workers AI',
-        desc: 'Edge anti-phishing scanner for links in email. About 100 ms for a URL it has seen, about half a second for a new one.',
-        detail: 'Combines explainable URL signals (brand lookalikes, homoglyphs, RDAP domain age) with OpenPhish and Llama 3.1 on Workers AI. Evaluated on 12,807 phishing URLs & Tranco top 10,000.',
+        desc: 'Edge anti-phishing URL scanner (~100 ms cached, ~500 ms cold) combining URL signals, OpenPhish, and Llama 3.1 on Workers AI.',
         preview: [
           'POST https://api.xivlabs.tech/scan',
           '{"url":"https://paypa1-login.com/verify"}',
@@ -197,15 +184,14 @@ https://github.com/itsF4LCON
         ],
         links: [
           { label: 'Get Free API Key', href: './aps-api.html', solid: true },
-          { label: 'Try Live Below ↓', href: '#aps-demo' },
+          { label: 'Try Live ↓', href: '#aps-demo' },
           { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/aps', ext: true }
         ]
       },
       {
-        id: 'hive-blocklist', num: '04', name: 'hive-blocklist', lang: 'Python', category: 'Threat Intelligence',
+        id: 'hive-blocklist', name: 'hive-blocklist', lang: 'Python', category: 'Threat Intelligence',
         stack: 'Python · GitHub Actions · ipset / iptables / nginx',
-        desc: 'Free, self-updating blocklist of the IPs attacking the hive honeypot, rebuilt weekly by GitHub Actions in iptables, nginx and plain-text formats.',
-        detail: 'Addresses automatically drop off 7 days after they stop attacking, keeping the blocklists fresh with zero manual upkeep.',
+        desc: 'Self-updating weekly blocklist of IPs hitting hive in iptables, nginx, and plain-text formats (7-day expiry).',
         preview: [
           'curl -fsSL .../hive-blocklist/main/lists/ipset.txt | sudo ipset restore',
           'sudo iptables -I INPUT -m set --match-set hive-blocklist src -j DROP'
@@ -216,10 +202,9 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'claude-bounty', num: '05', name: 'claude-bounty', lang: 'Python', category: 'AppSec Guardrails',
+        id: 'claude-bounty', name: 'claude-bounty', lang: 'Python', category: 'AppSec Guardrails',
         stack: 'Python · Claude Code Hooks · PreToolUse · SCOPE.md',
-        desc: 'Authorized-only bug bounty guardrails for Claude Code: a workflow skill paired with a fail-closed scope-enforcing PreToolUse hook.',
-        detail: 'Requires written confirmation in SCOPE.md via /bounty and blocks Bash, WebFetch, and WebSearch tooling against any out-of-scope host.',
+        desc: 'Fail-closed PreToolUse scope guardrail for Claude Code that blocks Bash, WebFetch, and WebSearch outside SCOPE.md.',
         preview: [
           '[PreToolUse] scope_guard.py -> checking target vs SCOPE.md',
           '  in-scope   : *.example-program.com  [ALLOWED]',
@@ -230,10 +215,9 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'prodigy', num: '06', name: 'Prodigy', lang: 'Rust', category: 'Systems / Emulation',
+        id: 'prodigy', name: 'Prodigy', lang: 'Rust', category: 'Systems / Emulation',
         stack: 'Rust · D3D12 · HLSL/DXIL · Win64',
-        desc: 'Native Xbox Series X|S (GDK) → Windows compatibility layer in pure Rust with automatic mesh-shader emulation for older GPUs.',
-        detail: 'No CPU emulation: implements kernelx, d3d12_xs, DirectStorage (zlib/BCPack), and CoW VFS, recompiling RDNA2 shaders to DXIL with vs_6_6 mesh emulation & Wave64→Wave32.',
+        desc: 'Xbox Series X|S → Windows compatibility layer in Rust (no CPU emulation) with RDNA2 → DXIL shader recompilation and CoW VFS.',
         preview: [
           '$ prodigy run D:\\Games\\MyTitle',
           '[VFS] CoW overlay mounted (GAME:, S:\\, T:\\)',
@@ -244,10 +228,9 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'uav-control', num: '07', name: 'uav-control', lang: 'Python', category: 'Robotics / Flight',
+        id: 'uav-control', name: 'uav-control', lang: 'Python', category: 'Robotics / Flight',
         stack: 'Python · Godot 4 · MAVLink · Raspberry Pi 5',
-        desc: 'Fixed-wing UAV flight control, 6-DOF aerodynamics simulator, OpenStreetMap Web GCS, and Raspberry Pi 5 + Pixhawk MAVLink stack.',
-        detail: 'Runs an L1/TECS autonomous controller over 921,600 baud MAVLink (/dev/ttyAMA0) with live UDP telemetry to a Godot 4 3D viewer and RTH/kill fail-safes.',
+        desc: '6-DOF fixed-wing autopilot (L1/TECS), Web GCS, and Godot 4 3D telemetry viewer over 921,600 baud MAVLink.',
         preview: [
           '$ python3 pi5_bridge.py --mavlink /dev/ttyAMA0 --baud 921600',
           '[L1/TECS] climb -> WP1(7,5) -> WP2(-6,-4) -> RTH glide',
@@ -258,10 +241,9 @@ https://github.com/itsF4LCON
         ]
       },
       {
-        id: 'abridge', num: '08', name: 'Abridge', lang: 'Python', category: 'Hardware / Video',
+        id: 'abridge', name: 'Abridge', lang: 'Python', category: 'Hardware / Video',
         stack: 'Android Camera2 · MediaCodec H.264 · PyAV · ADB',
-        desc: 'Turns an old Android phone into a low-latency USB hardware H.264 virtual webcam for Windows and Linux.',
-        detail: 'Pipes Camera2 directly into MediaCodec H.264 (0 CPU pixel copies, 6–10 Mbps @ 30 FPS) over ADB USB and decodes in <2 ms/frame to OBS Virtual Camera or v4l2loopback.',
+        desc: 'USB hardware H.264 virtual webcam for Windows and Linux from an old Android phone (0 CPU pixel copies, <2 ms decode).',
         preview: [
           '$ python main.py --1080p --headless',
           '[ADB] forward tcp:9000 -> MediaCodec H.264 (0 copies)',
@@ -283,31 +265,46 @@ https://github.com/itsF4LCON
       const ledger = document.getElementById('projectLedger');
       const cur = PROJECTS.find(p => p.id === selectedId) || PROJECTS[0];
 
-      ledger.innerHTML = PROJECTS.map(p => `
-        <button type="button" data-id="${p.id}" class="ledger-row ${p.id === cur.id ? 'is-selected' : ''}">
-          <span class="flex items-baseline gap-3 min-w-0">
-            <span class="font-mono text-[10px] ledger-muted text-[#7a7872]">${p.num}</span>
+      if (!ledger.children.length) {
+        ledger.innerHTML = PROJECTS.map(p => `
+          <button type="button" data-id="${p.id}" aria-pressed="${p.id === cur.id}" class="ledger-row ${p.id === cur.id ? 'is-selected' : ''}">
             <span class="font-medium text-sm truncate">${escapeHTML(p.name)}</span>
-          </span>
-          <span class="font-mono text-[10px] uppercase tracking-wider ledger-muted text-[#7a7872] shrink-0">${escapeHTML(p.lang)}</span>
-        </button>
-      `).join('');
+            <span class="font-mono text-[10px] uppercase tracking-wider ledger-muted text-[#7a7872] shrink-0">${escapeHTML(p.lang)}</span>
+          </button>
+        `).join('');
 
-      ledger.querySelectorAll('[data-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        ledger.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-id]');
+          if (!btn) return;
           selectedId = btn.dataset.id;
           renderLedger();
           if (window.innerWidth < 1024) {
             document.getElementById('dossierPane')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
-      });
 
-      document.getElementById('dossierIndex').textContent = `ENTRY ${cur.num} // ${cur.category.toUpperCase()}`;
-      document.getElementById('dossierLang').textContent = cur.lang;
+        ledger.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+          const btns = [...ledger.querySelectorAll('[data-id]')];
+          const i = btns.indexOf(document.activeElement);
+          if (i === -1) return;
+          e.preventDefault();
+          const next = btns[(i + (e.key === 'ArrowDown' ? 1 : btns.length - 1)) % btns.length];
+          next.focus();
+          selectedId = next.dataset.id;
+          renderLedger();
+        });
+      } else {
+        ledger.querySelectorAll('[data-id]').forEach(btn => {
+          const active = btn.dataset.id === cur.id;
+          btn.classList.toggle('is-selected', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      document.getElementById('dossierCategory').textContent = cur.category;
       document.getElementById('dossierTitle').textContent = cur.name;
       document.getElementById('dossierDesc').textContent = cur.desc;
-      document.getElementById('dossierDetail').textContent = cur.detail;
       document.getElementById('dossierStack').textContent = cur.stack;
 
       const prev = document.getElementById('dossierPreview');
@@ -346,12 +343,16 @@ https://github.com/itsF4LCON
         out.append(strong, p);
       };
 
+      let scanning = false;
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (scanning) return;
         let url = input.value.trim();
         if (!url) return;
         if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-        btn.disabled = true;
+        scanning = true;
+        btn.setAttribute('aria-busy', 'true');
+        btn.classList.add('opacity-50');
         btn.textContent = 'Scanning...';
         const started = performance.now();
         try {
@@ -372,7 +373,9 @@ https://github.com/itsF4LCON
         } catch (err) {
           show('info', 'ERR_CONNECTION', 'Could not reach the aps API.');
         } finally {
-          btn.disabled = false;
+          scanning = false;
+          btn.removeAttribute('aria-busy');
+          btn.classList.remove('opacity-50');
           btn.textContent = 'Scan URL';
         }
       });
