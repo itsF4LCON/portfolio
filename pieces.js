@@ -1,5 +1,5 @@
 (() => {
-  const DESKTOP_BP = 1024;
+  const DESKTOP_BP = 1200;
   let topZ = 35;
 
   function initDraggablePiece(el) {
@@ -18,9 +18,23 @@
       return window.innerWidth >= DESKTOP_BP;
     }
 
+    function syncHandleState() {
+      if (handle.tagName === 'BUTTON') {
+        handle.disabled = !isDesktop();
+      }
+    }
+
     function bringToFront() {
       topZ += 1;
       el.style.zIndex = String(topZ);
+    }
+
+    function resetPosition() {
+      el.style.left = '';
+      el.style.top = '';
+      el.style.right = '';
+      el.style.bottom = '';
+      el.classList.remove('is-floating', 'is-dragging', 'is-moved');
     }
 
     function clampPosition(left, top) {
@@ -46,7 +60,8 @@
     handle.addEventListener('pointerdown', (e) => {
       if (!isDesktop()) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      if (e.target.closest('button, a, input, select')) return;
+      if (e.target.closest('a, input, select')) return;
+      if (e.target.closest('button') && e.target.closest('button') !== handle) return;
 
       e.preventDefault();
       bringToFront();
@@ -96,24 +111,47 @@
     // Double-click header bar snaps piece back to its default resting spot
     handle.addEventListener('dblclick', () => {
       if (!isDesktop()) return;
-      el.style.left = '';
-      el.style.top = '';
-      el.style.right = '';
-      el.style.bottom = '';
-      el.classList.remove('is-floating', 'is-moved');
+      resetPosition();
+    });
+
+    // Keyboard movement: Arrow keys move piece, Enter/Space/Escape resets position
+    handle.addEventListener('keydown', (e) => {
+      if (!isDesktop()) return;
+      const step = e.shiftKey ? 40 : 16;
+      const deltas = {
+        ArrowLeft: [-step, 0],
+        ArrowRight: [step, 0],
+        ArrowUp: [0, -step],
+        ArrowDown: [0, step]
+      };
+      if (e.key in deltas) {
+        e.preventDefault();
+        bringToFront();
+        const deskRect = desk.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const [dx, dy] = deltas[e.key];
+        const next = clampPosition(elRect.left - deskRect.left + dx, elRect.top - deskRect.top + dy);
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+        el.style.left = `${next.left}px`;
+        el.style.top = `${next.top}px`;
+        el.classList.add('is-floating', 'is-moved');
+      } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+        e.preventDefault();
+        resetPosition();
+      }
     });
 
     el.addEventListener('pointerdown', () => {
       if (isDesktop()) bringToFront();
     });
 
+    syncHandleState();
+
     window.addEventListener('resize', () => {
+      syncHandleState();
       if (!isDesktop()) {
-        el.style.left = '';
-        el.style.top = '';
-        el.style.right = '';
-        el.style.bottom = '';
-        el.classList.remove('is-floating', 'is-dragging', 'is-moved');
+        resetPosition();
       } else if (el.classList.contains('is-moved')) {
         const curLeft = parseFloat(el.style.left) || 0;
         const curTop = parseFloat(el.style.top) || 0;
