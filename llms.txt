@@ -28,5 +28,6 @@
 ## Open Source
 - [Open Source Ledger](https://xivlabs.tech/oss): 42+ merged pull requests across Rust repositories, including 40+ merged PRs in PhotoCraft (credited in v0.7.0, v0.8.2, and v0.9.0), plus contributions to nushell, ruxen, and rfd.
 
-## Recognition
+## Recognition & Games
 - **Left Behind: The Case** (Godot 4): 2nd Place Overall (#1 Innovative use of Theme, #1 "I wish this was a full game") at Auckland Games Week's Jam Jar 2026 (48-hour game jam). https://itsf4lcon.itch.io/left-behind-the-case
+- **TURN IT UP!** (Godot 4): Hand-drawn rhythm-stealth game built for The MFG Gambler's Jam. https://itsf4lcon.itch.io/turn-it-up (Repo: https://github.com/itsF4LCON/TIU)
