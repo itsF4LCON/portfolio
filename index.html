@@ -31,13 +31,13 @@ https://github.com/itsF4LCON
       max-width: 248px;
       perspective: 800px;
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 1200px) {
       .paper-pieces-tray .paper-piece--ad {
         position: absolute;
-        top: 205px;
-        left: max(-260px, calc((1240px - 100vw) * 0.5 + 16px));
+        top: 28px;
+        left: -196px;
         right: auto;
-        width: 228px;
+        width: 184px;
         max-width: none;
         margin: 0;
         transform: none;
@@ -46,9 +46,17 @@ https://github.com/itsF4LCON
         transform: none;
       }
     }
-    @media (min-width: 1360px) {
+    @media (min-width: 1440px) {
       .paper-pieces-tray .paper-piece--ad {
-        left: max(-268px, calc((1240px - 100vw) * 0.5 + 16px));
+        top: 36px;
+        left: -232px;
+        width: 216px;
+      }
+    }
+    @media (min-width: 1760px) {
+      .paper-pieces-tray .paper-piece--ad {
+        top: 48px;
+        left: -256px;
         width: 236px;
       }
     }
@@ -125,13 +133,13 @@ https://github.com/itsF4LCON
       max-width: 196px;
       perspective: 800px;
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 1200px) {
       .paper-pieces-tray .paper-piece--album {
         position: absolute;
-        top: 22px;
-        right: max(-208px, calc((1240px - 100vw) * 0.5 + 16px));
+        top: 24px;
+        right: -168px;
         left: auto;
-        width: 176px;
+        width: 156px;
         max-width: none;
         margin: 0;
         transform: none;
@@ -140,9 +148,15 @@ https://github.com/itsF4LCON
         transform: none;
       }
     }
-    @media (min-width: 1360px) {
+    @media (min-width: 1440px) {
       .paper-pieces-tray .paper-piece--album {
-        right: max(-216px, calc((1240px - 100vw) * 0.5 + 16px));
+        right: -188px;
+        width: 172px;
+      }
+    }
+    @media (min-width: 1760px) {
+      .paper-pieces-tray .paper-piece--album {
+        right: -204px;
         width: 184px;
       }
     }
@@ -210,6 +224,7 @@ https://github.com/itsF4LCON
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
   <div class="mist-backdrop flex flex-col justify-center">
     <div class="paper-desk">
@@ -219,7 +234,7 @@ https://github.com/itsF4LCON
 
       <header class="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-8">
         <div class="flex items-center justify-between sm:justify-start gap-2.5">
-          <a href="./index.html" class="mono-btn is-active">F4LCON</a>
+          <a href="./index.html" class="mono-btn is-active" aria-current="page">F4LCON</a>
         </div>
 
         <nav class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Main">
@@ -233,7 +248,7 @@ https://github.com/itsF4LCON
 
       <div id="mobileInkSlot" class="h-44 sm:h-48 md:hidden" aria-hidden="true"></div>
 
-      <section class="relative z-20 flex-grow grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 px-4 sm:px-8 md:px-12 py-4 sm:py-6">
+      <section id="main-content" class="relative z-20 flex-grow grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 px-4 sm:px-8 md:px-12 py-4 sm:py-6">
 
         <article class="md:col-span-4 md:self-start flex items-start gap-4 md:block md:max-w-[260px] md:space-y-3">
           <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="dither-thumb block" title="F4LCON on GitHub" aria-label="Visit F4LCON on GitHub">
@@ -250,7 +265,7 @@ https://github.com/itsF4LCON
 
         <div class="md:col-span-4 flex flex-col justify-end items-stretch md:items-center gap-7 md:gap-10">
           <article class="flex items-start gap-4 md:block md:max-w-[260px] md:space-y-3 md:mt-48">
-            <button type="button" id="pokeToggle" class="dither-thumb pixel-art cursor-pointer group" title="Click to switch between Scrafty & Zekrom">
+            <button type="button" id="pokeToggle" class="dither-thumb pixel-art cursor-pointer group" title="Click to switch between Scrafty & Zekrom" aria-label="Switch Pokémon sprite: currently Scrafty">
               <img id="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/560.png" alt="Scrafty Gen V sprite">
             </button>
             <div class="space-y-1.5 min-w-0">
@@ -268,7 +283,7 @@ https://github.com/itsF4LCON
 
         <div class="md:col-span-4 flex flex-col justify-between items-stretch md:items-end gap-7 md:gap-10">
           <article class="flex items-start gap-4 md:block md:max-w-[255px] md:space-y-3 md:mt-8">
-            <a href="./projects.html" class="dither-thumb block">
+            <a href="./projects.html" class="dither-thumb block" aria-label="Open Projects ledger">
               <img src="https://img.itch.zone/aW1nLzMwMzE2MDQ5LnBuZw==/original/DG9TAZ.png" alt="Left Behind: The Case cover art">
             </a>
             <div class="space-y-1.5 min-w-0">
@@ -284,7 +299,7 @@ https://github.com/itsF4LCON
           </article>
 
           <article class="flex items-start gap-4 md:block md:max-w-[255px] md:space-y-3">
-            <a href="./oss.html" class="dither-thumb block">
+            <a href="./oss.html" class="dither-thumb block" aria-label="View Open Source contributions">
               <img src="./assets/dean-blunt.jpg" alt="Dean Blunt — ZUSHI">
             </a>
             <div class="space-y-1.5 min-w-0">
@@ -330,13 +345,13 @@ https://github.com/itsF4LCON
       <div class="paper-pieces-tray" aria-label="Desk pieces">
         <aside class="paper-piece paper-piece--ad" data-draggable data-piece-id="parents-ad" aria-label="Classified ad for perbal-belibaste.com">
           <div class="ad-sheet">
-            <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+            <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Perbal / Bélibaste card (arrow keys to move, Enter to reset)">
               <span class="inline-flex items-center gap-1.5 min-w-0">
                 <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
                 <span class="truncate text-[#141413]">PERBAL / BÉLIBASTE</span>
               </span>
               <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-            </div>
+            </button>
             <button type="button" id="adFlyBtn" class="w-full text-left p-3 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer block space-y-1.5">
               <div class="font-editorial text-xl leading-tight text-[#141413]">perbal / bélibaste</div>
               <p class="text-[11px] leading-snug text-[#3f3e3b] font-light">
@@ -372,13 +387,13 @@ https://github.com/itsF4LCON
 
         <aside class="paper-piece paper-piece--album" data-draggable data-piece-id="dosenboden-ad" aria-label="Album ad for dosenboden on SoundCloud">
           <div class="album-sheet">
-            <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+            <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Dosenboden album card (arrow keys to move, Enter to reset)">
               <span class="inline-flex items-center gap-1.5 min-w-0">
                 <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
                 <span class="truncate text-[#141413]">DOSENBODEN</span>
               </span>
               <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-            </div>
+            </button>
             <button type="button" id="albumVinylBtn" class="group w-full text-left p-2 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer block space-y-1.5">
               <div class="w-full aspect-square border border-[#d9d5cb] bg-[#ece9e1] overflow-hidden">
                 <img src="./assets/dosenboden.jpg" alt="Dosenboden — Im The Fish In A Tank cover art" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
@@ -423,15 +438,17 @@ https://github.com/itsF4LCON
           </div>
         </aside>
         <aside class="paper-piece paper-piece--court" data-draggable data-piece-id="half-court" aria-label="Draggable half-court basketball piece">
-          <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+          <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Half Court piece (arrow keys to move, Enter to reset)">
             <span class="inline-flex items-center gap-2 min-w-0">
               <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <span class="truncate text-[#141413]">PIECE-001 — HALF COURT</span>
             </span>
             <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-          </div>
+          </button>
           <div class="p-2 bg-[#fbfaf7]">
-            <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" title="Click court to take a shot"></canvas>
+            <button type="button" id="courtShootBtn" class="court-shoot-btn" title="Take a shot" aria-label="Take a basketball shot">
+              <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" aria-hidden="true"></canvas>
+            </button>
           </div>
           <div class="paper-piece-foot">
             <span>3V0 SHOOTAROUND · TAP TO SHOOT</span>
@@ -440,13 +457,13 @@ https://github.com/itsF4LCON
         </aside>
 
         <aside class="paper-piece paper-piece--pikachu" data-draggable data-piece-id="pikachu-felt-hat" aria-label="Draggable Pikachu with Grey Felt Hat card piece">
-          <div class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset">
+          <button type="button" class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset" aria-label="Move Pikachu card piece (arrow keys to move, Enter to reset)">
             <span class="inline-flex items-center gap-2 min-w-0">
               <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <span class="truncate text-[#141413]">PIECE-002 — SVP 085</span>
             </span>
             <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-          </div>
+          </button>
           <div class="p-2.5 bg-[#fbfaf7]">
             <div class="tcg-card-wrap" data-tilt-card>
               <img src="https://images.pokemontcg.io/svp/85_hires.png" alt="Pikachu with Grey Felt Hat (SVP EN 085) Pokémon promo card" loading="lazy" decoding="async">
@@ -668,6 +685,7 @@ https://github.com/itsF4LCON
         img.src = mons[idx].src;
         img.alt = mons[idx].alt;
         label.textContent = mons[idx].name;
+        btn.setAttribute('aria-label', `Switch Pokémon sprite: currently ${idx === 0 ? 'Scrafty' : 'Zekrom'}`);
       });
     })();
   </script>

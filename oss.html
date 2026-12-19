@@ -74,61 +74,10 @@ https://github.com/itsF4LCON
       background: #141413;
       border-color: #141413;
     }
-    .paper-pieces-tray .paper-piece--swatches {
-      width: 100%;
-      max-width: 248px;
-    }
-    .paper-pieces-tray .paper-piece--heatmap {
-      width: 100%;
-      max-width: 268px;
-    }
-    @media (min-width: 1024px) {
-      .paper-pieces-tray .paper-piece--swatches {
-        position: absolute;
-        top: 120px;
-        right: -28px;
-        width: 224px;
-        max-width: none;
-        margin: 0;
-        transform: rotate(1.15deg);
-      }
-      .paper-pieces-tray .paper-piece--swatches.is-moved {
-        transform: rotate(0deg);
-      }
-      .paper-pieces-tray .paper-piece--heatmap {
-        position: absolute;
-        bottom: 58px;
-        left: -26px;
-        width: 244px;
-        max-width: none;
-        margin: 0;
-        transform: rotate(-1.2deg);
-      }
-      .paper-pieces-tray .paper-piece--heatmap.is-moved {
-        transform: rotate(0deg);
-      }
-    }
-    @media (min-width: 1360px) {
-      .paper-pieces-tray .paper-piece--swatches {
-        right: -82px;
-        width: 236px;
-      }
-      .paper-pieces-tray .paper-piece--heatmap {
-        left: -78px;
-        width: 256px;
-      }
-    }
-    @media (min-width: 1520px) {
-      .paper-pieces-tray .paper-piece--swatches {
-        right: -116px;
-      }
-      .paper-pieces-tray .paper-piece--heatmap {
-        left: -108px;
-      }
-    }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <div class="mist-backdrop flex flex-col justify-center">
     <div class="paper-desk">
       <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
@@ -138,13 +87,13 @@ https://github.com/itsF4LCON
         <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
           <a href="./projects.html" class="mono-btn">Projects &gt;</a>
           <a href="./research.html" class="mono-btn">Research &gt;</a>
-          <a href="./oss.html" class="mono-btn is-active">Open Source</a>
+          <a href="./oss.html" class="mono-btn is-active" aria-current="page">Open Source</a>
           <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
           <a href="./resume.html" class="mono-btn">Resume &gt;</a>
         </nav>
       </header>
 
-      <div class="p-6 sm:p-10 space-y-10 flex-grow">
+      <div id="main-content" class="p-6 sm:p-10 space-y-10 flex-grow">
 
         <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="max-w-2xl space-y-2.5">
@@ -255,13 +204,13 @@ https://github.com/itsF4LCON
 
     <div class="paper-pieces-tray" aria-label="Desk pieces">
       <aside class="paper-piece paper-piece--swatches" data-draggable data-piece-id="oss-swatches" aria-label="Draggable PhotoCraft color swatches piece">
-        <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+        <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Swatches piece (arrow keys to move, Enter to reset)">
           <span class="inline-flex items-center gap-2 min-w-0">
             <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="truncate text-[#141413]">PIECE-003 — SWATCHES</span>
           </span>
           <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-        </div>
+        </button>
         <div class="p-2.5 bg-[#fbfaf7] space-y-2.5">
           <div class="flex items-center gap-2.5 border border-[#e2dfd7] bg-[#f4f2ec]/70 p-1.5">
             <span id="swatchPreview" class="w-7 h-7 shrink-0 border border-[#141413]/20" style="background:#c2410c;"></span>
@@ -279,13 +228,13 @@ https://github.com/itsF4LCON
       </aside>
 
       <aside class="paper-piece paper-piece--heatmap" data-draggable data-piece-id="oss-heatmap" aria-label="Draggable GitHub contribution heatmap piece">
-        <div class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset">
+        <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Green Squares heatmap piece (arrow keys to move, Enter to reset)">
           <span class="inline-flex items-center gap-2 min-w-0">
             <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="truncate text-[#141413]">PIECE-004 — GREEN SQUARES</span>
           </span>
           <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-        </div>
+        </button>
         <div class="p-2.5 bg-[#fbfaf7] space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[9px] uppercase tracking-wider text-[#7a7872]">LAST 14 WEEKS</span>
@@ -439,25 +388,45 @@ https://github.com/itsF4LCON
     function renderLedger() {
       const el = document.getElementById('repoLedger');
       if (!el) return;
-      el.innerHTML = REPOS.map((r, idx) => {
+      if (!el.children.length) {
+        el.innerHTML = REPOS.map((r, idx) => {
+          const active = r.key === activeRepoKey;
+          const c = repoCounts(r);
+          const stars = starMap[r.slug] || r.fallbackStars;
+          const summary = c.review
+            ? (c.merged ? `${c.merged} merged · ${c.review} review` : `${c.review} in review`)
+            : `${c.merged} merged`;
+          return `
+            <button type="button" data-repo="${r.key}" role="tab" aria-selected="${active}" class="oss-repo-row ${active ? 'is-active' : ''}">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#7a7872]">
+                <span>0${idx + 1}</span>
+                <span data-role="stars">${escapeHTML(stars)}</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2 mt-1">
+                <span class="font-editorial text-2xl text-[#141413] leading-tight">${escapeHTML(r.name)}</span>
+                <span data-role="summary" class="font-mono text-[10px] text-[#7a7872]">${summary}</span>
+              </div>
+            </button>`;
+        }).join('');
+        return;
+      }
+
+      REPOS.forEach((r) => {
+        const btn = el.querySelector(`[data-repo="${r.key}"]`);
+        if (!btn) return;
         const active = r.key === activeRepoKey;
         const c = repoCounts(r);
         const stars = starMap[r.slug] || r.fallbackStars;
         const summary = c.review
           ? (c.merged ? `${c.merged} merged · ${c.review} review` : `${c.review} in review`)
           : `${c.merged} merged`;
-        return `
-          <button type="button" data-repo="${r.key}" role="tab" aria-selected="${active}" class="oss-repo-row ${active ? 'is-active' : ''}">
-            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#7a7872]">
-              <span>0${idx + 1}</span>
-              <span>${escapeHTML(stars)}</span>
-            </div>
-            <div class="flex items-baseline justify-between gap-2 mt-1">
-              <span class="font-editorial text-2xl text-[#141413] leading-tight">${escapeHTML(r.name)}</span>
-              <span class="font-mono text-[10px] text-[#7a7872]">${summary}</span>
-            </div>
-          </button>`;
-      }).join('');
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+        const starsEl = btn.querySelector('[data-role="stars"]');
+        const summaryEl = btn.querySelector('[data-role="summary"]');
+        if (starsEl) starsEl.textContent = stars;
+        if (summaryEl) summaryEl.textContent = summary;
+      });
     }
 
     function renderDetail() {
@@ -487,9 +456,20 @@ https://github.com/itsF4LCON
           ['review', `In Review (${c.review})`],
           ['all', `All (${c.total})`]
         ];
-        filtersEl.innerHTML = filters.map(([key, label]) => `
-          <button type="button" data-filter="${key}" role="tab" aria-selected="${activeFilter === key}" class="oss-filter-btn ${activeFilter === key ? 'is-active' : ''}">${label}</button>
-        `).join('');
+        if (!filtersEl.children.length) {
+          filtersEl.innerHTML = filters.map(([key, label]) => `
+            <button type="button" data-filter="${key}" role="tab" aria-selected="${activeFilter === key}" class="oss-filter-btn ${activeFilter === key ? 'is-active' : ''}">${label}</button>
+          `).join('');
+        } else {
+          filters.forEach(([key, label]) => {
+            const btn = filtersEl.querySelector(`[data-filter="${key}"]`);
+            if (!btn) return;
+            const active = activeFilter === key;
+            btn.textContent = label;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+        }
       } else {
         releasesEl.classList.add('hidden');
         filtersEl.classList.add('hidden');
@@ -530,10 +510,35 @@ https://github.com/itsF4LCON
       renderDetail();
     });
 
+    document.getElementById('repoLedger')?.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const btns = [...e.currentTarget.querySelectorAll('[data-repo]')];
+      const i = btns.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      const next = btns[(i + (e.key === 'ArrowDown' ? 1 : btns.length - 1)) % btns.length];
+      next.focus();
+      activeRepoKey = next.dataset.repo;
+      renderLedger();
+      renderDetail();
+    });
+
     document.getElementById('patchFilters')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter]');
       if (!btn) return;
       activeFilter = btn.dataset.filter;
+      renderDetail();
+    });
+
+    document.getElementById('patchFilters')?.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const btns = [...e.currentTarget.querySelectorAll('[data-filter]')];
+      const i = btns.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      const next = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
+      next.focus();
+      activeFilter = next.dataset.filter;
       renderDetail();
     });
 
@@ -614,9 +619,12 @@ https://github.com/itsF4LCON
           nameEl.textContent = label;
           rgbEl.textContent = `${(n >> 16) & 255} · ${(n >> 8) & 255} · ${n & 255}`;
           hexEl.textContent = hex.toUpperCase();
+          grid.querySelectorAll('[data-hex]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b.dataset.hex === hex));
+          });
         };
-        grid.innerHTML = SWATCHES.map(([hex, label]) => `
-          <button type="button" data-hex="${hex}" data-label="${label}" title="${label} (${hex})"
+        grid.innerHTML = SWATCHES.map(([hex, label], i) => `
+          <button type="button" data-hex="${hex}" data-label="${label}" title="${label} (${hex})" aria-label="${label} (${hex})" aria-pressed="${i === 0}"
                   class="w-full aspect-square border border-[#141413]/15 hover:scale-110 transition-transform cursor-pointer"
                   style="background:${hex};"></button>
         `).join('');
