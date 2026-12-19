@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /links
+Disallow: /links.html
+
+Sitemap: https://xivlabs.tech/sitemap.xml
