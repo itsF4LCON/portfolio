@@ -21,7 +21,23 @@ https://github.com/itsF4LCON
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/theme.css">
-  <link rel="stylesheet" href="/tailwind.css">
+  <link rel="stylesheet" href="/tailwind.css?v=2">
+  <style>
+    .nf-code {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(5.5rem, 15vw, 10.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .nf-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -39,15 +55,15 @@ https://github.com/itsF4LCON
         </nav>
       </header>
 
-      <section id="main-content" class="p-6 sm:p-12 flex-grow flex flex-col justify-center max-w-2xl space-y-6">
-        <div class="font-mono text-xs uppercase tracking-widest text-[#c2410c]">404</div>
-        <h1 class="font-editorial text-5xl sm:text-7xl tracking-tight text-[#141413] leading-[0.98]">
-          Page not found.
-        </h1>
-        <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
-          Nothing lives at <code id="missingPath" class="font-mono text-xs bg-[#f4f2ec] border border-[#e2dfd7] px-2 py-0.5 text-[#141413] break-all">/</code>.
-        </p>
-        <div class="flex flex-wrap gap-2.5 pt-2">
+      <section id="main-content" class="p-6 sm:p-12 flex-grow flex flex-col items-center justify-center text-center space-y-6">
+        <div class="nf-code" aria-hidden="true">404</div>
+        <div class="space-y-3 max-w-lg">
+          <h1 class="nf-title">Page not found.</h1>
+          <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
+            Nothing lives at <code id="missingPath" class="font-mono text-xs bg-[#f4f2ec] border border-[#e2dfd7] px-2 py-0.5 text-[#141413] break-all">/</code>.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-2">
           <a href="/" class="mono-btn-solid">&lt;&lt; Back Home</a>
           <a href="/projects" class="mono-btn">Projects &gt;</a>
           <a href="/research" class="mono-btn">Research &gt;</a>
