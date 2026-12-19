@@ -93,58 +93,34 @@ https://github.com/itsF4LCON
   <link rel="stylesheet" href="./theme.css">
   <link rel="stylesheet" href="./tailwind.css">
   <style>
-    .paper-pieces-tray .paper-piece--ad {
-      width: 100%;
-      max-width: 248px;
+    .shelf-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #fbfaf7;
+      border: 1px solid #e2dfd7;
       perspective: 800px;
-    }
-    @media (min-width: 1200px) {
-      .paper-pieces-tray .paper-piece--ad {
-        position: absolute;
-        top: 28px;
-        left: -196px;
-        right: auto;
-        width: 184px;
-        max-width: none;
-        margin: 0;
-        transform: none;
-      }
-      .paper-pieces-tray .paper-piece--ad.is-moved {
-        transform: none;
-      }
-    }
-    @media (min-width: 1440px) {
-      .paper-pieces-tray .paper-piece--ad {
-        top: 36px;
-        left: -232px;
-        width: 216px;
-      }
-    }
-    @media (min-width: 1760px) {
-      .paper-pieces-tray .paper-piece--ad {
-        top: 48px;
-        left: -256px;
-        width: 236px;
-      }
     }
     .ad-sheet {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
       background: #fbfaf7;
       transition: opacity 0.14s ease, transform 0.22s ease;
     }
-    .paper-piece--ad.is-fold-1 .ad-sheet,
-    .paper-piece--ad.is-fold-2 .ad-sheet,
-    .paper-piece--ad.is-flying .ad-sheet {
+    .shelf-card--ad.is-fold-1 .ad-sheet,
+    .shelf-card--ad.is-fold-2 .ad-sheet,
+    .shelf-card--ad.is-flying .ad-sheet {
       opacity: 0;
       transform: scale(0.92);
       pointer-events: none;
     }
-    .paper-piece--ad.is-fold-1,
-    .paper-piece--ad.is-fold-2,
-    .paper-piece--ad.is-flying {
+    .shelf-card--ad.is-fold-1,
+    .shelf-card--ad.is-fold-2,
+    .shelf-card--ad.is-flying {
       border-color: transparent !important;
       background: transparent !important;
-      box-shadow: none !important;
     }
     .ad-origami-svg {
       position: absolute;
@@ -157,8 +133,8 @@ https://github.com/itsF4LCON
       transition: opacity 0.08s ease, transform 0.42s cubic-bezier(0.32, 0.04, 0.2, 1);
       will-change: transform, opacity;
     }
-    .paper-piece--ad.is-fold-1 .ad-origami-svg,
-    .paper-piece--ad.is-fold-2 .ad-origami-svg {
+    .shelf-card--ad.is-fold-1 .ad-origami-svg,
+    .shelf-card--ad.is-fold-2 .ad-origami-svg {
       opacity: 1;
     }
     .ad-origami-svg .fold-corner-l,
@@ -172,8 +148,8 @@ https://github.com/itsF4LCON
     .ad-origami-svg .fold-corner-r {
       transform-origin: 0% 50%;
     }
-    .paper-piece--ad.is-fold-1 .ad-origami-svg .fold-corner-l,
-    .paper-piece--ad.is-fold-1 .ad-origami-svg .fold-corner-r {
+    .shelf-card--ad.is-fold-1 .ad-origami-svg .fold-corner-l,
+    .shelf-card--ad.is-fold-1 .ad-origami-svg .fold-corner-r {
       transform: scaleX(-1);
     }
     .ad-origami-svg .plane-final {
@@ -182,70 +158,40 @@ https://github.com/itsF4LCON
       transform-origin: 50% 50%;
       transition: opacity 0.1s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .paper-piece--ad.is-fold-2 .ad-origami-svg .fold-stage-1 {
+    .shelf-card--ad.is-fold-2 .ad-origami-svg .fold-stage-1 {
       opacity: 0;
       transition: opacity 0.08s ease;
     }
-    .paper-piece--ad.is-fold-2 .ad-origami-svg .plane-final {
+    .shelf-card--ad.is-fold-2 .ad-origami-svg .plane-final {
       opacity: 1;
       transform: scale(1) rotate(-6deg);
     }
-    .paper-piece--ad.is-flying .ad-origami-svg {
+    .shelf-card--ad.is-flying .ad-origami-svg {
       opacity: 0;
       transform: translate3d(480px, -360px, 0) scale(0.32) rotate(-20deg);
     }
 
-    .paper-pieces-tray .paper-piece--album {
-      width: 100%;
-      max-width: 196px;
-      perspective: 800px;
-    }
-    @media (min-width: 1200px) {
-      .paper-pieces-tray .paper-piece--album {
-        position: absolute;
-        top: 24px;
-        right: -168px;
-        left: auto;
-        width: 156px;
-        max-width: none;
-        margin: 0;
-        transform: none;
-      }
-      .paper-pieces-tray .paper-piece--album.is-moved {
-        transform: none;
-      }
-    }
-    @media (min-width: 1440px) {
-      .paper-pieces-tray .paper-piece--album {
-        right: -188px;
-        width: 172px;
-      }
-    }
-    @media (min-width: 1760px) {
-      .paper-pieces-tray .paper-piece--album {
-        right: -204px;
-        width: 184px;
-      }
-    }
     .album-sheet {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
       background: #fbfaf7;
       transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.24s ease;
     }
-    .paper-piece--album.is-vinyl-1 .album-sheet,
-    .paper-piece--album.is-vinyl-2 .album-sheet,
-    .paper-piece--album.is-vinyl-out .album-sheet {
+    .shelf-card--album.is-vinyl-1 .album-sheet,
+    .shelf-card--album.is-vinyl-2 .album-sheet,
+    .shelf-card--album.is-vinyl-out .album-sheet {
       opacity: 0;
       transform: scale(0.84) rotate(-10deg);
       border-radius: 9999px;
       pointer-events: none;
     }
-    .paper-piece--album.is-vinyl-1,
-    .paper-piece--album.is-vinyl-2,
-    .paper-piece--album.is-vinyl-out {
+    .shelf-card--album.is-vinyl-1,
+    .shelf-card--album.is-vinyl-2,
+    .shelf-card--album.is-vinyl-out {
       border-color: transparent !important;
       background: transparent !important;
-      box-shadow: none !important;
     }
     .album-vinyl-svg {
       position: absolute;
@@ -259,16 +205,16 @@ https://github.com/itsF4LCON
       transition: opacity 0.14s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
-    .paper-piece--album.is-vinyl-1 .album-vinyl-svg,
-    .paper-piece--album.is-vinyl-2 .album-vinyl-svg {
+    .shelf-card--album.is-vinyl-1 .album-vinyl-svg,
+    .shelf-card--album.is-vinyl-2 .album-vinyl-svg {
       opacity: 1;
       transform: scale(1) rotate(0deg);
     }
     .album-vinyl-svg .vinyl-disc {
       transform-origin: 60px 60px;
     }
-    .paper-piece--album.is-vinyl-2 .album-vinyl-svg .vinyl-disc,
-    .paper-piece--album.is-vinyl-out .album-vinyl-svg .vinyl-disc {
+    .shelf-card--album.is-vinyl-2 .album-vinyl-svg .vinyl-disc,
+    .shelf-card--album.is-vinyl-out .album-vinyl-svg .vinyl-disc {
       animation: vinylSpin 0.85s linear infinite;
     }
     .album-vinyl-svg .vinyl-arm {
@@ -276,10 +222,10 @@ https://github.com/itsF4LCON
       transform: rotate(-22deg);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .paper-piece--album.is-vinyl-2 .album-vinyl-svg .vinyl-arm {
+    .shelf-card--album.is-vinyl-2 .album-vinyl-svg .vinyl-arm {
       transform: rotate(0deg);
     }
-    .paper-piece--album.is-vinyl-out .album-vinyl-svg {
+    .shelf-card--album.is-vinyl-out .album-vinyl-svg {
       opacity: 0;
       transform: translate3d(420px, -90px, 0) scale(0.42) rotate(180deg);
       transition: opacity 0.36s ease, transform 0.44s cubic-bezier(0.32, 0.04, 0.2, 1);
@@ -293,10 +239,10 @@ https://github.com/itsF4LCON
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <div class="mist-backdrop flex flex-col justify-center">
-    <div class="paper-desk">
-      <main class="paper-sheet w-full min-h-[86svh] flex flex-col justify-between relative overflow-hidden">
+  <div class="mist-backdrop">
+    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between relative">
 
+      <div class="relative min-h-[76svh] flex flex-col justify-between overflow-hidden">
       <canvas id="inkCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none" aria-hidden="true"></canvas>
 
       <header class="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-8">
@@ -380,6 +326,141 @@ https://github.com/itsF4LCON
         </div>
 
       </section>
+      </div>
+
+      <section class="relative z-20 border-t border-[#e2dfd7] bg-[#f4f2ec]/45 px-5 sm:px-8 md:px-12 py-7" aria-label="Desk shelf">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+
+          <aside class="shelf-card" aria-label="Half-court basketball">
+            <div class="paper-piece-foot border-t-0 border-b border-[#e2dfd7] bg-[#f4f2ec]/75">
+              <span class="text-[#141413]">HALF COURT</span>
+              <span id="courtScore" class="text-[#141413]">00 PTS</span>
+            </div>
+            <div class="p-3 bg-[#fbfaf7] flex-grow flex items-center justify-center">
+              <button type="button" id="courtShootBtn" class="court-shoot-btn" title="Take a shot" aria-label="Take a basketball shot">
+                <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" aria-hidden="true"></canvas>
+              </button>
+            </div>
+            <div class="paper-piece-foot">
+              <span>3V0 SHOOTAROUND</span>
+              <span>TAP TO SHOOT</span>
+            </div>
+          </aside>
+
+          <aside class="shelf-card" aria-label="Pikachu with Grey Felt Hat card">
+            <div class="paper-piece-foot border-t-0 border-b border-[#e2dfd7] bg-[#f4f2ec]/75">
+              <span class="text-[#141413]">SVP 085</span>
+              <span>OWNED</span>
+            </div>
+            <div class="p-3 bg-[#fbfaf7] flex-grow flex items-center justify-center">
+              <div class="tcg-card-wrap max-w-[168px] mx-auto" data-tilt-card>
+                <img src="https://images.pokemontcg.io/svp/85_hires.png" alt="Pikachu with Grey Felt Hat (SVP EN 085) Pokémon promo card" loading="lazy" decoding="async">
+                <div class="tcg-glare" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="paper-piece-foot">
+              <span>GREY FELT HAT · VAN GOGH</span>
+            </div>
+          </aside>
+
+          <aside class="shelf-card shelf-card--album" data-nosnippet aria-label="Album ad for dosenboden on SoundCloud">
+            <div class="album-sheet">
+              <div class="paper-piece-foot border-t-0 border-b border-[#e2dfd7] bg-[#f4f2ec]/75">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
+                  <span class="text-[#141413]">DOSENBODEN</span>
+                </span>
+                <span>OUT ~1 MO</span>
+              </div>
+              <button type="button" id="albumVinylBtn" class="group w-full flex-grow text-left p-3 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer flex flex-col justify-between gap-2.5">
+                <div class="w-full max-w-[184px] mx-auto aspect-square border border-[#d9d5cb] bg-[#ece9e1] overflow-hidden">
+                  <img src="./assets/dosenboden.jpg" alt="Dosenboden — Im The Fish In A Tank cover art" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                </div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-editorial text-xl leading-none text-[#141413]">dosenboden</span>
+                  <span class="font-mono text-[9px] uppercase tracking-wider text-[#c2410c] shrink-0">spin →</span>
+                </div>
+              </button>
+              <div class="paper-piece-foot">
+                <span>SOUNDCLOUD</span>
+                <span class="text-[#141413]">LISTEN ↗</span>
+              </div>
+            </div>
+
+            <div class="album-vinyl-svg" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="w-36 h-36 drop-shadow-lg">
+                <defs>
+                  <clipPath id="vinylLabelClip">
+                    <circle cx="60" cy="60" r="19"/>
+                  </clipPath>
+                </defs>
+                <g class="vinyl-disc">
+                  <circle cx="60" cy="60" r="50" fill="#141413" stroke="#2c2b28" stroke-width="1.5"/>
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#262523" stroke-width="0.9"/>
+                  <circle cx="60" cy="60" r="38" fill="none" stroke="#2c2b28" stroke-width="0.8"/>
+                  <circle cx="60" cy="60" r="32" fill="none" stroke="#232220" stroke-width="0.9"/>
+                  <circle cx="60" cy="60" r="26" fill="none" stroke="#2c2b28" stroke-width="0.8"/>
+                  <path d="M 26 32 A 45 45 0 0 1 56 15" fill="none" stroke="rgba(251,250,247,0.22)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 94 88 A 45 45 0 0 1 64 105" fill="none" stroke="rgba(251,250,247,0.16)" stroke-width="2.5" stroke-linecap="round"/>
+                  <image href="./assets/dosenboden.jpg" x="41" y="41" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#vinylLabelClip)"/>
+                  <circle cx="60" cy="60" r="19" fill="none" stroke="#141413" stroke-width="1.4"/>
+                  <circle cx="60" cy="60" r="3.4" fill="#fbfaf7" stroke="#141413" stroke-width="1"/>
+                </g>
+                <g class="vinyl-arm">
+                  <circle cx="102" cy="22" r="5" fill="#e2dfd7" stroke="#141413" stroke-width="1.4"/>
+                  <line x1="102" y1="22" x2="86" y2="62" stroke="#fbfaf7" stroke-width="2.2" stroke-linecap="round"/>
+                  <line x1="102" y1="22" x2="86" y2="62" stroke="#141413" stroke-width="1.1" stroke-linecap="round"/>
+                  <rect x="81.5" y="60" width="6.5" height="9" rx="1" transform="rotate(22 84.7 64.5)" fill="#141413" stroke="#fbfaf7" stroke-width="0.8"/>
+                </g>
+              </svg>
+            </div>
+          </aside>
+
+          <aside class="shelf-card shelf-card--ad" data-nosnippet aria-label="Classified ad for perbal-belibaste.com">
+            <div class="ad-sheet">
+              <div class="paper-piece-foot border-t-0 border-b border-[#e2dfd7] bg-[#f4f2ec]/75">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
+                  <span class="text-[#141413]">PERBAL / BÉLIBASTE</span>
+                </span>
+              </div>
+              <button type="button" id="adFlyBtn" class="w-full flex-grow text-left p-4 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="font-editorial text-2xl leading-tight text-[#141413]">perbal / bélibaste</div>
+                  <p class="text-xs leading-relaxed text-[#3f3e3b] font-light">
+                    my parents wanted ad space on my site ;) sculpture, installation &amp; art made by them.
+                  </p>
+                </div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-[#c2410c]">
+                  fold &amp; visit →
+                </div>
+              </button>
+              <div class="paper-piece-foot">
+                <span>SPONSORED</span>
+                <span class="text-[#141413]">PERBAL-BELIBASTE.COM</span>
+              </div>
+            </div>
+
+            <div class="ad-origami-svg" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="w-32 h-32 drop-shadow-lg">
+                <g class="fold-stage-1">
+                  <polygon points="22,16 98,16 98,104 22,104" fill="#fbfaf7" stroke="#141413" stroke-width="1.6"/>
+                  <line x1="60" y1="16" x2="60" y2="104" stroke="#d4d1c9" stroke-width="1" stroke-dasharray="3 3"/>
+                  <polygon class="fold-corner-l" points="22,16 60,16 22,58" fill="#e2dfd7" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
+                  <polygon class="fold-corner-r" points="60,16 98,16 98,58" fill="#f4f2ec" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
+                </g>
+                <g class="plane-final">
+                  <polygon points="10,48 110,18 46,66" fill="#fbfaf7" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
+                  <polygon points="46,66 110,18 82,92 58,74" fill="#f4f2ec" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
+                  <polygon points="46,66 110,18 58,74 52,92" fill="#d4d1c9" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/>
+                  <polygon points="58,74 68,81 52,92" fill="#b8b3a8" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+          </aside>
+
+        </div>
+      </section>
 
       <footer class="relative z-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] bg-[#fbfaf7]/90 font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
         <span class="text-[#141413] font-medium">RAN GEERTS / F4LCON / 2026</span>
@@ -402,148 +483,7 @@ https://github.com/itsF4LCON
         </div>
       </footer>
 
-      </main>
-
-      <div class="paper-pieces-hint" aria-hidden="true">
-        <span>Desk pieces</span>
-        <span>Swipe →</span>
-      </div>
-
-      <div class="paper-pieces-tray" aria-label="Desk pieces">
-        <aside class="paper-piece paper-piece--ad" data-draggable data-piece-id="parents-ad" data-nosnippet aria-label="Classified ad for perbal-belibaste.com">
-          <div class="ad-sheet">
-            <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Perbal / Bélibaste card (arrow keys to move, Enter to reset)">
-              <span class="inline-flex items-center gap-1.5 min-w-0">
-                <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
-                <span class="truncate text-[#141413]">PERBAL / BÉLIBASTE</span>
-              </span>
-              <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-            </button>
-            <button type="button" id="adFlyBtn" class="w-full text-left p-3 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer block space-y-1.5">
-              <div class="font-editorial text-xl leading-tight text-[#141413]">perbal / bélibaste</div>
-              <p class="text-[11px] leading-snug text-[#3f3e3b] font-light">
-                my parents wanted ad space on my site ;) sculpture, installation &amp; art made by them.
-              </p>
-              <div class="font-mono text-[9px] uppercase tracking-wider text-[#c2410c] pt-0.5">
-                fold &amp; visit →
-              </div>
-            </button>
-            <div class="paper-piece-foot">
-              <span>SPONSORED</span>
-              <span class="text-[#141413]">PERBAL-BELIBASTE.COM</span>
-            </div>
-          </div>
-
-          <div class="ad-origami-svg" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="w-32 h-32 drop-shadow-lg">
-              <g class="fold-stage-1">
-                <polygon points="22,16 98,16 98,104 22,104" fill="#fbfaf7" stroke="#141413" stroke-width="1.6"/>
-                <line x1="60" y1="16" x2="60" y2="104" stroke="#d4d1c9" stroke-width="1" stroke-dasharray="3 3"/>
-                <polygon class="fold-corner-l" points="22,16 60,16 22,58" fill="#e2dfd7" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
-                <polygon class="fold-corner-r" points="60,16 98,16 98,58" fill="#f4f2ec" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
-              </g>
-              <g class="plane-final">
-                <polygon points="10,48 110,18 46,66" fill="#fbfaf7" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
-                <polygon points="46,66 110,18 82,92 58,74" fill="#f4f2ec" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
-                <polygon points="46,66 110,18 58,74 52,92" fill="#d4d1c9" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/>
-                <polygon points="58,74 68,81 52,92" fill="#b8b3a8" stroke="#141413" stroke-width="1.4" stroke-linejoin="round"/>
-              </g>
-            </svg>
-          </div>
-        </aside>
-
-        <aside class="paper-piece paper-piece--album" data-draggable data-piece-id="dosenboden-ad" data-nosnippet aria-label="Album ad for dosenboden on SoundCloud">
-          <div class="album-sheet">
-            <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Dosenboden album card (arrow keys to move, Enter to reset)">
-              <span class="inline-flex items-center gap-1.5 min-w-0">
-                <span class="bg-[#141413] text-[#fbfaf7] px-1 py-px text-[8px] font-bold tracking-widest">AD</span>
-                <span class="truncate text-[#141413]">DOSENBODEN</span>
-              </span>
-              <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-            </button>
-            <button type="button" id="albumVinylBtn" class="group w-full text-left p-2 bg-[#fbfaf7] hover:bg-[#f4f2ec] transition-colors cursor-pointer block space-y-1.5">
-              <div class="w-full aspect-square border border-[#d9d5cb] bg-[#ece9e1] overflow-hidden">
-                <img src="./assets/dosenboden.jpg" alt="Dosenboden — Im The Fish In A Tank cover art" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
-              </div>
-              <div class="flex items-baseline justify-between gap-1.5">
-                <span class="font-editorial text-base leading-none text-[#141413]">dosenboden</span>
-                <span class="font-mono text-[8.5px] uppercase tracking-wider text-[#c2410c] shrink-0">spin →</span>
-              </div>
-            </button>
-            <div class="paper-piece-foot">
-              <span>OUT ~1 MO</span>
-              <span class="text-[#141413]">SOUNDCLOUD</span>
-            </div>
-          </div>
-
-          <div class="album-vinyl-svg" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="w-36 h-36 drop-shadow-lg">
-              <defs>
-                <clipPath id="vinylLabelClip">
-                  <circle cx="60" cy="60" r="19"/>
-                </clipPath>
-              </defs>
-              <g class="vinyl-disc">
-                <circle cx="60" cy="60" r="50" fill="#141413" stroke="#2c2b28" stroke-width="1.5"/>
-                <circle cx="60" cy="60" r="44" fill="none" stroke="#262523" stroke-width="0.9"/>
-                <circle cx="60" cy="60" r="38" fill="none" stroke="#2c2b28" stroke-width="0.8"/>
-                <circle cx="60" cy="60" r="32" fill="none" stroke="#232220" stroke-width="0.9"/>
-                <circle cx="60" cy="60" r="26" fill="none" stroke="#2c2b28" stroke-width="0.8"/>
-                <path d="M 26 32 A 45 45 0 0 1 56 15" fill="none" stroke="rgba(251,250,247,0.22)" stroke-width="3" stroke-linecap="round"/>
-                <path d="M 94 88 A 45 45 0 0 1 64 105" fill="none" stroke="rgba(251,250,247,0.16)" stroke-width="2.5" stroke-linecap="round"/>
-                <image href="./assets/dosenboden.jpg" x="41" y="41" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#vinylLabelClip)"/>
-                <circle cx="60" cy="60" r="19" fill="none" stroke="#141413" stroke-width="1.4"/>
-                <circle cx="60" cy="60" r="3.4" fill="#fbfaf7" stroke="#141413" stroke-width="1"/>
-              </g>
-              <g class="vinyl-arm">
-                <circle cx="102" cy="22" r="5" fill="#e2dfd7" stroke="#141413" stroke-width="1.4"/>
-                <line x1="102" y1="22" x2="86" y2="62" stroke="#fbfaf7" stroke-width="2.2" stroke-linecap="round"/>
-                <line x1="102" y1="22" x2="86" y2="62" stroke="#141413" stroke-width="1.1" stroke-linecap="round"/>
-                <rect x="81.5" y="60" width="6.5" height="9" rx="1" transform="rotate(22 84.7 64.5)" fill="#141413" stroke="#fbfaf7" stroke-width="0.8"/>
-              </g>
-            </svg>
-          </div>
-        </aside>
-        <aside class="paper-piece paper-piece--court" data-draggable data-piece-id="half-court" aria-label="Draggable half-court basketball piece">
-          <button type="button" class="paper-piece-bar" data-drag-handle title="Drag to move · Double-click to reset" aria-label="Move Half Court piece (arrow keys to move, Enter to reset)">
-            <span class="inline-flex items-center gap-2 min-w-0">
-              <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="truncate text-[#141413]">PIECE-001 — HALF COURT</span>
-            </span>
-            <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-          </button>
-          <div class="p-2 bg-[#fbfaf7]">
-            <button type="button" id="courtShootBtn" class="court-shoot-btn" title="Take a shot" aria-label="Take a basketball shot">
-              <canvas id="courtCanvas" class="paper-piece-canvas" width="192" height="166" aria-hidden="true"></canvas>
-            </button>
-          </div>
-          <div class="paper-piece-foot">
-            <span>3V0 SHOOTAROUND · TAP TO SHOOT</span>
-            <span id="courtScore" class="text-[#141413]">00 PTS</span>
-          </div>
-        </aside>
-
-        <aside class="paper-piece paper-piece--pikachu" data-draggable data-piece-id="pikachu-felt-hat" aria-label="Draggable Pikachu with Grey Felt Hat card piece">
-          <button type="button" class="paper-piece-bar" data-drag-handle title="Drag anywhere · Double-click to reset" aria-label="Move Pikachu card piece (arrow keys to move, Enter to reset)">
-            <span class="inline-flex items-center gap-2 min-w-0">
-              <span class="paper-piece-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="truncate text-[#141413]">PIECE-002 — SVP 085</span>
-            </span>
-            <span class="paper-piece-drag-hint shrink-0 text-[#9b9890]">DRAG</span>
-          </button>
-          <div class="p-2.5 bg-[#fbfaf7]">
-            <div class="tcg-card-wrap" data-tilt-card>
-              <img src="https://images.pokemontcg.io/svp/85_hires.png" alt="Pikachu with Grey Felt Hat (SVP EN 085) Pokémon promo card" loading="lazy" decoding="async">
-              <div class="tcg-glare" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="paper-piece-foot">
-            <span>GREY FELT HAT · VAN GOGH</span>
-            <span class="text-[#141413]">OWNED</span>
-          </div>
-        </aside>
-      </div>
-    </div>
+    </main>
   </div>
 
   <script>
@@ -760,7 +700,7 @@ https://github.com/itsF4LCON
   <script>
     (() => {
       const btn = document.getElementById('adFlyBtn');
-      const card = btn?.closest('.paper-piece--ad');
+      const card = btn?.closest('.shelf-card--ad');
       if (!btn || !card) return;
       let launched = false;
       btn.addEventListener('click', () => {
@@ -781,7 +721,7 @@ https://github.com/itsF4LCON
 
     (() => {
       const btn = document.getElementById('albumVinylBtn');
-      const card = btn?.closest('.paper-piece--album');
+      const card = btn?.closest('.shelf-card--album');
       if (!btn || !card) return;
       let launched = false;
       btn.addEventListener('click', () => {
