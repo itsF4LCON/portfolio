@@ -780,8 +780,9 @@
       drawRimAndNet(ctx, swishTimer, 'front');
     }
 
-    // Click canvas to pull up & shoot immediately
-    canvas.addEventListener('click', () => {
+    // Activate button (click, Enter, or Space) to pull up & shoot immediately
+    const shootTrigger = document.getElementById('courtShootBtn') || canvas;
+    shootTrigger.addEventListener('click', () => {
       if (phase === 'dribble_out' || phase === 'settle') {
         launchShot();
       }
