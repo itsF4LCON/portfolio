@@ -78,6 +78,16 @@
     }
   }
 
+  function hexToU32(hex) {
+    const buf = new ArrayBuffer(4);
+    const u8 = new Uint8ClampedArray(buf);
+    u8[0] = parseInt(hex.slice(1, 3), 16);
+    u8[1] = parseInt(hex.slice(3, 5), 16);
+    u8[2] = parseInt(hex.slice(5, 7), 16);
+    u8[3] = 255;
+    return new Uint32Array(buf)[0];
+  }
+
   function buildCourtBackground() {
     const off = document.createElement('canvas');
     off.width = W;
@@ -85,52 +95,58 @@
     const ctx = off.getContext('2d');
     ctx.imageSmoothingEnabled = false;
 
-    ctx.fillStyle = PAPER_BG;
-    ctx.fillRect(0, 0, W, H);
-
     const grassPad = 0.14;
-    const grassColors = ['#4d7b2c', '#5b8c35', '#3f6924', '#6b9c40', '#467228'];
-    const asphaltColors = ['#4e5156', '#565a60', '#474a4f', '#5d6168', '#52555b'];
-    const keyColors = ['#3b6389', '#426d96', '#35597b', '#47749f'];
+    const paperU32 = hexToU32(PAPER_BG);
+    const grassNearU32 = hexToU32('#36591f');
+    const grassColors = ['#4d7b2c', '#5b8c35', '#3f6924', '#6b9c40', '#467228'].map(hexToU32);
+    const asphaltColors = ['#4e5156', '#565a60', '#474a4f', '#5d6168', '#52555b'].map(hexToU32);
+    const keyColors = ['#3b6389', '#426d96', '#35597b', '#47749f'].map(hexToU32);
+
+    const img = ctx.createImageData(W, H);
+    const pixels = new Uint32Array(img.data.buffer);
+    pixels.fill(paperU32);
+
+    const invHalfW = 1 / HALF_W;
+    const invHalfH = 1 / HALF_H;
 
     // 1. Textured diamond ground (grass border + asphalt court + blue key)
     for (let y = 0; y < H; y++) {
+      const dy = (y - TOP_Y) * invHalfH;
+      const rowOffset = y * W;
+      const yHalf = y >> 1;
       for (let x = 0; x < W; x++) {
-        const { u, v } = screenToUV(x, y);
-        const h = hash2(x, y);
+        const dx = (x - CX) * invHalfW;
+        const u = (dy - dx) * 0.5;
+        const v = (dy + dx) * 0.5;
 
-        // Soft organic pixel edge on outer grass
+        if (u < -0.16 || u > 1.16 || v < -0.16 || v > 1.16) continue;
+
+        const h = hash2(x, y);
         const edgeJitter = (h - 0.5) * 0.025;
         const gMin = -grassPad + edgeJitter;
         const gMax = 1 + grassPad + edgeJitter;
 
         if (u >= gMin && u <= gMax && v >= gMin && v <= gMax) {
+          let color;
           if (u >= 0 && u <= 1 && v >= 0 && v <= 1) {
-            // Inside court
-            const inKey = u >= 0 && u <= 0.46 && v >= 0.30 && v <= 0.70;
-            if (inKey) {
-              const idx = Math.floor(h * keyColors.length);
-              ctx.fillStyle = keyColors[idx];
+            if (u <= 0.46 && v >= 0.30 && v <= 0.70) {
+              color = keyColors[(h * keyColors.length) | 0];
             } else {
-              // Subtle wear / scuff texture on asphalt
-              const scuff = hash2(x >> 1, y >> 1);
-              const idx = scuff > 0.86 ? 3 : Math.floor(h * asphaltColors.length);
-              ctx.fillStyle = asphaltColors[idx];
+              const scuff = hash2(x >> 1, yHalf);
+              color = asphaltColors[scuff > 0.86 ? 3 : ((h * asphaltColors.length) | 0)];
             }
           } else {
-            // Grass border with slightly darker shadow edge right next to court
             const nearCourt = u > -0.03 && u < 1.03 && v > -0.03 && v < 1.03;
-            if (nearCourt && h < 0.45) {
-              ctx.fillStyle = '#36591f';
-            } else {
-              const idx = Math.floor(h * grassColors.length);
-              ctx.fillStyle = grassColors[idx];
-            }
+            color = (nearCourt && h < 0.45)
+              ? grassNearU32
+              : grassColors[(h * grassColors.length) | 0];
           }
-          ctx.fillRect(x, y, 1, 1);
+          pixels[rowOffset + x] = color;
         }
       }
     }
+
+    ctx.putImageData(img, 0, 0);
 
     // 2. Subtle isometric slab thickness on the two front-facing edges
     const slabH = 3;
@@ -775,6 +791,18 @@
 
     let lastTime = performance.now();
     let rafId = null;
+    let inView = true;
+
+    function syncLoop() {
+      const shouldRun = !document.hidden && inView;
+      if (!shouldRun) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    }
 
     function loop(now) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -784,16 +812,15 @@
       rafId = requestAnimationFrame(loop);
     }
 
-    // Pause animation when tab is hidden
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!rafId) {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(loop);
-      }
-    });
+    // Pause animation when tab is hidden or canvas is offscreen
+    document.addEventListener('visibilitychange', syncLoop);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        syncLoop();
+      }, { threshold: 0.01 });
+      io.observe(canvas);
+    }
 
     rafId = requestAnimationFrame(loop);
   }
