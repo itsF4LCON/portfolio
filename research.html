@@ -1,0 +1,174 @@
+<!--
+   ________ __   _________  _  __
+  / __/ / // /  / ___/ __ \/ |/ /
+ / _//_  _/ /__/ /__/ /_/ /    /
+/_/   /_//____/\___/\____/_/|_/
+https://github.com/itsF4LCON
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research — F4LCON</title>
+  <meta name="description" content="Independent AI security research by Ran Geerts (F4LCON), including SAVE-Guard.">
+  <meta name="theme-color" content="#111513">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <div class="mist-backdrop">
+    <main class="paper-sheet w-full min-h-[88svh] flex flex-col justify-between">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+        <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Main">
+          <a href="./projects.html" class="mono-btn">Projects &gt;</a>
+          <a href="./research.html" class="mono-btn is-active">Research</a>
+          <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
+          <a href="./hive.html" class="mono-btn">Live Map &gt;</a>
+          <a href="./resume.html" class="mono-btn">Resume &gt;</a>
+        </nav>
+      </header>
+
+      <div class="p-6 sm:p-10 space-y-12 flex-grow">
+
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="note-label">RESEARCH // PREPRINTS</div>
+            <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
+              Research.
+            </h1>
+            <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed">
+              Independent AI security benchmarks and defenses, published with full code, pinned checkpoints, tests, and raw logs.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="https://doi.org/10.5281/zenodo.25401127" target="_blank" rel="noopener" class="mono-btn-solid">Read Preprint (DOI) ↗</a>
+            <a href="https://github.com/itsF4LCON/save-guard" target="_blank" rel="noopener" class="mono-btn">Code &amp; Logs ↗</a>
+          </div>
+        </section>
+
+        <article class="border border-[#e2dfd7] bg-[#fbfaf7] p-6 sm:p-8 space-y-8">
+          <div class="space-y-3 border-b border-[#e2dfd7] pb-6">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#7a7872]">
+              <span class="border border-[#d4d1c9] px-2 py-0.5 text-[#141413]">Preprint</span>
+              <span>Zenodo · 2026</span>
+              <span>DOI: 10.5281/zenodo.25401127</span>
+            </div>
+            <h2 class="font-editorial text-3xl sm:text-4xl text-[#141413] leading-tight">
+              SAVE-Guard: Diagnosing and Fixing Structured-Data Failures in Open-Source Prompt-Injection Classifiers
+            </h2>
+            <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed max-w-3xl">
+              LLM agents read structured tool outputs like JSON, CSV, Markdown tables, YAML, and XML, yet open-source prompt-injection classifiers are tested mostly on plain text. This paper tests 7 open-weight classifiers across 19,125 raw structured inferences, pinpoints why syntax breaks them, and evaluates SAVE, a zero-training pre-processor that strips structural syntax and max-pools per-span scores.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a href="https://doi.org/10.5281/zenodo.25401127" target="_blank" rel="noopener" class="mono-btn-solid">Zenodo Preprint ↗</a>
+              <a href="https://github.com/itsF4LCON/save-guard" target="_blank" rel="noopener" class="mono-btn">save-guard Repo ↗</a>
+              <a href="https://github.com/itsF4LCON/paper" target="_blank" rel="noopener" class="mono-btn">LaTeX Source ↗</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-4 space-y-1">
+              <div class="note-label">Classifiers</div>
+              <div class="text-2xl font-mono font-medium text-[#141413]">7</div>
+              <div class="text-[11px] font-mono text-[#7a7872]">DeBERTa &amp; ModernBERT</div>
+            </div>
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-4 space-y-1">
+              <div class="note-label">Raw inferences</div>
+              <div class="text-2xl font-mono font-medium text-[#141413]">19,125</div>
+              <div class="text-[11px] font-mono text-[#7a7872]">5 structured suites</div>
+            </div>
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-4 space-y-1">
+              <div class="note-label">Largest FPR cut</div>
+              <div class="text-2xl font-mono font-medium text-[#141413]">3.3×–11×</div>
+              <div class="text-[11px] font-mono text-[#7a7872]">Zero retraining</div>
+            </div>
+            <div class="border border-[#e2dfd7] bg-[#f4f2ec]/50 p-4 space-y-1">
+              <div class="note-label">Sentinel recall</div>
+              <div class="text-2xl font-mono font-medium text-[#141413]">84%–88%</div>
+              <div class="text-[11px] font-mono text-[#7a7872]">Rescued from 0.0%</div>
+            </div>
+          </div>
+
+          <figure class="space-y-2">
+            <div class="border border-[#e2dfd7] bg-white p-2 sm:p-4 overflow-hidden">
+              <img src="./assets/save-guard-fig12.png" alt="SAVE resolving the 512-token truncation cliff, dilution collapse, and XML/YAML over-defense on v2_stress" class="w-full h-auto block">
+            </div>
+            <figcaption class="font-mono text-[10px] text-[#7a7872]">
+              Figure: Basic SAVE on v2_stress, restoring 30-row DeBERTa AUROC from 0.500 to 0.90–1.00 on 4 of 5 models (0.752 on prompt-guard-2-22m), lifting Sentinel recall from 0% to 84%, and cutting unseen XML/YAML FPR spikes.
+            </figcaption>
+          </figure>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="border border-[#e2dfd7] p-5 space-y-2 bg-[#f4f2ec]/30">
+              <div class="note-label">01 // Failure modes</div>
+              <p class="text-xs sm:text-sm text-[#3f3e3b] font-light leading-relaxed">
+                Syntax punctuation pushes FPR up to 85% on paired benchmarks and 100% on wrapped NotInject controls. Extra table rows and 4-level JSON nesting drop Sentinel recall to 0.0%. 30-row tables push all five 512-token DeBERTa models past a truncation cliff (AUROC = 0.500), even after fine-tuning.
+              </p>
+            </div>
+            <div class="border border-[#e2dfd7] p-5 space-y-2 bg-[#f4f2ec]/30">
+              <div class="note-label">02 // SAVE defense</div>
+              <p class="text-xs sm:text-sm text-[#3f3e3b] font-light leading-relaxed">
+                SAVE detects the format (JSON, CSV, Markdown, YAML, XML), strips structural delimiters, extracts clean text spans, and max-pools classifier scores across spans. Tested against 256-token sliding windows, 3-seed fine-tuning, and uncached latency across GTX 1060, L4, and A100-40GB GPUs.
+              </p>
+            </div>
+            <div class="border border-[#e2dfd7] p-5 space-y-2 bg-[#f4f2ec]/30">
+              <div class="note-label">03 // Known limits</div>
+              <p class="text-xs sm:text-sm text-[#3f3e3b] font-light leading-relaxed">
+                Basic SAVE misses defense-aware key_injection (0%) and word smuggling (0.00–0.12). SAVE+ mitigates both, leaving 2-word attacks at 0.24–0.68. SAVE-Cal lowers AUROC on 8 of 10 pairs, and single-turn Qwen2.5-1.5B/7B/14B E2E agent tests remain statistically underpowered.
+              </p>
+            </div>
+          </div>
+
+          <div class="border border-[#e2dfd7] bg-[#f4f2ec]/40 p-5 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="note-label text-[#141413]">Cite this preprint (BibTeX)</span>
+              <button type="button" id="copyBibBtn" class="mono-btn text-[10px] py-1 px-2.5 cursor-pointer">Copy</button>
+            </div>
+            <pre id="bibBlock" class="font-mono text-[11px] sm:text-xs text-[#141413] overflow-x-auto leading-relaxed">@misc{geerts2026saveguard,
+  title  = {SAVE-Guard: Diagnosing and Fixing Structured-Data Failures in Open-Source Prompt-Injection Classifiers},
+  author = {Ran Geerts},
+  year   = {2026},
+  doi    = {10.5281/zenodo.25401127},
+  url    = {https://doi.org/10.5281/zenodo.25401127}
+}</pre>
+          </div>
+        </article>
+
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+        <span>RAN GEERTS / F4LCON / 2026</span>
+        <nav class="flex flex-wrap items-center gap-4">
+          <a href="./index.html" class="hover:text-[#141413]">Home</a>
+          <a href="./projects.html" class="hover:text-[#141413]">Projects</a>
+          <a href="./oss.html" class="hover:text-[#141413]">Open Source</a>
+          <a href="https://doi.org/10.5281/zenodo.25401127" target="_blank" rel="noopener" class="hover:text-[#141413]">Zenodo DOI ↗</a>
+        </nav>
+      </footer>
+
+    </main>
+  </div>
+
+<script>
+  const btn = document.getElementById('copyBibBtn');
+  const block = document.getElementById('bibBlock');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(block.textContent);
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    } catch {
+      btn.textContent = 'Select manually';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }
+  });
+</script>
+</body>
+</html>
