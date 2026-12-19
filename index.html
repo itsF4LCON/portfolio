@@ -20,11 +20,11 @@ https://github.com/itsF4LCON
   <meta property="og:description" content="Self-taught student developer from Belgium tinkering with Rust, security tools, open source, and games.">
   <meta property="og:url" content="https://xivlabs.tech/">
   <meta property="og:image" content="https://github.com/itsF4LCON.png?size=400">
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./tailwind.css">
   <style>
     .paper-pieces-tray .paper-piece--ad {
       width: 100%;
@@ -529,15 +529,25 @@ https://github.com/itsF4LCON
 
       const curves = STROKES.map(s => catmullRom3(s, 18));
 
-      function stampInkDab(x, y, radius, alpha) {
-        const g = ctx.createRadialGradient(x, y, radius * 0.15, x, y, radius);
-        g.addColorStop(0, `rgba(22, 22, 21, ${alpha.toFixed(3)})`);
-        g.addColorStop(0.55, `rgba(28, 28, 26, ${(alpha * 0.65).toFixed(3)})`);
+      const dabBrush = (() => {
+        const size = 64;
+        const half = size * 0.5;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const bctx = off.getContext('2d');
+        const g = bctx.createRadialGradient(half, half, half * 0.15, half, half, half);
+        g.addColorStop(0, 'rgba(22, 22, 21, 1)');
+        g.addColorStop(0.55, 'rgba(28, 28, 26, 0.65)');
         g.addColorStop(1, 'rgba(28, 28, 26, 0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
+        bctx.fillStyle = g;
+        bctx.fillRect(0, 0, size, size);
+        return off;
+      })();
+
+      function stampInkDab(x, y, radius, alpha) {
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(dabBrush, x - radius, y - radius, radius * 2, radius * 2);
       }
 
       function resize() {
@@ -620,6 +630,7 @@ https://github.com/itsF4LCON
             stampInkDab(x + jx, y + jy, r, alpha);
             dIdx++;
           }
+          ctx.globalAlpha = 1;
           animId = requestAnimationFrame(tick);
         }
 
@@ -627,7 +638,18 @@ https://github.com/itsF4LCON
       }
 
       document.getElementById('replayInkBtn')?.addEventListener('click', playCalligraphy);
-      window.addEventListener('resize', playCalligraphy);
+      let resizeTimer = null;
+      let lastWidth = canvas.parentElement.getBoundingClientRect().width;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const w = canvas.parentElement.getBoundingClientRect().width;
+          if (Math.abs(w - lastWidth) > 1) {
+            lastWidth = w;
+            playCalligraphy();
+          }
+        }, 150);
+      });
       setTimeout(playCalligraphy, 240);
     })();
 

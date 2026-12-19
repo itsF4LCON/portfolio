@@ -14,11 +14,11 @@ https://github.com/itsF4LCON
   <meta name="description" content="Live SSH and HTTP honeypot attack map and real-time feed from hive by F4LCON.">
   <meta name="theme-color" content="#111513">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EF4%3C/text%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./tailwind.css">
   <script defer src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
@@ -128,6 +128,7 @@ https://github.com/itsF4LCON
       && new URLSearchParams(location.search).get('hive')) || 'https://hive.xivlabs.tech';
     const hiveSeen = new Set();
     let hiveProjection = null;
+    let latestPoints = null;
 
     function escapeHTML(str) {
       return (str || '').replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
@@ -141,13 +142,26 @@ https://github.com/itsF4LCON
       return Math.max(0, s) + 's ago';
     }
 
+    function renderHivePoints() {
+      const g = document.getElementById('hivePoints');
+      if (!g || !hiveProjection || !latestPoints) return;
+      const max = Math.max(1, ...latestPoints.map(p => p.n));
+      g.innerHTML = latestPoints.map(p => {
+        const xy = hiveXY(p.lon, p.lat);
+        if (!xy) return '';
+        const r = 2 + 6 * Math.sqrt(p.n / max);
+        return `<circle cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="${r.toFixed(1)}" fill="#ef4444" fill-opacity="0.65"><title>${Number(p.n)} hits</title></circle>`;
+      }).join('');
+    }
+
     async function drawHiveMap() {
       const svg = document.getElementById('hiveMap');
       try {
+        const worldPromise = fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => r.json());
         for (let i = 0; i < 50 && !(window.d3 && d3.geoPath && window.topojson); i++) {
-          await new Promise(r => setTimeout(r, 100));
+          await new Promise(r => setTimeout(r, 50));
         }
-        const world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
+        const world = await worldPromise;
         hiveProjection = d3.geoNaturalEarth1().fitSize([960, 500], { type: 'Sphere' });
         const path = d3.geoPath(hiveProjection);
         const land = topojson.feature(world, world.objects.countries);
@@ -158,6 +172,7 @@ https://github.com/itsF4LCON
           <path d="${path(borders)}" fill="none" stroke="#0c0d10" stroke-width="0.5"/>
           <g id="hivePoints"></g>
           <g id="hivePings"></g>`;
+        renderHivePoints();
       } catch (e) {
         document.getElementById('hiveMapNote').textContent = 'Map unavailable';
       }
@@ -191,16 +206,8 @@ https://github.com/itsF4LCON
         hiveList('hivePaths', s.top_paths);
         hiveList('hiveUsers', s.top_usernames);
 
-        const g = document.getElementById('hivePoints');
-        if (g) {
-          const max = Math.max(1, ...s.points_24h.map(p => p.n));
-          g.innerHTML = s.points_24h.map(p => {
-            const xy = hiveXY(p.lon, p.lat);
-            if (!xy) return '';
-            const r = 2 + 6 * Math.sqrt(p.n / max);
-            return `<circle cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="${r.toFixed(1)}" fill="#ef4444" fill-opacity="0.65"><title>${Number(p.n)} hits</title></circle>`;
-          }).join('');
-        }
+        latestPoints = s.points_24h;
+        renderHivePoints();
       } catch (e) {}
     }
 
@@ -247,8 +254,8 @@ https://github.com/itsF4LCON
       }
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      await drawHiveMap();
+    document.addEventListener('DOMContentLoaded', () => {
+      drawHiveMap();
       refreshHiveStats();
       refreshHiveFeed();
       setInterval(refreshHiveFeed, 30000);
