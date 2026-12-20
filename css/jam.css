@@ -98,8 +98,9 @@
 .jam-main {
   min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.65rem;
+  gap: 0.25rem 0.65rem;
 }
 
 .jam-title {
@@ -107,21 +108,17 @@
   font-size: 1.45rem;
   line-height: 1.1;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex-shrink: 0;
-  max-width: 65%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .jam-author {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
+  line-height: 1.45;
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex-shrink: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .jam-warn {
@@ -156,14 +153,6 @@
 
 .jam-detail[hidden] {
   display: none;
-}
-
-.jam-team {
-  flex: 1 0 100%;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-  line-height: 1.45;
 }
 
 .jam-scores {
