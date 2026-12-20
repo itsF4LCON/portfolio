@@ -207,6 +207,44 @@
   color: var(--ink-muted);
 }
 
+.jam-info {
+  border-top: 1px solid var(--paper-border);
+  padding-top: 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.jam-info summary {
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.jam-info summary:hover {
+  color: var(--ink);
+}
+
+.jam-info p {
+  margin: 0.55rem 0 0;
+  max-width: 68ch;
+}
+
+.jam-info strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.jam-info code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  background: var(--paper-soft);
+  padding: 0.1rem 0.3rem;
+}
+
 @media (max-width: 600px) {
   .jam-main {
     flex-direction: column;
