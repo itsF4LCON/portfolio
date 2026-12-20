@@ -1,5 +1,6 @@
 const PER_PAGE = 50;
 const BAYES_M = 10;
+const REPORT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc6nbwWMGHd1TB7xtxwOZwbbqD_gUh0PYKbZOZgfLU3tCIFtw/viewform?usp=pp_url&entry.1759487046=';
 const WARNINGS = {
   'https://proplayer955.itch.io/dhamaka-11': 'Suspected AI'
 };
@@ -28,6 +29,8 @@ const nextBtn = document.getElementById('next');
 const esc = s => String(s ?? '').replace(/[&<>'"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[m]));
 
 function detailHtml(g) {
+  const reportHref = REPORT_URL + encodeURIComponent(`${g.t} (${g.u})`);
+  const reportBtn = WARNINGS[g.u] ? '' : `<a href="${reportHref}" target="_blank" rel="noopener" class="jam-report">Report AI</a>`;
   return `
     <div class="jam-scores">
       <span>Ovr <strong>#${g.r}</strong> <em>${g.o.toFixed(3)}</em></span>
@@ -40,7 +43,10 @@ function detailHtml(g) {
       <span>Vis <strong>${g.v[0].toFixed(2)}</strong> <em>#${g.v[1]}</em></span>
       <span>Votes <strong>${g.n}</strong></span>
     </div>
-    <a href="${esc(g.u)}" target="_blank" rel="noopener" class="mono-btn">Play ↗</a>`;
+    <div class="jam-detail-actions">
+      ${reportBtn}
+      <a href="${esc(g.u)}" target="_blank" rel="noopener" class="mono-btn">Play ↗</a>
+    </div>`;
 }
 
 function update(reset = true) {
