@@ -1,0 +1,15 @@
+.token-key  { color: #93c5fd; }
+    .token-str  { color: #86efac; }
+    .token-bool { color: #fca5a5; }
+    .token-num  { color: #fde68a; }
+    #key-box {
+      background: #141413;
+      border: 1px solid #141413;
+      color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 14px 16px;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+      display: none;
+    }

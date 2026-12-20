@@ -1,0 +1,16 @@
+.entry + .entry { border-top: 1px solid #e2dfd7; }
+
+@page { size: A4; margin: 12mm 15mm; }
+@media print {
+  body, html, .mist-backdrop { background: #ffffff !important; padding: 0 !important; font-size: 9.8pt; }
+  .mist-backdrop::before { display: none !important; }
+  header, footer, .no-print { display: none !important; }
+  .paper-sheet { box-shadow: none !important; border: none !important; max-width: none !important; }
+  .sheet { padding: 0 !important; }
+  .sheet > * + * { margin-top: 0.7rem !important; }
+  .sheet h1 { font-size: 1.9rem !important; line-height: 1.05 !important; }
+  .entry { break-inside: avoid; padding-top: 0.35rem !important; padding-bottom: 0.35rem !important; }
+  section { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  .print-url::after { content: " (" attr(data-url) ")"; color: #5d574e; font-size: 0.8em; }
+}

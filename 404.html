@@ -22,22 +22,7 @@ https://github.com/itsF4LCON
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/tailwind.css?v=2">
-  <style>
-    .nf-code {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(5.5rem, 15vw, 10.5rem);
-      line-height: 0.88;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-    .nf-title {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-  </style>
+  <link rel="stylesheet" href="/css/404.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -84,9 +69,6 @@ https://github.com/itsF4LCON
     </main>
   </div>
 
-  <script>
-    const el = document.getElementById('missingPath');
-    if (el && location.pathname) el.textContent = location.pathname;
-  </script>
+  <script src="/js/404.js"></script>
 </body>
 </html>

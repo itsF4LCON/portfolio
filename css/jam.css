@@ -1,0 +1,219 @@
+.jam-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.jam-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.jam-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.jam-search {
+  width: 100%;
+  padding: 0.65rem 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #d4d1c9;
+  transition: border-color 0.14s ease;
+}
+
+.jam-search::placeholder {
+  color: var(--ink-muted);
+}
+
+.jam-search:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.jam-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.jam-list {
+  border-top: 1px solid var(--paper-border);
+  border-bottom: 1px solid var(--paper-border);
+}
+
+.jam-item {
+  border-bottom: 1px solid var(--paper-border);
+}
+
+.jam-item:last-child {
+  border-bottom: 0;
+}
+
+.jam-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 72px;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 0.4rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.12s ease, padding-inline 0.12s ease;
+}
+
+.jam-row:hover {
+  background: rgba(20, 20, 19, 0.025);
+  padding-inline: 0.75rem;
+}
+
+.jam-row[aria-expanded="true"] {
+  background: rgba(244, 242, 236, 0.7);
+  padding-inline: 0.75rem;
+}
+
+.jam-rank {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.jam-rank.is-top {
+  color: var(--scrafty-rust);
+  font-weight: 500;
+}
+
+.jam-main {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.jam-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jam-author {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+}
+
+.jam-warn {
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--scrafty-rust);
+  border: 1px solid var(--scrafty-rust);
+  padding: 0.1rem 0.38rem;
+  line-height: 1.3;
+}
+
+.jam-score {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.jam-detail {
+  background: rgba(244, 242, 236, 0.55);
+  border-top: 1px solid var(--paper-border);
+  padding: 0.85rem 0.85rem 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.jam-detail[hidden] {
+  display: none;
+}
+
+.jam-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--ink-body);
+}
+
+.jam-scores span {
+  white-space: nowrap;
+}
+
+.jam-scores strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.jam-scores em {
+  font-style: normal;
+  color: var(--ink-muted);
+}
+
+.jam-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.jam-pager-btns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.jam-pager-btns .mono-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.jam-empty {
+  padding: 2rem 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 600px) {
+  .jam-main {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .jam-title {
+    font-size: 1.25rem;
+  }
+}

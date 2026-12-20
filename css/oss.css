@@ -1,0 +1,34 @@
+.oss-row-btn {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0.5rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, padding-inline 0.14s ease;
+}
+.oss-row-btn:hover {
+  background: rgba(20, 20, 19, 0.025);
+  padding-inline: 0.9rem;
+}
+.oss-row-btn:focus-visible {
+  outline: 2px solid var(--scrafty-rust);
+  outline-offset: -2px;
+}
+.oss-pr-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.72rem 0.25rem;
+  text-decoration: none;
+  transition: background-color 0.14s ease, padding-inline 0.14s ease;
+}
+.oss-pr-row:hover {
+  background: #fbfaf7;
+  padding-inline: 0.65rem;
+}

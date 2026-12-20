@@ -1,0 +1,14 @@
+.nf-code {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(5.5rem, 15vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.nf-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
