@@ -6,6 +6,7 @@ const WARNINGS = {
 const CATS = {
   overall:  { rank: g => g.r, val: g => g.o.toFixed(3), sort: (a, b) => a.r - b.r },
   weighted: { rank: g => g._wr, val: g => g._w.toFixed(3), sort: (a, b) => (b._w - a._w) || (a.r - b.r) },
+  raw:      { rank: g => g._rr, val: g => g.or.toFixed(3), sort: (a, b) => (b.or - a.or) || (b.n - a.n) || (a.r - b.r) },
   e:        { rank: g => g.e[1], val: g => g.e[0].toFixed(3), sort: (a, b) => (a.e[1] - b.e[1]) || (a.r - b.r) },
   th:       { rank: g => g.th[1], val: g => g.th[0].toFixed(3), sort: (a, b) => (a.th[1] - b.th[1]) || (a.r - b.r) },
   au:       { rank: g => g.au[1], val: g => g.au[0].toFixed(3), sort: (a, b) => (a.au[1] - b.au[1]) || (a.r - b.r) },
@@ -31,6 +32,7 @@ function detailHtml(g) {
     <div class="jam-scores">
       <span>Ovr <strong>#${g.r}</strong> <em>${g.o.toFixed(3)}</em></span>
       <span>Wgt <strong>#${g._wr}</strong> <em>${g._w.toFixed(3)}</em></span>
+      <span>Raw <strong>#${g._rr}</strong> <em>${g.or.toFixed(3)}</em></span>
       <span>Enj <strong>${g.e[0].toFixed(2)}</strong> <em>#${g.e[1]}</em></span>
       <span>Thm <strong>${g.th[0].toFixed(2)}</strong> <em>#${g.th[1]}</em></span>
       <span>Aud <strong>${g.au[0].toFixed(2)}</strong> <em>#${g.au[1]}</em></span>
@@ -138,6 +140,7 @@ nextBtn.addEventListener('click', () => { page++; render(); scrollTo({ top: 0, b
     g._w = (g.n * g.or + BAYES_M * meanScore) / (g.n + BAYES_M);
   });
   [...games].sort((a, b) => (b._w - a._w) || (a.r - b.r)).forEach((g, i) => { g._wr = i + 1; });
+  [...games].sort((a, b) => (b.or - a.or) || (b.n - a.n) || (a.r - b.r)).forEach((g, i) => { g._rr = i + 1; });
   [...games].sort((a, b) => (b.n - a.n) || (a.r - b.r)).forEach((g, i) => { g._nr = i + 1; });
   update(true);
 })();

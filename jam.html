@@ -60,6 +60,7 @@ https://github.com/itsF4LCON
             <div class="jam-tabs" id="tabs">
               <button type="button" class="mono-btn is-active" data-cat="overall">Overall</button>
               <button type="button" class="mono-btn" data-cat="weighted">Weighted</button>
+              <button type="button" class="mono-btn" data-cat="raw">Raw</button>
               <button type="button" class="mono-btn" data-cat="e">Enjoyment</button>
               <button type="button" class="mono-btn" data-cat="th">Theme</button>
               <button type="button" class="mono-btn" data-cat="au">Audio</button>
@@ -85,6 +86,7 @@ https://github.com/itsF4LCON
             <summary>How is this calculated?</summary>
             <p><strong>Overall:</strong> average of all 5 itch.io scores (Enjoyment, Theme, Audio, Creativity, Visuals). itch.io only adjusts games below the median vote count (9), so anything with 9+ ratings uses its raw average.</p>
             <p><strong>Weighted:</strong> Bayesian average using <code>(votes * avg + 10 * 2.958) / (votes + 10)</code>, so games with ~9-12 votes don't jump ahead of games with 40+ votes.</p>
+            <p><strong>Raw:</strong> plain unadjusted average of all 5 raw scores, ignoring vote count.</p>
             <p><strong>Categories:</strong> exact ranks and scores pulled from itch.io's results pages. Games with 0 votes aren't ranked.</p>
           </details>
 
@@ -99,6 +101,6 @@ https://github.com/itsF4LCON
     </main>
   </div>
 
-  <script src="./js/jam.js?v=3"></script>
+  <script src="./js/jam.js?v=4"></script>
 </body>
 </html>
