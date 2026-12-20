@@ -1,15 +1,17 @@
 const PER_PAGE = 50;
+const BAYES_M = 10;
 const WARNINGS = {
   'https://proplayer955.itch.io/dhamaka-11': 'Suspected AI'
 };
 const CATS = {
-  overall: { rank: g => g.r, val: g => g.o.toFixed(3), sort: (a, b) => a.r - b.r },
-  e:       { rank: g => g.e[1], val: g => g.e[0].toFixed(3), sort: (a, b) => (a.e[1] - b.e[1]) || (a.r - b.r) },
-  th:      { rank: g => g.th[1], val: g => g.th[0].toFixed(3), sort: (a, b) => (a.th[1] - b.th[1]) || (a.r - b.r) },
-  au:      { rank: g => g.au[1], val: g => g.au[0].toFixed(3), sort: (a, b) => (a.au[1] - b.au[1]) || (a.r - b.r) },
-  c:       { rank: g => g.c[1], val: g => g.c[0].toFixed(3), sort: (a, b) => (a.c[1] - b.c[1]) || (a.r - b.r) },
-  v:       { rank: g => g.v[1], val: g => g.v[0].toFixed(3), sort: (a, b) => (a.v[1] - b.v[1]) || (a.r - b.r) },
-  n:       { rank: g => g._nr, val: g => String(g.n), sort: (a, b) => (b.n - a.n) || (a.r - b.r) }
+  overall:  { rank: g => g.r, val: g => g.o.toFixed(3), sort: (a, b) => a.r - b.r },
+  weighted: { rank: g => g._wr, val: g => g._w.toFixed(3), sort: (a, b) => (b._w - a._w) || (a.r - b.r) },
+  e:        { rank: g => g.e[1], val: g => g.e[0].toFixed(3), sort: (a, b) => (a.e[1] - b.e[1]) || (a.r - b.r) },
+  th:       { rank: g => g.th[1], val: g => g.th[0].toFixed(3), sort: (a, b) => (a.th[1] - b.th[1]) || (a.r - b.r) },
+  au:       { rank: g => g.au[1], val: g => g.au[0].toFixed(3), sort: (a, b) => (a.au[1] - b.au[1]) || (a.r - b.r) },
+  c:        { rank: g => g.c[1], val: g => g.c[0].toFixed(3), sort: (a, b) => (a.c[1] - b.c[1]) || (a.r - b.r) },
+  v:        { rank: g => g.v[1], val: g => g.v[0].toFixed(3), sort: (a, b) => (a.v[1] - b.v[1]) || (a.r - b.r) },
+  n:        { rank: g => g._nr, val: g => String(g.n), sort: (a, b) => (b.n - a.n) || (a.r - b.r) }
 };
 
 let games = [], rows = [], cat = 'overall', q = '', page = 1;
@@ -28,6 +30,7 @@ function detailHtml(g) {
   return `
     <div class="jam-scores">
       <span>Ovr <strong>#${g.r}</strong> <em>${g.o.toFixed(3)}</em></span>
+      <span>Wgt <strong>#${g._wr}</strong> <em>${g._w.toFixed(3)}</em></span>
       <span>Enj <strong>${g.e[0].toFixed(2)}</strong> <em>#${g.e[1]}</em></span>
       <span>Thm <strong>${g.th[0].toFixed(2)}</strong> <em>#${g.th[1]}</em></span>
       <span>Aud <strong>${g.au[0].toFixed(2)}</strong> <em>#${g.au[1]}</em></span>
@@ -128,7 +131,13 @@ nextBtn.addEventListener('click', () => { page++; render(); scrollTo({ top: 0, b
 
   const res = await fetch('./assets/mfg-jam-data.json?v=2');
   games = await res.json();
-  games.forEach((g, i) => { g._i = i; g._s = `${g.t} ${g.a}`.toLowerCase(); });
+  const meanScore = games.reduce((s, g) => s + g.or, 0) / games.length;
+  games.forEach((g, i) => {
+    g._i = i;
+    g._s = `${g.t} ${g.a}`.toLowerCase();
+    g._w = (g.n * g.or + BAYES_M * meanScore) / (g.n + BAYES_M);
+  });
+  [...games].sort((a, b) => (b._w - a._w) || (a.r - b.r)).forEach((g, i) => { g._wr = i + 1; });
   [...games].sort((a, b) => (b.n - a.n) || (a.r - b.r)).forEach((g, i) => { g._nr = i + 1; });
   update(true);
 })();

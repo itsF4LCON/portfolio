@@ -27,7 +27,7 @@ https://github.com/itsF4LCON
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./theme.css?v=3">
   <link rel="stylesheet" href="./tailwind.css?v=5">
-  <link rel="stylesheet" href="./css/jam.css?v=2">
+  <link rel="stylesheet" href="./css/jam.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -59,6 +59,7 @@ https://github.com/itsF4LCON
             <input id="search" type="search" class="jam-search" placeholder="Search game or author…" autocomplete="off" spellcheck="false" aria-label="Search">
             <div class="jam-tabs" id="tabs">
               <button type="button" class="mono-btn is-active" data-cat="overall">Overall</button>
+              <button type="button" class="mono-btn" data-cat="weighted">Weighted</button>
               <button type="button" class="mono-btn" data-cat="e">Enjoyment</button>
               <button type="button" class="mono-btn" data-cat="th">Theme</button>
               <button type="button" class="mono-btn" data-cat="au">Audio</button>
@@ -80,6 +81,13 @@ https://github.com/itsF4LCON
             </div>
           </nav>
 
+          <details class="jam-info">
+            <summary>How is this calculated?</summary>
+            <p><strong>Overall:</strong> average of all 5 itch.io scores (Enjoyment, Theme, Audio, Creativity, Visuals). itch.io only adjusts games below the median vote count (9), so anything with 9+ ratings uses its raw average.</p>
+            <p><strong>Weighted:</strong> Bayesian average using <code>(votes * avg + 10 * 2.958) / (votes + 10)</code>, so games with ~9-12 votes don't jump ahead of games with 40+ votes.</p>
+            <p><strong>Categories:</strong> exact ranks and scores pulled from itch.io's results pages. Games with 0 votes aren't ranked.</p>
+          </details>
+
         </div>
       </div>
 
@@ -91,6 +99,6 @@ https://github.com/itsF4LCON
     </main>
   </div>
 
-  <script src="./js/jam.js?v=2"></script>
+  <script src="./js/jam.js?v=3"></script>
 </body>
 </html>
