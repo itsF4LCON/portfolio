@@ -10,8 +10,8 @@ https://github.com/itsF4LCON
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MFG Gambler's Jam — Leaderboard</title>
-  <meta name="description" content="MFG Gambler's Jam overall and category leaderboard (1,233 ranked entries).">
+  <title>MFG Gambler's Jam — Ran Geerts (F4LCON)</title>
+  <meta name="description" content="MFG Gambler's Jam overall and category rankings (1,233 entries).">
   <meta name="author" content="Ran Geerts">
   <meta name="theme-color" content="#111513">
   <link rel="canonical" href="https://xivlabs.tech/jam">
@@ -19,26 +19,19 @@ https://github.com/itsF4LCON
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="shortcut icon" href="./favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Ran Geerts (F4LCON)">
-  <meta property="og:title" content="MFG Gambler's Jam — Leaderboard">
-  <meta property="og:description" content="Overall &amp; category rankings for 1,233 ranked entries.">
-  <meta property="og:url" content="https://xivlabs.tech/jam">
-  <meta property="og:image" content="https://github.com/itsF4LCON.png?size=400">
-  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./theme.css?v=3">
   <link rel="stylesheet" href="./tailwind.css?v=5">
   <style>
-    .jam-stack {
+    .jam-wrap {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
 
-    .jam-hero {
+    .jam-top {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -46,83 +39,32 @@ https://github.com/itsF4LCON
       gap: 1rem;
     }
 
-    .jam-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .jam-controls {
+    .jam-bar {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
     }
 
-    .jam-search-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: stretch;
-      gap: 0.45rem;
-    }
-
-    .jam-search-wrap {
-      position: relative;
-      flex: 1 1 260px;
-      display: flex;
-      align-items: center;
-    }
-
-    .jam-search-input {
+    .jam-search {
       width: 100%;
-      padding: 0.65rem 2.25rem 0.65rem 0.85rem;
+      padding: 0.65rem 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.95rem;
+      font-weight: 300;
       color: var(--ink);
-      background: #ffffff;
-      border: 1px solid #d4d1c9;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #d4d1c9;
       transition: border-color 0.14s ease;
     }
 
-    .jam-search-input::placeholder {
+    .jam-search::placeholder {
       color: var(--ink-muted);
     }
 
-    .jam-search-input:focus {
+    .jam-search:focus {
       outline: none;
-      border-color: var(--ink);
-    }
-
-    .jam-search-clear {
-      position: absolute;
-      right: 0.35rem;
-      border: 0;
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      width: 1.8rem;
-      height: 1.8rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .jam-search-clear:hover {
-      color: var(--ink);
-    }
-
-    .jam-search-clear[hidden] {
-      display: none;
-    }
-
-    .jam-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
+      border-bottom-color: var(--ink);
     }
 
     .jam-tabs {
@@ -131,64 +73,9 @@ https://github.com/itsF4LCON
       gap: 0.35rem;
     }
 
-    .jam-min-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .jam-mini-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.36rem 0.58rem;
-      border: 1px solid #d4d1c9;
-      background: rgba(251, 250, 247, 0.9);
-      color: var(--ink-body);
-      cursor: pointer;
-      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
-    }
-
-    .jam-mini-btn:hover,
-    .jam-mini-btn.is-active {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .jam-table-wrap {
+    .jam-list {
       border-top: 1px solid var(--paper-border);
       border-bottom: 1px solid var(--paper-border);
-    }
-
-    .jam-head {
-      display: grid;
-      grid-template-columns: 70px minmax(0, 1.8fr) 86px repeat(5, 56px) 54px 22px;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.62rem 0.7rem;
-      border-bottom: 1px solid var(--paper-border);
-      background: var(--paper-soft);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .jam-head .is-num {
-      text-align: right;
-    }
-
-    .jam-head .is-active-col {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .jam-list {
-      display: flex;
-      flex-direction: column;
     }
 
     .jam-item {
@@ -202,55 +89,50 @@ https://github.com/itsF4LCON
     .jam-row {
       width: 100%;
       display: grid;
-      grid-template-columns: 70px minmax(0, 1.8fr) 86px repeat(5, 56px) 54px 22px;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 0.7rem;
+      grid-template-columns: 58px minmax(0, 1fr) 72px;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.85rem 0.4rem;
       border: 0;
       background: transparent;
       text-align: left;
       color: var(--ink);
       cursor: pointer;
-      transition: background-color 0.12s ease;
+      transition: background-color 0.12s ease, padding-inline 0.12s ease;
     }
 
     .jam-row:hover {
-      background: rgba(20, 20, 19, 0.03);
+      background: rgba(20, 20, 19, 0.025);
+      padding-inline: 0.75rem;
     }
 
     .jam-row[aria-expanded="true"] {
-      background: rgba(244, 242, 236, 0.85);
+      background: rgba(244, 242, 236, 0.7);
+      padding-inline: 0.75rem;
     }
 
     .jam-rank {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .jam-rank.is-podium {
-      color: var(--scrafty-rust);
-    }
-
-    .jam-rank-sub {
-      font-size: 0.58rem;
-      font-weight: 400;
+      font-size: 0.78rem;
       color: var(--ink-muted);
-      margin-top: 0.12rem;
     }
 
-    .jam-game {
+    .jam-rank.is-top {
+      color: var(--scrafty-rust);
+      font-weight: 500;
+    }
+
+    .jam-main {
       min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
     }
 
     .jam-title {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.45rem;
+      line-height: 1.1;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
@@ -258,225 +140,96 @@ https://github.com/itsF4LCON
     }
 
     .jam-author {
-      display: block;
-      margin-top: 0.12rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.65rem;
       color: var(--ink-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex-shrink: 1;
     }
 
-    .jam-score-main {
+    .jam-score {
       text-align: right;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.86rem;
-      font-weight: 500;
+      font-size: 0.8rem;
       color: var(--ink);
     }
 
-    .jam-cell-num {
-      text-align: right;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--ink-body);
-    }
-
-    .jam-cell-num.is-active-col {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .jam-cell-num.is-muted {
-      color: var(--ink-muted);
-    }
-
-    .jam-chev {
-      text-align: right;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-    }
-
-    .jam-drawer {
-      background: rgba(244, 242, 236, 0.65);
+    .jam-detail {
+      background: rgba(244, 242, 236, 0.55);
       border-top: 1px solid var(--paper-border);
-      padding: 0.9rem 1rem 1rem;
+      padding: 0.85rem 0.85rem 0.95rem;
       display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
     }
 
-    .jam-drawer[hidden] {
+    .jam-detail[hidden] {
       display: none;
     }
 
-    .jam-drawer-top {
+    .jam-scores {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-    }
-
-    .jam-drawer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem 1rem;
+      gap: 0.5rem 1.25rem;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--ink-body);
     }
 
-    .jam-drawer-meta strong {
+    .jam-scores span {
+      white-space: nowrap;
+    }
+
+    .jam-scores strong {
       color: var(--ink);
       font-weight: 500;
     }
 
-    .jam-criteria-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.5rem;
+    .jam-scores em {
+      font-style: normal;
+      color: var(--ink-muted);
     }
 
-    .jam-crit-card {
-      background: var(--paper);
-      border: 1px solid var(--paper-border);
-      padding: 0.55rem 0.68rem;
-    }
-
-    .jam-crit-card.is-highlighted {
-      border-color: var(--ink);
-    }
-
-    .jam-crit-top {
+    .jam-pager {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.35rem;
-    }
-
-    .jam-crit-name {
+      gap: 1rem;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
+      font-size: 0.66rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
-    .jam-crit-rank {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      color: var(--scrafty-rust);
-      font-weight: 500;
-    }
-
-    .jam-crit-score {
-      margin-top: 0.25rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.96rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .jam-bar {
-      margin-top: 0.36rem;
-      height: 2px;
-      background: var(--paper-border);
-      overflow: hidden;
-    }
-
-    .jam-bar-fill {
-      height: 100%;
-      background: var(--ink);
-    }
-
-    .jam-pagination {
+    .jam-pager-btns {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.4rem;
     }
 
-    .jam-page-info {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .jam-page-btns {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .jam-page-btns .mono-btn:disabled {
+    .jam-pager-btns .mono-btn:disabled {
       opacity: 0.35;
-      cursor: not-allowed;
       pointer-events: none;
     }
 
     .jam-empty {
-      padding: 2rem 1rem;
-      text-align: center;
+      padding: 2rem 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       color: var(--ink-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
     }
 
-    .jam-toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      z-index: 50;
-      background: var(--ink);
-      color: var(--paper);
-      border: 1px solid var(--paper);
-      padding: 0.5rem 0.85rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(6px);
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
-
-    .jam-toast.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 960px) {
-      .jam-head,
-      .jam-row {
-        grid-template-columns: 64px minmax(0, 1fr) 78px 48px 20px;
+    @media (max-width: 600px) {
+      .jam-main {
+        flex-direction: column;
+        gap: 0.1rem;
       }
-      .jam-col-cat {
-        display: none;
-      }
-      .jam-criteria-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 540px) {
-      .jam-head,
-      .jam-row {
-        grid-template-columns: 54px minmax(0, 1fr) 70px 18px;
-        padding-inline: 0.45rem;
-      }
-      .jam-col-ratings {
-        display: none;
-      }
-      .jam-criteria-grid {
-        grid-template-columns: 1fr;
+      .jam-title {
+        font-size: 1.25rem;
       }
     }
   </style>
@@ -498,82 +251,37 @@ https://github.com/itsF4LCON
       </header>
 
       <div id="main-content" class="p-6 sm:p-10 flex-grow">
-        <div class="jam-stack">
+        <div class="jam-wrap">
 
-          <section class="jam-hero">
+          <section class="jam-top">
             <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
               MFG Gambler's Jam
             </h1>
-            <div class="jam-actions">
-              <a href="./assets/mfg-jam-rankings.xlsx" download="mfg-jam-overall-rankings.xlsx" class="mono-btn-solid">.xlsx ↓</a>
-              <a href="https://itch.io/jam/the-mfg-gamblers-jam/results" target="_blank" rel="noopener" class="mono-btn">itch.io ↗</a>
-              <button type="button" id="copyViewBtn" class="mono-btn">Copy Link</button>
+            <a href="./assets/mfg-jam-rankings.xlsx" download="mfg-jam-rankings.xlsx" class="mono-btn">.xlsx ↓</a>
+          </section>
+
+          <section class="jam-bar">
+            <input id="search" type="search" class="jam-search" placeholder="Search game or author…" autocomplete="off" spellcheck="false" aria-label="Search">
+            <div class="jam-tabs" id="tabs">
+              <button type="button" class="mono-btn is-active" data-cat="overall">Overall</button>
+              <button type="button" class="mono-btn" data-cat="e">Enjoyment</button>
+              <button type="button" class="mono-btn" data-cat="th">Theme</button>
+              <button type="button" class="mono-btn" data-cat="au">Audio</button>
+              <button type="button" class="mono-btn" data-cat="c">Creativity</button>
+              <button type="button" class="mono-btn" data-cat="v">Visuals</button>
+              <button type="button" class="mono-btn" data-cat="n">Votes</button>
             </div>
           </section>
 
-          <section class="jam-controls" aria-label="Search and filter">
-            <div class="jam-search-row">
-              <div class="jam-search-wrap">
-                <input
-                  id="searchInput"
-                  type="search"
-                  class="jam-search-input"
-                  placeholder="Search game or author…"
-                  autocomplete="off"
-                  spellcheck="false"
-                  aria-label="Search jam entries"
-                >
-                <button type="button" id="clearSearchBtn" class="jam-search-clear" aria-label="Clear" hidden>×</button>
-              </div>
-              <button type="button" id="sortDirBtn" class="mono-btn">Desc ↓</button>
-            </div>
-
-            <div class="jam-filter-bar">
-              <div class="jam-tabs" id="catTabs" role="tablist" aria-label="Category">
-                <button type="button" class="mono-btn is-active" data-cat="overall" role="tab" aria-selected="true">Overall*</button>
-                <button type="button" class="mono-btn" data-cat="raw" role="tab" aria-selected="false">Raw</button>
-                <button type="button" class="mono-btn" data-cat="e" role="tab" aria-selected="false">Enjoyment</button>
-                <button type="button" class="mono-btn" data-cat="th" role="tab" aria-selected="false">Theme</button>
-                <button type="button" class="mono-btn" data-cat="au" role="tab" aria-selected="false">Audio</button>
-                <button type="button" class="mono-btn" data-cat="c" role="tab" aria-selected="false">Creativity</button>
-                <button type="button" class="mono-btn" data-cat="v" role="tab" aria-selected="false">Visuals</button>
-                <button type="button" class="mono-btn" data-cat="ratings" role="tab" aria-selected="false">Votes</button>
-              </div>
-
-              <div class="jam-min-group" id="minRatingsGroup" role="group" aria-label="Minimum votes">
-                <button type="button" class="jam-mini-btn is-active" data-min="0">All</button>
-                <button type="button" class="jam-mini-btn" data-min="10">10+</button>
-                <button type="button" class="jam-mini-btn" data-min="20">20+</button>
-                <button type="button" class="jam-mini-btn" data-min="30">30+</button>
-              </div>
-            </div>
+          <section id="list" class="jam-list">
+            <div class="jam-empty">Loading…</div>
           </section>
 
-          <section class="jam-table-wrap" aria-label="Leaderboard">
-            <div class="jam-head" id="tableHead">
-              <span>#</span>
-              <span>Game</span>
-              <span class="is-num is-active-col" id="headPrimaryCol">Overall*</span>
-              <span class="is-num jam-col-cat" data-col="e">Enj</span>
-              <span class="is-num jam-col-cat" data-col="th">Thm</span>
-              <span class="is-num jam-col-cat" data-col="au">Aud</span>
-              <span class="is-num jam-col-cat" data-col="c">Cre</span>
-              <span class="is-num jam-col-cat" data-col="v">Vis</span>
-              <span class="is-num jam-col-ratings" data-col="ratings">Votes</span>
-              <span></span>
-            </div>
-            <div id="leaderboardList" class="jam-list" aria-live="polite">
-              <div class="jam-empty">Loading…</div>
-            </div>
-          </section>
-
-          <nav class="jam-pagination" id="paginationBar" aria-label="Pagination">
-            <div class="jam-page-info" id="pageInfo">—</div>
-            <div class="jam-page-btns">
-              <button type="button" class="mono-btn" id="firstPageBtn">&lt;&lt;</button>
-              <button type="button" class="mono-btn" id="prevPageBtn">&lt;</button>
-              <button type="button" class="mono-btn" id="nextPageBtn">&gt;</button>
-              <button type="button" class="mono-btn" id="lastPageBtn">&gt;&gt;</button>
+          <nav class="jam-pager">
+            <span id="meta">—</span>
+            <div class="jam-pager-btns">
+              <button type="button" class="mono-btn" id="prev">Prev</button>
+              <button type="button" class="mono-btn" id="next">Next</button>
             </div>
           </nav>
 
@@ -581,429 +289,143 @@ https://github.com/itsF4LCON
       </div>
 
       <footer class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
-        <span>F4LCON / 1,233 RANKED / 2026</span>
-        <div class="flex gap-5">
-          <a href="./index.html" class="hover:text-[#141413]">Home</a>
-          <a href="https://itsf4lcon.itch.io/turn-it-up" target="_blank" rel="noopener" class="hover:text-[#141413]">TURN IT UP! ↗</a>
-        </div>
+        <span>F4LCON / 2026</span>
+        <a href="https://itch.io/jam/the-mfg-gamblers-jam/results" target="_blank" rel="noopener" class="hover:text-[#141413]">itch.io ↗</a>
       </footer>
 
     </main>
   </div>
 
-  <div id="toast" class="jam-toast" role="status" aria-live="polite"></div>
-
   <script>
-    const PAGE_SIZE = 50;
-
-    const CATEGORIES = {
-      overall: {
-        colLabel: 'Overall*',
-        getRank: g => g.r,
-        formatScore: g => g.o.toFixed(3),
-        sortAsc: (a, b) => a.r - b.r
-      },
-      raw: {
-        colLabel: 'Raw',
-        getRank: g => g._rawRank,
-        formatScore: g => g.or.toFixed(3),
-        sortAsc: (a, b) => (b.or - a.or) || (a.r - b.r)
-      },
-      e: {
-        colLabel: 'Enj',
-        getRank: g => g.e[1],
-        formatScore: g => g.e[0].toFixed(3),
-        sortAsc: (a, b) => (a.e[1] - b.e[1]) || (b.e[0] - a.e[0]) || (a.r - b.r)
-      },
-      th: {
-        colLabel: 'Thm',
-        getRank: g => g.th[1],
-        formatScore: g => g.th[0].toFixed(3),
-        sortAsc: (a, b) => (a.th[1] - b.th[1]) || (b.th[0] - a.th[0]) || (a.r - b.r)
-      },
-      au: {
-        colLabel: 'Aud',
-        getRank: g => g.au[1],
-        formatScore: g => g.au[0].toFixed(3),
-        sortAsc: (a, b) => (a.au[1] - b.au[1]) || (b.au[0] - a.au[0]) || (a.r - b.r)
-      },
-      c: {
-        colLabel: 'Cre',
-        getRank: g => g.c[1],
-        formatScore: g => g.c[0].toFixed(3),
-        sortAsc: (a, b) => (a.c[1] - b.c[1]) || (b.c[0] - a.c[0]) || (a.r - b.r)
-      },
-      v: {
-        colLabel: 'Vis',
-        getRank: g => g.v[1],
-        formatScore: g => g.v[0].toFixed(3),
-        sortAsc: (a, b) => (a.v[1] - b.v[1]) || (b.v[0] - a.v[0]) || (a.r - b.r)
-      },
-      ratings: {
-        colLabel: 'Votes',
-        getRank: g => g._votesRank,
-        formatScore: g => `${g.n}`,
-        sortAsc: (a, b) => (b.n - a.n) || (a.r - b.r)
-      }
+    const PER_PAGE = 50;
+    const CATS = {
+      overall: { rank: g => g.r, val: g => g.o.toFixed(3), sort: (a, b) => a.r - b.r },
+      e:       { rank: g => g.e[1], val: g => g.e[0].toFixed(3), sort: (a, b) => (a.e[1] - b.e[1]) || (a.r - b.r) },
+      th:      { rank: g => g.th[1], val: g => g.th[0].toFixed(3), sort: (a, b) => (a.th[1] - b.th[1]) || (a.r - b.r) },
+      au:      { rank: g => g.au[1], val: g => g.au[0].toFixed(3), sort: (a, b) => (a.au[1] - b.au[1]) || (a.r - b.r) },
+      c:       { rank: g => g.c[1], val: g => g.c[0].toFixed(3), sort: (a, b) => (a.c[1] - b.c[1]) || (a.r - b.r) },
+      v:       { rank: g => g.v[1], val: g => g.v[0].toFixed(3), sort: (a, b) => (a.v[1] - b.v[1]) || (a.r - b.r) },
+      n:       { rank: g => g._nr, val: g => String(g.n), sort: (a, b) => (b.n - a.n) || (a.r - b.r) }
     };
 
-    const CRITERIA_META = [
-      { key: 'e', label: 'Enjoyment' },
-      { key: 'th', label: 'Theme' },
-      { key: 'au', label: 'Audio' },
-      { key: 'c', label: 'Creativity' },
-      { key: 'v', label: 'Visuals' }
-    ];
+    let games = [], rows = [], cat = 'overall', q = '', page = 1;
+    const open = new Set();
 
-    let allGames = [];
-    let filteredGames = [];
-    const expandedIds = new Set();
+    const searchEl = document.getElementById('search');
+    const tabsEl = document.getElementById('tabs');
+    const listEl = document.getElementById('list');
+    const metaEl = document.getElementById('meta');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
 
-    const state = {
-      q: '',
-      cat: 'overall',
-      minRatings: 0,
-      reverse: false,
-      page: 1
-    };
+    const esc = s => String(s ?? '').replace(/[&<>'"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[m]));
 
-    const els = {
-      searchInput: document.getElementById('searchInput'),
-      clearSearchBtn: document.getElementById('clearSearchBtn'),
-      sortDirBtn: document.getElementById('sortDirBtn'),
-      catTabs: document.getElementById('catTabs'),
-      minRatingsGroup: document.getElementById('minRatingsGroup'),
-      tableHead: document.getElementById('tableHead'),
-      headPrimaryCol: document.getElementById('headPrimaryCol'),
-      list: document.getElementById('leaderboardList'),
-      pageInfo: document.getElementById('pageInfo'),
-      firstPageBtn: document.getElementById('firstPageBtn'),
-      prevPageBtn: document.getElementById('prevPageBtn'),
-      nextPageBtn: document.getElementById('nextPageBtn'),
-      lastPageBtn: document.getElementById('lastPageBtn'),
-      copyViewBtn: document.getElementById('copyViewBtn'),
-      toast: document.getElementById('toast')
-    };
-
-    let toastTimer = null;
-    function showToast(msg) {
-      els.toast.textContent = msg;
-      els.toast.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => els.toast.classList.remove('is-visible'), 1800);
-    }
-
-    function escapeHTML(str) {
-      return String(str ?? '').replace(/[&<>'"]/g, t => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-      }[t] || t));
-    }
-
-    function readUrlState() {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get('q') || '';
-      const cat = params.get('cat') || 'overall';
-      const min = parseInt(params.get('min') || '0', 10);
-      state.q = q;
-      state.cat = CATEGORIES[cat] ? cat : 'overall';
-      state.minRatings = [0, 10, 20, 30].includes(min) ? min : 0;
-      state.reverse = params.get('dir') === 'asc';
-      els.searchInput.value = state.q;
-      els.clearSearchBtn.hidden = !state.q;
-    }
-
-    function syncUrlState() {
-      const params = new URLSearchParams();
-      if (state.q.trim()) params.set('q', state.q.trim());
-      if (state.cat !== 'overall') params.set('cat', state.cat);
-      if (state.minRatings > 0) params.set('min', String(state.minRatings));
-      if (state.reverse) params.set('dir', 'asc');
-      const query = params.toString();
-      window.history.replaceState(null, '', query ? `${window.location.pathname}?${query}` : window.location.pathname);
-    }
-
-    function computeDerivedFields(games) {
-      games.forEach((g, idx) => {
-        g._id = idx;
-        g._search = `${g.t} ${g.a} ${g.u}`.toLowerCase();
-      });
-
-      const byRaw = [...games].sort((a, b) => (b.or - a.or) || (a.r - b.r));
-      let prevRaw = null, rawRank = 0;
-      byRaw.forEach((g, i) => {
-        if (g.or !== prevRaw) { rawRank = i + 1; prevRaw = g.or; }
-        g._rawRank = rawRank;
-      });
-
-      const byVotes = [...games].sort((a, b) => (b.n - a.n) || (a.r - b.r));
-      let prevVotes = null, votesRank = 0;
-      byVotes.forEach((g, i) => {
-        if (g.n !== prevVotes) { votesRank = i + 1; prevVotes = g.n; }
-        g._votesRank = votesRank;
-      });
-    }
-
-    function updateControlStyles() {
-      els.catTabs.querySelectorAll('button[data-cat]').forEach(btn => {
-        const active = btn.dataset.cat === state.cat;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
-      });
-
-      els.minRatingsGroup.querySelectorAll('button[data-min]').forEach(btn => {
-        btn.classList.toggle('is-active', Number(btn.dataset.min) === state.minRatings);
-      });
-
-      els.sortDirBtn.textContent = state.reverse ? 'Asc ↑' : 'Desc ↓';
-      els.clearSearchBtn.hidden = !state.q;
-
-      els.headPrimaryCol.textContent = CATEGORIES[state.cat].colLabel;
-      els.tableHead.querySelectorAll('[data-col]').forEach(col => {
-        col.classList.toggle('is-active-col', col.dataset.col === state.cat);
-      });
-    }
-
-    function applyFilterAndSort(resetPage = true) {
-      const meta = CATEGORIES[state.cat];
-      const terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-
-      filteredGames = allGames.filter(g => {
-        if (g.n < state.minRatings) return false;
-        if (!terms.length) return true;
-        return terms.every(term => g._search.includes(term));
-      });
-
-      filteredGames.sort(meta.sortAsc);
-      if (state.reverse) filteredGames.reverse();
-
-      if (resetPage) state.page = 1;
-      const totalPages = Math.max(1, Math.ceil(filteredGames.length / PAGE_SIZE));
-      if (state.page > totalPages) state.page = totalPages;
-
-      if (terms.length > 0 && filteredGames.length >= 1 && filteredGames.length <= 3) {
-        filteredGames.forEach(g => expandedIds.add(g._id));
-      }
-
-      updateControlStyles();
-      renderRows();
-      syncUrlState();
-    }
-
-    function renderDrawer(g) {
-      const pct = ((g.r / allGames.length) * 100).toFixed(1);
-      const cardsHtml = CRITERIA_META.map(cm => {
-        const [score, rank] = g[cm.key];
-        const widthPct = Math.max(0, Math.min(100, (score / 5) * 100)).toFixed(1);
-        const hi = state.cat === cm.key ? ' is-highlighted' : '';
-        return `
-          <div class="jam-crit-card${hi}">
-            <div class="jam-crit-top">
-              <span class="jam-crit-name">${cm.label}</span>
-              <span class="jam-crit-rank">#${rank}</span>
-            </div>
-            <div class="jam-crit-score">${score.toFixed(3)}</div>
-            <div class="jam-bar"><div class="jam-bar-fill" style="width:${widthPct}%"></div></div>
-          </div>`;
-      }).join('');
-
+    function detailHtml(g) {
       return `
-        <div class="jam-drawer-top">
-          <div class="jam-drawer-meta">
-            <span><strong>#${g.r}</strong> / ${allGames.length} (${pct}%)</span>
-            <span>Avg* <strong>${g.o.toFixed(3)}</strong></span>
-            <span>Raw <strong>${g.or.toFixed(3)}</strong></span>
-            <span>Votes <strong>${g.n}</strong></span>
-          </div>
-          <div class="jam-actions">
-            <button type="button" class="jam-mini-btn" data-copy-game="${g._id}">Link</button>
-            <a href="${escapeHTML(g.u)}" target="_blank" rel="noopener" class="mono-btn">itch.io ↗</a>
-          </div>
+        <div class="jam-scores">
+          <span>Ovr <strong>#${g.r}</strong> <em>${g.o.toFixed(3)}</em></span>
+          <span>Enj <strong>${g.e[0].toFixed(2)}</strong> <em>#${g.e[1]}</em></span>
+          <span>Thm <strong>${g.th[0].toFixed(2)}</strong> <em>#${g.th[1]}</em></span>
+          <span>Aud <strong>${g.au[0].toFixed(2)}</strong> <em>#${g.au[1]}</em></span>
+          <span>Cre <strong>${g.c[0].toFixed(2)}</strong> <em>#${g.c[1]}</em></span>
+          <span>Vis <strong>${g.v[0].toFixed(2)}</strong> <em>#${g.v[1]}</em></span>
+          <span>Votes <strong>${g.n}</strong></span>
         </div>
-        <div class="jam-criteria-grid">${cardsHtml}</div>`;
+        <a href="${esc(g.u)}" target="_blank" rel="noopener" class="mono-btn">Play ↗</a>`;
     }
 
-    function renderRows() {
-      const meta = CATEGORIES[state.cat];
-      const total = filteredGames.length;
-      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-      const start = (state.page - 1) * PAGE_SIZE;
-      const end = Math.min(total, start + PAGE_SIZE);
-      const slice = filteredGames.slice(start, end);
+    function update(reset = true) {
+      const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      rows = terms.length ? games.filter(g => terms.every(t => g._s.includes(t))) : [...games];
+      rows.sort(CATS[cat].sort);
+      if (reset) page = 1;
+      if (terms.length && rows.length <= 3) rows.forEach(g => open.add(g._i));
+
+      tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b.dataset.cat === cat));
+
+      const p = new URLSearchParams();
+      if (q.trim()) p.set('q', q.trim());
+      if (cat !== 'overall') p.set('cat', cat);
+      history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+
+      render();
+    }
+
+    function render() {
+      const total = rows.length;
+      const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+      page = Math.min(page, pages);
+      const start = (page - 1) * PER_PAGE;
+      const slice = rows.slice(start, start + PER_PAGE);
+      const c = CATS[cat];
 
       if (!slice.length) {
-        els.list.innerHTML = `<div class="jam-empty">No matches.</div>`;
-        els.pageInfo.textContent = '0';
-        els.firstPageBtn.disabled = true;
-        els.prevPageBtn.disabled = true;
-        els.nextPageBtn.disabled = true;
-        els.lastPageBtn.disabled = true;
+        listEl.innerHTML = `<div class="jam-empty">No matches.</div>`;
+        metaEl.textContent = '0';
+        prevBtn.disabled = nextBtn.disabled = true;
         return;
       }
 
-      els.list.innerHTML = slice.map(g => {
-        const rank = meta.getRank(g);
-        const isOpen = expandedIds.has(g._id);
-        const rankSub = state.cat !== 'overall' ? `<span class="jam-rank-sub">#${g.r}</span>` : '';
-
+      listEl.innerHTML = slice.map(g => {
+        const rk = c.rank(g);
+        const isOpen = open.has(g._i);
         return `
-          <div class="jam-item" data-game-id="${g._id}">
-            <button type="button" class="jam-row" data-toggle-id="${g._id}" aria-expanded="${isOpen}" aria-controls="drawer-${g._id}">
-              <span class="jam-rank${rank <= 3 ? ' is-podium' : ''}">#${rank}${rankSub}</span>
-              <span class="jam-game">
-                <span class="jam-title">${escapeHTML(g.t)}</span>
-                <span class="jam-author">${escapeHTML(g.a)}</span>
+          <div class="jam-item">
+            <button type="button" class="jam-row" data-id="${g._i}" aria-expanded="${isOpen}">
+              <span class="jam-rank${rk <= 3 ? ' is-top' : ''}">#${rk}</span>
+              <span class="jam-main">
+                <span class="jam-title">${esc(g.t)}</span>
+                <span class="jam-author">${esc(g.a)}</span>
               </span>
-              <span class="jam-score-main">${meta.formatScore(g)}</span>
-              <span class="jam-cell-num jam-col-cat${state.cat === 'e' ? ' is-active-col' : ''}">${g.e[0].toFixed(2)}</span>
-              <span class="jam-cell-num jam-col-cat${state.cat === 'th' ? ' is-active-col' : ''}">${g.th[0].toFixed(2)}</span>
-              <span class="jam-cell-num jam-col-cat${state.cat === 'au' ? ' is-active-col' : ''}">${g.au[0].toFixed(2)}</span>
-              <span class="jam-cell-num jam-col-cat${state.cat === 'c' ? ' is-active-col' : ''}">${g.c[0].toFixed(2)}</span>
-              <span class="jam-cell-num jam-col-cat${state.cat === 'v' ? ' is-active-col' : ''}">${g.v[0].toFixed(2)}</span>
-              <span class="jam-cell-num jam-col-ratings${state.cat === 'ratings' ? ' is-active-col' : ' is-muted'}">${g.n}</span>
-              <span class="jam-chev" aria-hidden="true">${isOpen ? '−' : '+'}</span>
+              <span class="jam-score">${c.val(g)}</span>
             </button>
-            <div id="drawer-${g._id}" class="jam-drawer" ${isOpen ? '' : 'hidden'}>
-              ${isOpen ? renderDrawer(g) : ''}
-            </div>
+            <div class="jam-detail" id="d-${g._i}" ${isOpen ? '' : 'hidden'}>${isOpen ? detailHtml(g) : ''}</div>
           </div>`;
       }).join('');
 
-      els.pageInfo.textContent = `${start + 1}–${end} / ${total.toLocaleString()} · ${state.page}/${totalPages}`;
-      els.firstPageBtn.disabled = state.page <= 1;
-      els.prevPageBtn.disabled = state.page <= 1;
-      els.nextPageBtn.disabled = state.page >= totalPages;
-      els.lastPageBtn.disabled = state.page >= totalPages;
+      metaEl.textContent = `${start + 1}–${start + slice.length} / ${total}`;
+      prevBtn.disabled = page <= 1;
+      nextBtn.disabled = page >= pages;
     }
 
-    async function copyText(text, label) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(label);
-      } catch {
-        const tmp = document.createElement('textarea');
-        tmp.value = text;
-        tmp.style.position = 'fixed';
-        tmp.style.opacity = '0';
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        tmp.remove();
-        showToast(label);
-      }
-    }
-
-    els.searchInput.addEventListener('input', () => {
-      state.q = els.searchInput.value;
-      applyFilterAndSort(true);
+    searchEl.addEventListener('input', () => { q = searchEl.value; update(true); });
+    tabsEl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-cat]');
+      if (!b) return;
+      cat = b.dataset.cat;
+      update(true);
     });
-
-    els.clearSearchBtn.addEventListener('click', () => {
-      state.q = '';
-      els.searchInput.value = '';
-      els.searchInput.focus();
-      applyFilterAndSort(true);
-    });
-
-    els.sortDirBtn.addEventListener('click', () => {
-      state.reverse = !state.reverse;
-      applyFilterAndSort(true);
-    });
-
-    els.catTabs.addEventListener('click', e => {
-      const btn = e.target.closest('button[data-cat]');
-      if (!btn) return;
-      state.cat = btn.dataset.cat;
-      applyFilterAndSort(true);
-    });
-
-    els.minRatingsGroup.addEventListener('click', e => {
-      const btn = e.target.closest('button[data-min]');
-      if (!btn) return;
-      state.minRatings = Number(btn.dataset.min);
-      applyFilterAndSort(true);
-    });
-
-    els.list.addEventListener('click', e => {
-      const copyBtn = e.target.closest('button[data-copy-game]');
-      if (copyBtn) {
-        const id = Number(copyBtn.dataset.copyGame);
-        const game = allGames[id];
-        if (game) {
-          const sameTitleCount = allGames.filter(x => x.t.toLowerCase() === game.t.toLowerCase()).length;
-          const url = new URL(window.location.href);
-          url.search = '';
-          url.searchParams.set('q', sameTitleCount > 1 ? `${game.t} ${game.a}` : game.t);
-          if (state.cat !== 'overall') url.searchParams.set('cat', state.cat);
-          copyText(url.toString(), 'Copied');
-        }
-        return;
-      }
-
-      const row = e.target.closest('button[data-toggle-id]');
+    listEl.addEventListener('click', e => {
+      const row = e.target.closest('button[data-id]');
       if (!row) return;
-      const id = Number(row.dataset.toggleId);
-      const drawer = document.getElementById(`drawer-${id}`);
-      const chev = row.querySelector('.jam-chev');
-      if (expandedIds.has(id)) {
-        expandedIds.delete(id);
+      const id = Number(row.dataset.id);
+      const d = document.getElementById(`d-${id}`);
+      if (open.has(id)) {
+        open.delete(id);
         row.setAttribute('aria-expanded', 'false');
-        if (drawer) drawer.hidden = true;
-        if (chev) chev.textContent = '+';
+        d.hidden = true;
       } else {
-        expandedIds.add(id);
+        open.add(id);
         row.setAttribute('aria-expanded', 'true');
-        if (drawer) {
-          if (!drawer.innerHTML.trim()) drawer.innerHTML = renderDrawer(allGames[id]);
-          drawer.hidden = false;
-        }
-        if (chev) chev.textContent = '−';
+        if (!d.innerHTML) d.innerHTML = detailHtml(games[id]);
+        d.hidden = false;
       }
     });
+    prevBtn.addEventListener('click', () => { page--; render(); scrollTo({ top: 0, behavior: 'smooth' }); });
+    nextBtn.addEventListener('click', () => { page++; render(); scrollTo({ top: 0, behavior: 'smooth' }); });
 
-    function goToPage(next) {
-      const totalPages = Math.max(1, Math.ceil(filteredGames.length / PAGE_SIZE));
-      state.page = Math.max(1, Math.min(totalPages, next));
-      renderRows();
-      document.querySelector('.jam-table-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    (async () => {
+      const p = new URLSearchParams(location.search);
+      q = p.get('q') || '';
+      if (CATS[p.get('cat')]) cat = p.get('cat');
+      searchEl.value = q;
 
-    els.firstPageBtn.addEventListener('click', () => goToPage(1));
-    els.prevPageBtn.addEventListener('click', () => goToPage(state.page - 1));
-    els.nextPageBtn.addEventListener('click', () => goToPage(state.page + 1));
-    els.lastPageBtn.addEventListener('click', () => goToPage(Math.ceil(filteredGames.length / PAGE_SIZE)));
-
-    els.copyViewBtn.addEventListener('click', () => copyText(window.location.href, 'Copied'));
-
-    document.addEventListener('keydown', e => {
-      if (e.key === '/' && document.activeElement !== els.searchInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const tag = document.activeElement?.tagName;
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          e.preventDefault();
-          els.searchInput.focus();
-          els.searchInput.select();
-        }
-      } else if (e.key === 'Escape' && document.activeElement === els.searchInput && state.q) {
-        state.q = '';
-        els.searchInput.value = '';
-        applyFilterAndSort(true);
-      }
-    });
-
-    async function init() {
-      readUrlState();
-      updateControlStyles();
-      try {
-        const res = await fetch('./assets/mfg-jam-data.json');
-        if (!res.ok) throw new Error(res.status);
-        allGames = await res.json();
-        computeDerivedFields(allGames);
-        applyFilterAndSort(true);
-      } catch {
-        els.list.innerHTML = `<div class="jam-empty">Failed to load data.</div>`;
-      }
-    }
-
-    init();
+      const res = await fetch('./assets/mfg-jam-data.json');
+      games = await res.json();
+      games.forEach((g, i) => { g._i = i; g._s = `${g.t} ${g.a}`.toLowerCase(); });
+      [...games].sort((a, b) => (b.n - a.n) || (a.r - b.r)).forEach((g, i) => { g._nr = i + 1; });
+      update(true);
+    })();
   </script>
 </body>
 </html>
