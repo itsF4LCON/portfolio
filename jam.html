@@ -152,6 +152,18 @@ https://github.com/itsF4LCON
       flex-shrink: 1;
     }
 
+    .jam-warn {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--scrafty-rust);
+      border: 1px solid var(--scrafty-rust);
+      padding: 0.1rem 0.38rem;
+      line-height: 1.3;
+    }
+
     .jam-score {
       text-align: right;
       font-family: 'JetBrains Mono', monospace;
@@ -301,6 +313,9 @@ https://github.com/itsF4LCON
 
   <script>
     const PER_PAGE = 50;
+    const WARNINGS = {
+      'https://proplayer955.itch.io/dhamaka-11': 'Suspected AI'
+    };
     const CATS = {
       overall: { rank: g => g.r, val: g => g.o.toFixed(3), sort: (a, b) => a.r - b.r },
       e:       { rank: g => g.e[1], val: g => g.e[0].toFixed(3), sort: (a, b) => (a.e[1] - b.e[1]) || (a.r - b.r) },
@@ -372,12 +387,14 @@ https://github.com/itsF4LCON
       listEl.innerHTML = slice.map(g => {
         const rk = c.rank(g);
         const isOpen = open.has(g._i);
+        const warn = WARNINGS[g.u];
         return `
           <div class="jam-item">
             <button type="button" class="jam-row" data-id="${g._i}" aria-expanded="${isOpen}">
               <span class="jam-rank${rk <= 3 ? ' is-top' : ''}">#${rk}</span>
               <span class="jam-main">
                 <span class="jam-title">${esc(g.t)}</span>
+                ${warn ? `<span class="jam-warn">${esc(warn)}</span>` : ''}
                 <span class="jam-author">${esc(g.a)}</span>
               </span>
               <span class="jam-score">${c.val(g)}</span>
