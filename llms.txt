@@ -6,6 +6,7 @@
 - Website: https://xivlabs.tech/
 - Resume: https://xivlabs.tech/resume
 - GitHub: https://github.com/itsF4LCON
+- Intigriti: https://app.intigriti.com/researcher/profile/itsf4lcon
 - LinkedIn: https://www.linkedin.com/in/rangeerts/
 - PyPI: https://pypi.org/user/itsF4LCON/
 - Google Developers: https://me.developers.google.com/u/GeertsRan
