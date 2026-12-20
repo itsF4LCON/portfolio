@@ -110,6 +110,8 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  flex-shrink: 0;
+  max-width: 65%;
 }
 
 .jam-author {
@@ -154,6 +156,14 @@
 
 .jam-detail[hidden] {
   display: none;
+}
+
+.jam-team {
+  flex: 1 0 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
 }
 
 .jam-scores {
@@ -215,5 +225,6 @@
   }
   .jam-title {
     font-size: 1.25rem;
+    max-width: 100%;
   }
 }

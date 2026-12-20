@@ -25,7 +25,9 @@ const nextBtn = document.getElementById('next');
 const esc = s => String(s ?? '').replace(/[&<>'"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[m]));
 
 function detailHtml(g) {
+  const team = g.a.includes(',') ? `<div class="jam-team">by ${esc(g.a)}</div>` : '';
   return `
+    ${team}
     <div class="jam-scores">
       <span>Ovr <strong>#${g.r}</strong> <em>${g.o.toFixed(3)}</em></span>
       <span>Enj <strong>${g.e[0].toFixed(2)}</strong> <em>#${g.e[1]}</em></span>
