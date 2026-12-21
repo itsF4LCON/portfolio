@@ -7,7 +7,7 @@ const PROJECTS = [
       '$ hive --listen 0.0.0.0:22,80',
       '[OK] ssh decoy armed (0 logins permitted)',
       '[OK] http nginx decoy armed',
-      '[TX] telemetry -> hive.xivlabs.tech'
+      '[TX] telemetry -> hive.rangeerts.me'
     ],
     links: [
       { label: 'Live Attack Map', href: './hive.html', solid: true },
@@ -34,7 +34,7 @@ const PROJECTS = [
     stack: 'Rust · Cloudflare Workers · D1 · KV · Workers AI',
     desc: 'Edge anti-phishing URL scanner (~100 ms cached, ~500 ms cold) combining URL signals, OpenPhish, and Llama 3.1 on Workers AI.',
     preview: [
-      'POST https://api.xivlabs.tech/scan',
+      'POST https://api.rangeerts.me/scan',
       '{"url":"https://paypa1-login.com/verify"}',
       '-> BLOCKED (104ms) // homoglyph + brand lookalike'
     ],
@@ -212,7 +212,7 @@ function renderLedger() {
     btn.textContent = 'Scanning...';
     const started = performance.now();
     try {
-      const res = await fetch('https://api.xivlabs.tech/scan', {
+      const res = await fetch('https://api.rangeerts.me/scan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url })

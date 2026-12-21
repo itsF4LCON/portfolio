@@ -1,5 +1,5 @@
 const HIVE_API = (['localhost', '127.0.0.1'].includes(location.hostname)
-  && new URLSearchParams(location.search).get('hive')) || 'https://hive.xivlabs.tech';
+  && new URLSearchParams(location.search).get('hive')) || 'https://hive.rangeerts.me';
 const hiveSeen = new Set();
 let hiveProjection = null;
 let latestPoints = null;
