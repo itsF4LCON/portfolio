@@ -3,4 +3,4 @@ Allow: /
 Disallow: /links
 Disallow: /links.html
 
-Sitemap: https://xivlabs.tech/sitemap.xml
+Sitemap: https://rangeerts.me/sitemap.xml

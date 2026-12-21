@@ -1,7 +1,7 @@
 (() => {
   const btn = document.getElementById('copyLinkBtn');
   if (!btn) return;
-  const url = 'https://xivlabs.tech/links';
+  const url = 'https://rangeerts.me/links';
   let timer = null;
   btn.addEventListener('click', async () => {
     try {

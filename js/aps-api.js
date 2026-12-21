@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     keyBox.style.display = 'none';
     keyActions.classList.add('hidden');
     try {
-      const res = await fetch('https://api.xivlabs.tech/keygen', { method: 'POST' });
+      const res = await fetch('https://api.rangeerts.me/keygen', { method: 'POST' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       currentKey = data.key;
