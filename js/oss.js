@@ -5,7 +5,7 @@ const REPOS = [
     tag: 'Pure Rust',
     slug: 'storytold/photocraft',
     fallbackStars: '85k ★',
-    summary: '40 merged · 9 review',
+    summary: '49 merged',
     desc: 'Clean-room Photoshop in pure Rust — credited across v0.7.0, v0.8.2, and v0.9.0.',
     allPrsUrl: 'https://github.com/storytold/photocraft/pulls?q=author%3AitsF4LCON',
     allPrsLabel: 'All 49 PRs on GitHub ↗',
