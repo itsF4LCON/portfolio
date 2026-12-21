@@ -24,7 +24,7 @@ https://github.com/itsF4LCON
   <meta property="og:title" content="Ran Geerts (F4LCON) — Resume">
   <meta property="og:description" content="Resume of Ran Geerts (F4LCON) — 17-year-old self-taught developer and security researcher from Belgium.">
   <meta property="og:url" content="https://rangeerts.me/resume">
-  <meta property="og:image" content="https://github.com/itsF4LCON.png?size=400">
+  <meta property="og:image" content="https://rangeerts.me/assets/ran.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,11 +36,12 @@ https://github.com/itsF4LCON
 <body>
   <a href="#main-content" class="skip-link no-print">Skip to content</a>
   <div class="mist-backdrop">
-    <main class="paper-sheet w-full max-w-4xl min-h-[88svh] flex flex-col justify-between">
+    <main class="paper-sheet w-full max-w-4xl min-h-[88svh] flex flex-col justify-between overflow-hidden">
 
-      <header class="no-print flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e2dfd7]">
+      <header class="no-print flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8 border-b border-[#e8e5de]">
         <a href="./index.html" class="mono-btn">&lt;&lt; Home</a>
         <div class="flex flex-wrap items-center gap-2">
+          <a href="./about.html" class="mono-btn">About &gt;</a>
           <a href="./projects.html" class="mono-btn">Projects &gt;</a>
           <a href="./research.html" class="mono-btn">Research &gt;</a>
           <a href="./oss.html" class="mono-btn">Open Source &gt;</a>
@@ -49,181 +50,181 @@ https://github.com/itsF4LCON
         </div>
       </header>
 
-      <article id="main-content" class="sheet p-6 sm:p-10 space-y-6 flex-grow">
+      <article id="main-content" class="resume-layout">
 
-        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#141413] pb-4">
-          <div class="space-y-1">
-            <div class="flex items-baseline gap-3">
+        <aside class="resume-side">
+          <img src="./assets/ran.jpg" alt="Ran Geerts" class="resume-photo">
+
+          <div class="side-stats">
+            <div>
+              <div class="side-stat-num side-stat-num--accent">51</div>
+              <div class="side-stat-label">OSS PRs</div>
+            </div>
+            <div>
+              <div class="side-stat-num">1</div>
+              <div class="side-stat-label">Preprint</div>
+            </div>
+            <div>
+              <div class="side-stat-num">19k+</div>
+              <div class="side-stat-label">Evals</div>
+            </div>
+            <div>
+              <div class="side-stat-num">#2</div>
+              <div class="side-stat-label">Jam Jar</div>
+            </div>
+          </div>
+
+          <div class="side-group">
+            <div class="side-label">Contact</div>
+            <div class="side-links">
+              <a href="mailto:rangeerts@proton.me">rangeerts@proton.me</a>
+              <a href="https://rangeerts.me">rangeerts.me</a>
+              <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener">github.com/itsF4LCON</a>
+              <a href="https://app.intigriti.com/researcher/profile/itsf4lcon" target="_blank" rel="noopener">intigriti / itsf4lcon</a>
+              <a href="https://www.linkedin.com/in/rangeerts/" target="_blank" rel="noopener">linkedin.com/in/rangeerts</a>
+            </div>
+          </div>
+
+          <div class="side-group">
+            <div class="side-label">Stack</div>
+            <div class="side-meta">
+              Python, Rust, JS, C#, Swift, GDScript<br>
+              PyTorch, Transformers, scikit-learn<br>
+              Cloudflare Workers, D1, KV, Linux<br>
+              Bug bounties, prompt injection, honeypots
+            </div>
+          </div>
+
+          <div class="side-group">
+            <div class="side-label">Languages</div>
+            <div class="side-meta">Dutch (native), English (fluent)</div>
+          </div>
+        </aside>
+
+        <div class="resume-main">
+
+          <section class="main-intro">
+            <div class="flex items-baseline gap-2.5 flex-wrap">
               <h1 class="font-editorial text-4xl sm:text-5xl tracking-tight text-[#141413] leading-none">Ran Geerts</h1>
-              <span class="font-mono text-xs uppercase tracking-widest text-[#7a7872]">/ F4LCON</span>
+              <span class="font-mono text-xs uppercase tracking-widest" style="color:#c2410c;">F4LCON</span>
             </div>
-            <p class="text-sm text-[#3f3e3b] font-light">17-year-old self-taught developer from Belgium · Systems, AI security &amp; software engineering.</p>
-          </div>
-          <div class="font-mono text-[11px] text-[#7a7872] flex flex-wrap sm:flex-col sm:items-end gap-x-4 gap-y-1">
-            <a href="mailto:rangeerts@proton.me" class="hover:text-[#141413] underline underline-offset-2">rangeerts@proton.me</a>
-            <div class="flex flex-wrap gap-x-3 gap-y-1">
-              <a href="https://rangeerts.me" class="hover:text-[#141413] underline underline-offset-2">rangeerts.me</a>
-              <a href="https://github.com/itsF4LCON" class="hover:text-[#141413] underline underline-offset-2">github.com/itsF4LCON</a>
-              <a href="https://app.intigriti.com/researcher/profile/itsf4lcon" class="hover:text-[#141413] underline underline-offset-2">intigriti</a>
-              <a href="https://www.linkedin.com/in/rangeerts/" class="hover:text-[#141413] underline underline-offset-2">linkedin</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
-          <div class="bg-[#fbfaf7] px-3.5 py-2.5">
-            <div class="font-mono text-[9px] uppercase tracking-widest text-[#7a7872]">Published</div>
-            <div class="font-mono text-sm text-[#141413] font-medium mt-0.5">1 Preprint (DOI)</div>
-          </div>
-          <div class="bg-[#fbfaf7] px-3.5 py-2.5">
-            <div class="font-mono text-[9px] uppercase tracking-widest text-[#7a7872]">OSS Merged</div>
-            <div class="font-mono text-sm text-[#141413] font-medium mt-0.5">51 PRs</div>
-          </div>
-          <div class="bg-[#fbfaf7] px-3.5 py-2.5">
-            <div class="font-mono text-[9px] uppercase tracking-widest text-[#7a7872]">Eval Scale</div>
-            <div class="font-mono text-sm text-[#141413] font-medium mt-0.5">19,125 inferences</div>
-          </div>
-          <div class="bg-[#fbfaf7] px-3.5 py-2.5">
-            <div class="font-mono text-[9px] uppercase tracking-widest text-[#7a7872]">Scan Speed</div>
-            <div class="font-mono text-sm text-[#141413] font-medium mt-0.5">~1s / 35k commits</div>
-          </div>
-        </section>
-
-        <section class="space-y-1">
-          <h2 class="note-label text-[#141413] border-b border-[#141413] pb-1.5">Research</h2>
-
-          <div class="entry py-2.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 class="font-medium text-sm text-[#141413]">
-                <a href="https://doi.org/10.5281/zenodo.25401127" class="print-url hover:underline" data-url="doi.org/10.5281/zenodo.25401127">SAVE-Guard</a>
-                <span class="font-mono text-[11px] text-[#7a7872] ml-1.5">(<a href="https://github.com/itsF4LCON/save-guard" class="hover:underline">repo</a>)</span>
-              </h3>
-              <span class="text-[11px] font-mono text-[#7a7872]">Python · PyTorch · DeBERTa-v3 · ModernBERT · 2026</span>
-            </div>
-            <p class="mt-0.5 text-xs sm:text-[13px] text-[#3f3e3b] font-light leading-snug">
-              Structured-data prompt-injection benchmark &amp; zero-training pre-processor. <strong class="font-medium text-[#141413]">7 models, 19,125 raw inferences</strong>; cuts largest FPR spikes <strong class="font-medium text-[#141413]">3.3×–11×</strong>, lifts Sentinel recall <strong class="font-medium text-[#141413]">0% → 84%–88%</strong>.
+            <p class="item-desc" style="font-size:13.5px;margin-top:0.2rem;">
+              I'm 17, self-taught, and from Belgium. I mostly build security tools and systems software in Rust and Python. Lately I'm focusing on bug bounties and larger projects.
             </p>
-          </div>
-        </section>
+          </section>
 
-        <section class="space-y-1">
-          <h2 class="note-label text-[#141413] border-b border-[#141413] pb-1.5">Selected Projects</h2>
-
-          <div class="entry py-2.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 class="font-medium text-sm text-[#141413]"><a href="https://github.com/itsF4LCON/swordfish" class="print-url hover:underline" data-url="github.com/itsF4LCON/swordfish">swordfish</a></h3>
-              <span class="text-[11px] font-mono text-[#7a7872]">Rust · gix · Aho-Corasick · rayon</span>
+          <section class="main-sec">
+            <h2 class="sec-title">Research</h2>
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title">
+                  <a href="https://doi.org/10.5281/zenodo.25401127" class="print-url" data-url="doi.org/10.5281/zenodo.25401127">SAVE-Guard</a>
+                </h3>
+                <span class="item-meta">Python · PyTorch · 2026</span>
+              </div>
+              <p class="item-desc">
+                Structured-data prompt-injection benchmark and zero-training pre-processor. 7 models, 19,125 raw inferences. Cuts the largest FPR spikes 3.3× to 11× and lifts Sentinel recall from 0% to 84%–88%.
+              </p>
             </div>
-            <p class="mt-0.5 text-xs sm:text-[13px] text-[#3f3e3b] font-light leading-snug">
-              Git secret scanner &amp; leak-timeline mapper. <strong class="font-medium text-[#141413]">35k commits / 71k blobs in ~1 s</strong>; <strong class="font-medium text-[#141413]">94.3% recall, 99.5% precision (0.968 F1)</strong>.
-            </p>
-          </div>
+          </section>
 
-          <div class="entry py-2.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 class="font-medium text-sm text-[#141413]"><a href="https://github.com/itsF4LCON/hive" class="print-url hover:underline" data-url="github.com/itsF4LCON/hive">hive</a> &amp; <a href="https://github.com/itsF4LCON/hive-blocklist" class="print-url hover:underline" data-url="github.com/itsF4LCON/hive-blocklist">hive-blocklist</a></h3>
-              <span class="text-[11px] font-mono text-[#7a7872]">Rust · Python · Cloudflare · GitHub Actions</span>
+          <section class="main-sec">
+            <h2 class="sec-title">Selected projects</h2>
+
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title"><a href="https://github.com/itsF4LCON/swordfish" class="print-url" data-url="github.com/itsF4LCON/swordfish">swordfish</a></h3>
+                <span class="item-meta">Rust · gix · rayon</span>
+              </div>
+              <p class="item-desc">Git secret scanner and leak-timeline mapper. 35k commits / 71k blobs in ~1 s, 94.3% recall, 99.5% precision.</p>
             </div>
-            <p class="mt-0.5 text-xs sm:text-[13px] text-[#3f3e3b] font-light leading-snug">
-              SSH/HTTP honeypot (<strong class="font-medium text-[#141413]">0 logins permitted</strong>) streaming to <span class="font-mono text-[11px]">hive.rangeerts.me</span>, with weekly automated blocklists (<strong class="font-medium text-[#141413]">7-day</strong> IP expiry).
-            </p>
-          </div>
 
-          <div class="entry py-2.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 class="font-medium text-sm text-[#141413]"><a href="https://github.com/itsF4LCON/aps" class="print-url hover:underline" data-url="github.com/itsF4LCON/aps">aps</a></h3>
-              <span class="text-[11px] font-mono text-[#7a7872]">Rust · Cloudflare Workers · D1 · KV · Workers AI</span>
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title"><a href="https://github.com/itsF4LCON/hive" class="print-url" data-url="github.com/itsF4LCON/hive">hive</a> &amp; <a href="https://github.com/itsF4LCON/hive-blocklist">hive-blocklist</a></h3>
+                <span class="item-meta">Rust · Python · Cloudflare</span>
+              </div>
+              <p class="item-desc">SSH/HTTP honeypot (0 logins permitted) streaming to hive.rangeerts.me with weekly blocklists (7-day expiry).</p>
             </div>
-            <p class="mt-0.5 text-xs sm:text-[13px] text-[#3f3e3b] font-light leading-snug">
-              Edge anti-phishing API. <strong class="font-medium text-[#141413]">~100 ms</strong> cached / <strong class="font-medium text-[#141413]">~500 ms</strong> cold; tested on <strong class="font-medium text-[#141413]">12,807 phishing URLs</strong> and Tranco top 10,000.
-            </p>
-          </div>
 
-          <div class="entry py-2.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 class="font-medium text-sm text-[#141413]"><a href="https://github.com/itsF4LCON/Prodigy" class="print-url hover:underline" data-url="github.com/itsF4LCON/Prodigy">Prodigy</a></h3>
-              <span class="text-[11px] font-mono text-[#7a7872]">Systems · D3D12 · HLSL/DXIL · Win64</span>
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title"><a href="https://github.com/itsF4LCON/aps" class="print-url" data-url="github.com/itsF4LCON/aps">aps</a></h3>
+                <span class="item-meta">Rust · Workers AI · D1/KV</span>
+              </div>
+              <p class="item-desc">Edge anti-phishing API (~100 ms cached, ~500 ms cold), tested on 12,807 phishing URLs and the Tranco top 10,000.</p>
             </div>
-            <p class="mt-0.5 text-xs sm:text-[13px] text-[#3f3e3b] font-light leading-snug">
-              Xbox Series X|S → Windows compatibility layer (<strong class="font-medium text-[#141413]">0 CPU emulation</strong>) with RDNA2 → <strong class="font-medium text-[#141413]">DXIL</strong> shader recompilation &amp; CoW VFS.
-            </p>
-          </div>
 
-          <div class="entry py-2.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 class="font-medium text-sm text-[#141413]"><a href="https://github.com/itsF4LCON/uav-control" class="print-url hover:underline" data-url="github.com/itsF4LCON/uav-control">uav-control</a></h3>
-              <span class="text-[11px] font-mono text-[#7a7872]">Python · Godot 4 · MAVLink · Raspberry Pi 5</span>
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title"><a href="https://github.com/itsF4LCON/Prodigy" class="print-url" data-url="github.com/itsF4LCON/Prodigy">Prodigy</a></h3>
+                <span class="item-meta">Rust · D3D12 · DXIL</span>
+              </div>
+              <p class="item-desc">Xbox Series X|S to Windows compatibility layer (0 CPU emulation) with RDNA2 to DXIL shader recompilation.</p>
             </div>
-            <p class="mt-0.5 text-xs sm:text-[13px] text-[#3f3e3b] font-light leading-snug">
-              <strong class="font-medium text-[#141413]">6-DOF</strong> fixed-wing autopilot (L1/TECS) with Web GCS and Godot 4 3D telemetry viewer at <strong class="font-medium text-[#141413]">921,600 baud</strong>.
-            </p>
-          </div>
-        </section>
 
-        <section class="space-y-1">
-          <h2 class="note-label text-[#141413] border-b border-[#141413] pb-1.5">Open Source</h2>
-
-          <div class="entry py-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <div class="text-xs sm:text-[13px] text-[#3f3e3b] font-light">
-              <a href="https://github.com/storytold/photocraft" class="font-medium text-[#141413] hover:underline">PhotoCraft</a>
-              <span class="font-mono text-[11px] text-[#7a7872] ml-1">(83k ★)</span> ·
-              <strong class="font-medium text-[#141413]">49 merged PRs</strong> across 3 releases (v0.7.0–v0.9.0).
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title"><a href="https://github.com/itsF4LCON/uav-control" class="print-url" data-url="github.com/itsF4LCON/uav-control">uav-control</a></h3>
+                <span class="item-meta">Python · Godot 4 · MAVLink</span>
+              </div>
+              <p class="item-desc">6-DOF fixed-wing autopilot (L1/TECS) with a Web GCS and 3D telemetry viewer at 921,600 baud.</p>
             </div>
-            <span class="font-mono text-[11px] text-[#7a7872] shrink-0">Dialogs · Tools · File I/O</span>
-          </div>
+          </section>
 
-          <div class="entry py-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <div class="text-xs sm:text-[13px] text-[#3f3e3b] font-light">
-              <a href="https://github.com/nushell/nushell/pull/19205" class="font-medium text-[#141413] hover:underline">nushell</a>
-              <span class="font-mono text-[11px] text-[#7a7872]">(41k ★)</span>,
-              <a href="https://github.com/gvozdetsky/ruxen/pull/271" class="font-medium text-[#141413] hover:underline">ruxen</a>,
-              <a href="https://github.com/PolyMeilex/rfd/pull/341" class="font-medium text-[#141413] hover:underline">rfd</a> ·
-              CLI diagnostics, HTTP tables &amp; XDG filter fixes.
+          <section class="main-sec">
+            <h2 class="sec-title">Open source</h2>
+
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title"><a href="https://github.com/storytold/photocraft">PhotoCraft</a> <span class="item-meta">(83k ★)</span></h3>
+                <span class="item-meta">49 merged PRs</span>
+              </div>
+              <p class="item-desc">Dialogs, tools, and file I/O across v0.7.0 to v0.9.0.</p>
             </div>
-            <span class="font-mono text-[11px] text-[#7a7872] shrink-0">CLI / Desktop</span>
-          </div>
-        </section>
 
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
-          <div class="space-y-2">
-            <h2 class="note-label text-[#141413] border-b border-[#141413] pb-1.5">Stack</h2>
-            <dl class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 text-xs">
-              <dt class="text-[#7a7872] font-mono text-[11px]">Languages</dt>
-              <dd class="text-[#3f3e3b] font-light">Python, Rust, JS, C#, Swift, GDScript</dd>
-              <dt class="text-[#7a7872] font-mono text-[11px]">AI / ML</dt>
-              <dd class="text-[#3f3e3b] font-light">PyTorch, Transformers, scikit-learn, eval harnesses</dd>
-              <dt class="text-[#7a7872] font-mono text-[11px]">Infra / Edge</dt>
-              <dd class="text-[#3f3e3b] font-light">Cloudflare Workers, D1, KV, Linux, GitHub Actions</dd>
-              <dt class="text-[#7a7872] font-mono text-[11px]">Security</dt>
-              <dd class="text-[#3f3e3b] font-light">Prompt injection, secret scanning, honeypots, OSINT</dd>
-            </dl>
-          </div>
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title">
+                  <a href="https://github.com/nushell/nushell/pull/19205">nushell</a>,
+                  <a href="https://github.com/gvozdetsky/ruxen/pull/271">ruxen</a>,
+                  <a href="https://github.com/PolyMeilex/rfd/pull/341">rfd</a>
+                </h3>
+                <span class="item-meta">CLI / Desktop</span>
+              </div>
+              <p class="item-desc">CLI diagnostics, HTTP tables, and XDG filter fixes.</p>
+            </div>
+          </section>
 
-          <div class="space-y-2">
-            <h2 class="note-label text-[#141413] border-b border-[#141413] pb-1.5">Recognition &amp; Spoken</h2>
-            <dl class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 text-xs">
-              <dt class="text-[#7a7872] font-mono text-[11px]">Jam Jar '26</dt>
-              <dd class="text-[#3f3e3b] font-light"><strong class="font-medium text-[#141413]">2nd Place Overall</strong> (48h Godot 4) · #1 Theme (4.083)</dd>
-              <dt class="text-[#7a7872] font-mono text-[11px]">MFG Jam '26</dt>
-              <dd class="text-[#3f3e3b] font-light"><strong class="font-medium text-[#141413]">#21 Theme · #30 Enjoyment · #31 Audio</strong> (1,271 entries)</dd>
-              <dt class="text-[#7a7872] font-mono text-[11px]">Dutch</dt>
-              <dd class="text-[#3f3e3b] font-light">Native</dd>
-              <dt class="text-[#7a7872] font-mono text-[11px]">English</dt>
-              <dd class="text-[#3f3e3b] font-light">Fluent</dd>
-            </dl>
-          </div>
-        </section>
+          <section class="main-sec">
+            <h2 class="sec-title">Recognition</h2>
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title">Jam Jar '26 — Left Behind: The Case</h3>
+                <span class="item-meta">2nd overall</span>
+              </div>
+              <p class="item-desc">48-hour Godot 4 game jam, #1 Theme (4.083).</p>
+            </div>
+            <div class="item">
+              <div class="item-head">
+                <h3 class="item-title">MFG Jam '26 — TURN IT UP!</h3>
+                <span class="item-meta">1,271 entries</span>
+              </div>
+              <p class="item-desc">#21 Theme, #30 Enjoyment, #31 Audio.</p>
+            </div>
+          </section>
+
+        </div>
 
       </article>
 
-      <footer class="no-print flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e2dfd7] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
+      <footer class="no-print flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-t border-[#e8e5de] font-mono text-[10px] uppercase tracking-widest text-[#7a7872]">
         <span>F4LCON / RESUME / 2026</span>
         <div class="flex gap-5">
           <a href="./index.html" class="hover:text-[#141413]">Home</a>
+          <a href="./about.html" class="hover:text-[#141413]">About</a>
           <a href="./research.html" class="hover:text-[#141413]">Research</a>
           <a href="https://github.com/itsF4LCON" target="_blank" rel="noopener" class="hover:text-[#141413]">GitHub ↗</a>
-          <a href="https://app.intigriti.com/researcher/profile/itsf4lcon" target="_blank" rel="noopener" class="hover:text-[#141413]">Intigriti ↗</a>
-          <a href="https://www.linkedin.com/in/rangeerts/" target="_blank" rel="noopener" class="hover:text-[#141413]">LinkedIn ↗</a>
         </div>
       </footer>
 
