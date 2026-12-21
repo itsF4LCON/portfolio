@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#ffc400"/>
+  <g fill="none" stroke="#000000" stroke-width="34" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- Top row (y: 53..220): H I -->
+    <!-- H with OSOS-style stencil crossbar -->
+    <path d="M43,36 L43,237"/>
+    <path d="M236,36 L236,237"/>
+    <path d="M84,136.5 L236,136.5"/>
+    <!-- I -->
+    <path d="M290,53 L464,53"/>
+    <path d="M377,53 L377,220"/>
+    <path d="M290,220 L464,220"/>
+
+    <!-- Bottom row (y: 290..458): V E -->
+    <!-- V (smooth rounded apex) -->
+    <path d="M43,273 L123,440 Q139.5,470 156,440 L236,273"/>
+    <!-- E (OSOS stadium curve + stenciled middle bar) -->
+    <path d="M464,290 L374,290 A84,84 0 0,0 374,458 L464,458"/>
+    <path d="M342,374 L452,374"/>
+  </g>
+</svg>

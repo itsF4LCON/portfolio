@@ -1,14 +1,8 @@
 const PROJECTS = [
   {
-    id: 'hive', name: 'hive', lang: 'Rust', category: 'Threat Intelligence',
-    stack: 'Rust · Cloudflare Workers · D3 · TopoJSON',
-    desc: 'Low-interaction SSH and HTTP honeypot (0 logins permitted) streaming live telemetry to a Cloudflare Worker map.',
-    preview: [
-      '$ hive --listen 0.0.0.0:22,80',
-      '[OK] ssh decoy armed (0 logins permitted)',
-      '[OK] http nginx decoy armed',
-      '[TX] telemetry -> hive.rangeerts.me'
-    ],
+    id: 'hive', name: 'hive', mark: 'HV', logo: './assets/logos/hive.svg', tag: 'Fake server', category: 'Online security',
+    desc: 'A fake server that pretends to be an easy target on the internet. Nobody can actually log in. It just watches bots and hackers knock on the door and plots where they come from on a live world map.',
+    note: 'Runs 24/7 and feeds the live map and weekly reports. Technical details are on GitHub.',
     links: [
       { label: 'Live Attack Map', href: './hive.html', solid: true },
       { label: 'Weekly Reports', href: './reports.html' },
@@ -16,95 +10,60 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'swordfish', name: 'swordfish', lang: 'Rust', category: 'Secret Scanning',
-    stack: 'Rust · gix · Aho-Corasick · rayon',
-    desc: 'Git history secret scanner and leak-timeline mapper. 35k commits / 71k blobs in ~1 s; 94.3% recall, 99.5% precision (0.968 F1).',
-    preview: [
-      '$ swordfish scan ./repo',
-      '● [1/2] aws-access-key-id  AKIA****  [REMOVED, STILL IN HISTORY]',
-      '  introduced 2025-03-05 · removed 2025-03-26 · exposed 21.00 days',
-      '  reachable  refs/heads/main, refs/tags/v1.0.0'
-    ],
+    id: 'swordfish', name: 'swordfish', mark: 'SF', logo: './assets/logos/swordfish.svg', tag: 'Leak finder', category: 'Online security',
+    desc: 'Scans a project\'s full change history to find passwords and private keys that were accidentally saved. Even if someone deleted the password later, it spots it and shows how long it was exposed.',
+    note: 'Built for developers who want to catch leaks fast. Technical details are on GitHub.',
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/swordfish', solid: true, ext: true }
     ]
   },
   {
-    id: 'aps', name: 'aps', lang: 'Rust', category: 'Threat Intelligence',
-    stack: 'Rust · Cloudflare Workers · D1 · KV · Workers AI',
-    desc: 'Edge anti-phishing URL scanner (~100 ms cached, ~500 ms cold) combining URL signals, OpenPhish, and Llama 3.1 on Workers AI.',
-    preview: [
-      'POST https://api.rangeerts.me/scan',
-      '{"url":"https://paypa1-login.com/verify"}',
-      '-> BLOCKED (104ms) // homoglyph + brand lookalike'
-    ],
+    id: 'aps', name: 'aps', mark: 'AP', logo: './assets/logos/aps.svg', tag: 'Scam checker', category: 'Online security',
+    desc: 'Checks links in under a second to see if a website is a fake or phishing scam. It looks for lookalike web addresses, checks known scam lists, and uses AI to flag sketchy pages before you click.',
+    note: 'Try it for free in the box below. Technical details are on GitHub.',
     links: [
-      { label: 'Get Free API Key', href: './aps-api.html', solid: true },
-      { label: 'Try Live ↓', href: '#aps-demo' },
+      { label: 'Try it below ↓', href: '#aps-demo', solid: true },
+      { label: 'Get Free API Key', href: './aps-api.html' },
       { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/aps', ext: true }
     ]
   },
   {
-    id: 'hive-blocklist', name: 'hive-blocklist', lang: 'Python', category: 'Threat Intelligence',
-    stack: 'Python · GitHub Actions · ipset / iptables / nginx',
-    desc: 'Self-updating weekly blocklist of IPs hitting hive in iptables, nginx, and plain-text formats (7-day expiry).',
-    preview: [
-      'curl -fsSL .../hive-blocklist/main/lists/ipset.txt | sudo ipset restore',
-      'sudo iptables -I INPUT -m set --match-set hive-blocklist src -j DROP'
-    ],
+    id: 'hive-blocklist', name: 'hive-blocklist', mark: 'BL', logo: './assets/logos/hive.svg', tag: 'Blocklist', category: 'Online security',
+    desc: 'A list of internet addresses caught attacking my fake server, updated every week. Anyone running a server can load it to block those troublemakers automatically. Old entries drop off after seven days.',
+    note: 'Updates automatically every week. Technical details are on GitHub.',
     links: [
       { label: 'Weekly Reports', href: './reports.html', solid: true },
       { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/hive-blocklist', ext: true }
     ]
   },
   {
-    id: 'claude-bounty', name: 'claude-bounty', lang: 'Python', category: 'AppSec Guardrails',
-    stack: 'Python · Claude Code Hooks · PreToolUse · SCOPE.md',
-    desc: 'Fail-closed PreToolUse scope guardrail for Claude Code that blocks Bash, WebFetch, and WebSearch outside SCOPE.md.',
-    preview: [
-      '[PreToolUse] scope_guard.py -> checking target vs SCOPE.md',
-      '  in-scope   : *.example-program.com  [ALLOWED]',
-      '  out-of-scope: prod.unrelated.net    [BLOCKED: fail-closed]'
-    ],
+    id: 'osos', name: 'OSOS', mark: 'OS', logo: './assets/logos/osos.png', tag: 'Game server OS', category: 'Gaming / Tools',
+    desc: 'A lightweight desktop app and tiny built-in operating system for hosting a private Minecraft server on your own PC. Run it alongside Windows without heavy virtual machine software or sharing your home IP address.',
+    note: 'Built to make self-hosting simple. Technical details are on GitHub.',
     links: [
-      { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/claude-bounty', solid: true, ext: true }
+      { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/osos', solid: true, ext: true }
     ]
   },
   {
-    id: 'prodigy', name: 'Prodigy', lang: 'Rust', category: 'Systems / Emulation',
-    stack: 'Rust · D3D12 · HLSL/DXIL · Win64',
-    desc: 'Xbox Series X|S → Windows compatibility layer in Rust (no CPU emulation) with RDNA2 → DXIL shader recompilation and CoW VFS.',
-    preview: [
-      '$ prodigy run D:\\Games\\MyTitle',
-      '[VFS] CoW overlay mounted (GAME:, S:\\, T:\\)',
-      '[GPU] RDNA2 -> DXIL (vs_6_6 mesh fallback + Wave64->Wave32)'
-    ],
+    id: 'prodigy', name: 'Prodigy', mark: 'PR', logo: './assets/logos/prodigy.svg', tag: 'Xbox on PC', category: 'Gaming / Systems',
+    desc: 'A work-in-progress tool that aims to run Xbox Series X|S games directly on a Windows PC. Instead of copying the whole console, it translates what the game needs so Windows can run it natively.',
+    note: 'Early experiment in game compatibility. Technical details are on GitHub.',
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/Prodigy', solid: true, ext: true }
     ]
   },
   {
-    id: 'uav-control', name: 'uav-control', lang: 'Python', category: 'Robotics / Flight',
-    stack: 'Python · Godot 4 · MAVLink · Raspberry Pi 5',
-    desc: '6-DOF fixed-wing autopilot (L1/TECS), Web GCS, and Godot 4 3D telemetry viewer over 921,600 baud MAVLink.',
-    preview: [
-      '$ python3 pi5_bridge.py --mavlink /dev/ttyAMA0 --baud 921600',
-      '[L1/TECS] climb -> WP1(7,5) -> WP2(-6,-4) -> RTH glide',
-      '[GCS] http://127.0.0.1:8080 · UDP telemetry active'
-    ],
+    id: 'uav-control', name: 'uav-control', mark: 'UV', logo: './assets/logos/uav-control.svg', tag: 'Plane autopilot', category: 'Robotics / Flight',
+    desc: 'Software that helps fly a model airplane between waypoints, keeps track of its speed and altitude, and sends live flight data back to a web dashboard and a 3D viewer on the ground.',
+    note: 'Includes both a ground control screen and a 3D view. Technical details are on GitHub.',
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/uav-control', solid: true, ext: true }
     ]
   },
   {
-    id: 'abridge', name: 'Abridge', lang: 'Python', category: 'Hardware / Video',
-    stack: 'Android Camera2 · MediaCodec H.264 · PyAV · ADB',
-    desc: 'USB hardware H.264 virtual webcam for Windows and Linux from an old Android phone (0 CPU pixel copies, <2 ms decode).',
-    preview: [
-      '$ python main.py --1080p --headless',
-      '[ADB] forward tcp:9000 -> MediaCodec H.264 (0 copies)',
-      '[CAM] PyAV decode <2ms -> Virtual Camera active'
-    ],
+    id: 'abridge', name: 'Abridge', mark: 'AB', logo: './assets/logos/abridge.svg', tag: 'Phone webcam', category: 'Everyday tools',
+    desc: 'Turns an old Android phone into a sharp, low-lag webcam for your Windows or Linux computer over a USB cable. A good way to get a better video call camera without buying a new one.',
+    note: 'Just plug in with USB. Technical details are on GitHub.',
     links: [
       { label: 'GitHub ↗', href: 'https://github.com/itsF4LCON/Abridge', solid: true, ext: true }
     ]
@@ -117,6 +76,13 @@ function escapeHTML(str) {
   return (str || '').replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
 }
 
+function renderLogo(p, sizeClass) {
+  if (p.logo) {
+    return `<span class="project-logo ${sizeClass}"><img src="${escapeHTML(p.logo)}" alt="${escapeHTML(p.name)} logo"></span>`;
+  }
+  return `<span class="project-logo ${sizeClass}" aria-hidden="true">${escapeHTML(p.mark || p.name.slice(0, 2).toUpperCase())}</span>`;
+}
+
 function renderLedger() {
   const ledger = document.getElementById('projectLedger');
   const cur = PROJECTS.find(p => p.id === selectedId) || PROJECTS[0];
@@ -124,8 +90,11 @@ function renderLedger() {
   if (!ledger.children.length) {
     ledger.innerHTML = PROJECTS.map(p => `
       <button type="button" data-id="${p.id}" aria-pressed="${p.id === cur.id}" class="ledger-row ${p.id === cur.id ? 'is-selected' : ''}">
-        <span class="font-medium text-sm truncate">${escapeHTML(p.name)}</span>
-        <span class="font-mono text-[10px] uppercase tracking-wider ledger-muted text-[#7a7872] shrink-0">${escapeHTML(p.lang)}</span>
+        <span class="ledger-row-main">
+          ${renderLogo(p, 'project-logo-sm')}
+          <span class="font-medium text-sm truncate">${escapeHTML(p.name)}</span>
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-wider ledger-muted text-[#7a7872] shrink-0">${escapeHTML(p.tag)}</span>
       </button>
     `).join('');
 
@@ -158,21 +127,30 @@ function renderLedger() {
     });
   }
 
+  const logoEl = document.getElementById('dossierLogo');
+  if (logoEl) {
+    if (cur.logo) {
+      logoEl.innerHTML = `<img src="${escapeHTML(cur.logo)}" alt="${escapeHTML(cur.name)} logo">`;
+      logoEl.removeAttribute('aria-hidden');
+    } else {
+      logoEl.textContent = cur.mark || cur.name.slice(0, 2).toUpperCase();
+      logoEl.setAttribute('aria-hidden', 'true');
+    }
+  }
+
   document.getElementById('dossierCategory').textContent = cur.category;
   document.getElementById('dossierTitle').textContent = cur.name;
   document.getElementById('dossierDesc').textContent = cur.desc;
-  document.getElementById('dossierStack').textContent = cur.stack;
+  document.getElementById('dossierNote').textContent = cur.note || '';
 
-  const prev = document.getElementById('dossierPreview');
-  if (cur.image) {
-    prev.innerHTML = `<img src="${cur.image}" alt="${escapeHTML(cur.name)}" class="w-full max-h-56 object-cover border border-[#e2dfd7]">`;
+  const actionsEl = document.getElementById('dossierActions');
+  if (cur.links.length) {
+    actionsEl.innerHTML = cur.links.map(l => `
+      <a href="${l.href}" ${l.ext ? 'target="_blank" rel="noopener"' : ''} class="${l.solid ? 'mono-btn-solid' : 'mono-btn'}">${escapeHTML(l.label)}</a>
+    `).join('');
   } else {
-    prev.innerHTML = `<pre class="paper-pre">${cur.preview.map(escapeHTML).join('\n')}</pre>`;
+    actionsEl.innerHTML = '';
   }
-
-  document.getElementById('dossierActions').innerHTML = cur.links.map(l => `
-    <a href="${l.href}" ${l.ext ? 'target="_blank" rel="noopener"' : ''} class="${l.solid ? 'mono-btn-solid' : 'mono-btn'}">${escapeHTML(l.label)}</a>
-  `).join('');
 }
 
 (() => {

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#ede4d3"/>
+  <g fill="none" stroke="#000000" stroke-width="34" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- Top row (y: 53..220): P R -->
+    <!-- P -->
+    <path d="M43,237 L43,53 L194,53 A41.75,41.75 0 0,1 194,136.5 L84,136.5"/>
+    <!-- R (OSOS bowl + curved leg) -->
+    <path d="M276,237 L276,53 L422,53 A41.75,41.75 0 0,1 422,136.5 L316,136.5"/>
+    <path d="M380,136.5 L414,136.5 A50,50 0 0,1 464,186.5 L464,237"/>
+
+    <!-- Bottom row (y: 290..458): D G -->
+    <!-- D (OSOS stadium arc + stencil break) -->
+    <path d="M43,273 L43,458 L152,458 A84,84 0 0,0 152,290 L84,290"/>
+    <!-- G (OSOS stadium arc + inner bar) -->
+    <path d="M464,290 L360,290 A84,84 0 0,0 360,458 L414,458 A50,50 0 0,0 464,408 L464,374 L372,374"/>
+  </g>
+</svg>

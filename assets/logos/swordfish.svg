@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#d875f5"/>
+  <g fill="none" stroke="#000000" stroke-width="34" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- Top row (y: 53..220): S W -->
+    <!-- S (exact OSOS S geometry: r=41.75) -->
+    <path d="M236,53 L85,53 A41.75,41.75 0 0,0 85,136.5 L194,136.5 A41.75,41.75 0 0,1 194,220 L43,220"/>
+    <!-- W (smooth rounded valleys) -->
+    <path d="M276,36 L312,208 Q318,234 328,208 L363,110 Q370,92 377,110 L412,208 Q422,234 428,208 L464,36"/>
+
+    <!-- Bottom row (y: 290..458): F H -->
+    <!-- F (OSOS curved top-left arch + stenciled middle bar) -->
+    <path d="M43,475 L43,374 A84,84 0 0,1 127,290 L236,290"/>
+    <path d="M90,374 L218,374"/>
+    <!-- H (matching stencil crossbar) -->
+    <path d="M282,273 L282,475"/>
+    <path d="M464,273 L464,475"/>
+    <path d="M322,374 L464,374"/>
+  </g>
+</svg>
