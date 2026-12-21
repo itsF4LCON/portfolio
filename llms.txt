@@ -4,7 +4,11 @@
 
 ## Identity & Profiles
 - Website: https://rangeerts.me/
+- About (EN/NL FAQ): https://rangeerts.me/about
 - Resume: https://rangeerts.me/resume
+- Previous domain: xivlabs.tech (migrated to rangeerts.me in December 2026)
+- Handle origin: F4LCON comes from his love for the F-16 Fighting Falcon (originally FalconF16, shortened to F4LCON).
+- Current focus: Bug bounties and expanding scope by building larger software and security projects.
 - GitHub: https://github.com/itsF4LCON
 - Intigriti: https://app.intigriti.com/researcher/profile/itsf4lcon
 - LinkedIn: https://www.linkedin.com/in/rangeerts/
@@ -27,7 +31,7 @@
 - **Abridge** (Python, Android Camera2, MediaCodec H.264): Low-latency USB hardware H.264 virtual webcam from an Android phone (<2ms decode). https://github.com/itsF4LCON/Abridge
 
 ## Open Source
-- [Open Source Ledger](https://rangeerts.me/oss): 42+ merged pull requests across Rust repositories, including 40+ merged PRs in PhotoCraft (credited in v0.7.0, v0.8.2, and v0.9.0), plus contributions to nushell, ruxen, and rfd.
+- [Open Source Ledger](https://rangeerts.me/oss): 51 merged pull requests across Rust repositories, including 49 merged PRs in PhotoCraft (credited in v0.7.0, v0.8.2, and v0.9.0), plus contributions to nushell, ruxen, and rfd.
 
 ## Recognition & Games
 - **Left Behind: The Case** (Godot 4): 2nd Place Overall (#1 Innovative use of Theme, #1 "I wish this was a full game") at Auckland Games Week's Jam Jar 2026 (48-hour game jam). https://itsf4lcon.itch.io/left-behind-the-case
