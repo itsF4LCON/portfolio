@@ -190,15 +190,55 @@
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  body, html, .mist-backdrop { background: #fbfaf7 !important; padding: 0 !important; font-size: 9.2pt; }
+  html, body {
+    background: #fbfaf7 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9.2pt;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden !important;
+  }
+  .mist-backdrop {
+    background: #fbfaf7 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: 297mm !important;
+    overflow: hidden !important;
+  }
   .mist-backdrop::before { display: none !important; }
   header, footer, .no-print { display: none !important; }
-  .paper-sheet { box-shadow: none !important; border: none !important; max-width: none !important; min-height: 297mm !important; }
-  .resume-layout { grid-template-columns: 15.5rem 1fr !important; min-height: 297mm !important; }
-  .resume-side { padding: 14mm 10mm !important; border-right: 1px solid #e8e5de !important; border-bottom: none !important; gap: 1.15rem !important; }
-  .resume-main { padding: 14mm 13mm !important; gap: 1.25rem !important; }
-  .resume-photo { max-width: 140px !important; }
-  .item { break-inside: avoid; padding-bottom: 0.35rem !important; }
+  .paper-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: 297mm !important;
+    overflow: hidden !important;
+  }
+  .resume-layout {
+    grid-template-columns: 58mm 1fr !important;
+    min-height: 0 !important;
+    height: 297mm !important;
+  }
+  .resume-side {
+    padding: 13mm 8mm !important;
+    border-right: 1px solid #e8e5de !important;
+    border-bottom: none !important;
+    gap: 1.1rem !important;
+    min-width: 0;
+  }
+  .side-links {
+    font-size: 9.5px !important;
+    overflow-wrap: anywhere;
+  }
+  .resume-main {
+    padding: 13mm 12mm !important;
+    gap: 1.15rem !important;
+    min-width: 0;
+  }
+  .resume-photo { max-width: 138px !important; }
+  .item { break-inside: avoid; padding-bottom: 0.3rem !important; }
   .main-sec { break-inside: avoid; }
   .print-url::after { content: " (" attr(data-url) ")"; color: #8c887f; font-size: 0.78em; }
 }
